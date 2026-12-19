@@ -36,11 +36,11 @@ export function CategoryTabs({
   return (
     <div
       className={cn(
-        "sticky z-30 border-y border-forest/12 bg-white/95 backdrop-blur-md",
-        IS_DEMO_MODE ? "top-14 sm:top-[96px]" : "top-14 sm:top-16"
+        "sticky z-30 border-y border-forest/12 bg-white/98 backdrop-blur-md",
+        IS_DEMO_MODE ? "top-[52px] sm:top-[96px]" : "top-[52px] sm:top-16"
       )}
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">
         {/* Category Pills */}
         <div
           role="tablist"
@@ -59,7 +59,7 @@ export function CategoryTabs({
                 aria-selected={isActive}
                 onClick={() => onCategoryChange(tab.id)}
                 className={cn(
-                  "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 font-display text-xs font-extrabold tracking-wide whitespace-nowrap uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange",
+                  "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-display text-[11px] font-extrabold tracking-wide whitespace-nowrap uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange sm:min-h-10 sm:px-3.5 sm:text-xs",
                   isActive
                     ? "bg-forest text-white shadow-xs"
                     : "border border-forest/15 bg-cream/60 text-forest hover:bg-cream"
@@ -94,14 +94,14 @@ export function CategoryTabs({
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Cari Bika Ambon, Bolu, Nastar..."
             aria-label="Cari nama kue"
-            className="h-10 w-full rounded-lg border border-forest/20 bg-white pr-10 pl-9 text-sm text-forest placeholder:text-[var(--text-muted)] transition-colors focus:border-bakery-orange focus:outline-none focus:ring-2 focus:ring-bakery-orange/20"
+            className="h-9 w-full rounded-lg border border-forest/20 bg-white pr-10 pl-9 text-sm text-forest placeholder:text-[var(--text-muted)] transition-colors focus:border-bakery-orange focus:outline-none focus:ring-2 focus:ring-bakery-orange/20 sm:h-10"
           />
           {searchQuery.length > 0 ? (
             <button
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Hapus pencarian"
-              className="absolute top-0 right-0 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-r-lg text-forest/50 hover:text-forest"
+              className="absolute top-0 right-0 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-r-lg text-forest/50 hover:text-forest sm:h-10 sm:w-10"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

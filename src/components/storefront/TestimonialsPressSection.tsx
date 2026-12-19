@@ -1,12 +1,15 @@
 import { ExternalLink, Star } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
+import { cn } from "@/lib/utils";
 
 interface ReviewCardItem {
   id: string;
   source: string;
   badge: string;
-  quote: string;
+  quoteStart: string;
+  quoteHighlight: string;
+  quoteEnd: string;
   footnote: string;
   linkUrl?: string;
   linkLabel?: string;
@@ -20,9 +23,11 @@ export function TestimonialsPressSection() {
       id: "google-maps",
       source: "Google Maps",
       badge: "4.9★ · 803+ Ulasan",
-      quote:
-        "“Bika Ambon-nya lembut, bersarang rapi, dan wangi daun jeruknya pas. Anak-anak sampai orang tua di rumah suka semua karena tidak enek dan selalu baru matang.”",
-      footnote: "Ulasan Pelanggan Keluarga · Cipondoh, Tangerang",
+      quoteStart: "“Bika Ambon-nya lembut, bersarang rapi, dan ",
+      quoteHighlight:
+        "anak-anak sampai orang tua di rumah suka semua karena tidak enek dan selalu baru matang.",
+      quoteEnd: "”",
+      footnote: "Pelanggan Keluarga · Cipondoh, Tangerang",
       linkUrl: BAKERY_INFO.address.googleMapsUrl,
       linkLabel: "Lihat di Google Maps",
     },
@@ -30,20 +35,26 @@ export function TestimonialsPressSection() {
       id: "tokopedia-gofood",
       source: "Tokopedia & GoFood",
       badge: "5.0★ · 5.161+ Terjual",
-      quote:
-        "“Packing rapi banget buat kirim ke rumah saudara, Bolu Marmer dan Brownies Almond-nya terasa mentega asli tanpa pengawet. Jadi langganan buat arisan & kumpul keluarga.”",
-      footnote: "Rating 5.0★ di Tokopedia & 700+ Rating Rasa Enak di GoFood",
+      quoteStart: "“Packing rapi banget buat kirim ke rumah saudara, ",
+      quoteHighlight:
+        "Bolu Marmer dan Brownies Almond-nya terasa mentega asli tanpa pengawet.",
+      quoteEnd: " Jadi langganan buat arisan keluarga.”",
+      footnote: "5.0★ Tokopedia & 700+ Rating Rasa Enak GoFood",
       linkUrl: BAKERY_INFO.marketplaceLinks.tokopediaUrl,
       linkLabel: "Lihat Ulasan Online",
     },
     {
       id: "tangerang-tv",
       source: mediaItem.publisher,
-      badge: `Liputan Media · ${mediaItem.year}`,
-      quote: `“${mediaItem.summary}”`,
+      badge: `Liputan · ${mediaItem.year}`,
+      quoteStart: "“",
+      quoteHighlight:
+        "UMKM kue rumahan favorit warga Cipondoh sejak 2015",
+      quoteEnd:
+        " yang dikenal dengan Bika Ambon Medan bersarang lembut dan aneka bolu halal tanpa pengawet.”",
       footnote: mediaItem.title,
       linkUrl: mediaItem.referenceUrl,
-      linkLabel: "Baca Referensi Liputan",
+      linkLabel: "Baca Liputan",
     },
   ];
 
@@ -53,8 +64,8 @@ export function TestimonialsPressSection() {
       className="w-full bg-cream py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Milk Bar "WORD ON THE STREET" Family-Adapted Header */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        {/* Milk Bar "WORD ON THE STREET" — Centered on mobile, split on desktop */}
+        <div className="flex flex-col items-center gap-3 text-center md:flex-row md:items-end md:justify-between md:text-left">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 font-display text-[11px] font-black tracking-widest text-bakery-orange uppercase shadow-2xs">
               <Star
@@ -65,7 +76,7 @@ export function TestimonialsPressSection() {
             </span>
             <h2
               id="word-on-street-heading"
-              className="mt-3 font-display text-3xl font-black tracking-tight text-forest uppercase sm:text-4xl"
+              className="mt-3 font-display text-[26px] leading-[1.08] font-black tracking-tight text-forest uppercase sm:text-4xl"
             >
               Kata Keluarga &amp; Liputan
             </h2>
@@ -77,17 +88,21 @@ export function TestimonialsPressSection() {
           </p>
         </div>
 
-        {/* 3 Staggered White Rounded Cards with Crisp Forest Green 1.5px Border */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+        {/* Mobile: Exact Milk Bar Staggered LEFT / RIGHT / LEFT Bordered Quote Cards!
+            Desktop (md+): Clean 3-column grid */}
+        <div className="mt-8 flex flex-col gap-5 md:grid md:grid-cols-3 md:gap-6">
           {cards.map((card, index) => (
             <article
               key={card.id}
-              className={`flex flex-col justify-between rounded-2xl border-[1.5px] border-forest bg-white p-6 shadow-xs ${
-                index === 1 ? "md:translate-y-2" : ""
-              }`}
+              className={cn(
+                "flex flex-col justify-between rounded-2xl border-[1.5px] border-forest bg-white p-5 shadow-xs sm:p-6 md:w-full",
+                index === 1
+                  ? "ml-auto w-[88%] md:ml-0 md:translate-y-2"
+                  : "mr-auto w-[88%] md:mr-0"
+              )}
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-xs font-black tracking-widest text-forest uppercase">
                     {card.source}
                   </span>
@@ -96,12 +111,16 @@ export function TestimonialsPressSection() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed font-medium text-forest sm:text-[15px]">
-                  {card.quote}
+                <p className="mt-3.5 text-sm leading-relaxed text-forest/90 sm:text-[15px]">
+                  {card.quoteStart}
+                  <strong className="font-extrabold text-forest">
+                    {card.quoteHighlight}
+                  </strong>
+                  {card.quoteEnd}
                 </p>
               </div>
 
-              <div className="mt-5 border-t border-forest/10 pt-3.5">
+              <div className="mt-4 border-t border-forest/10 pt-3">
                 <p className="text-xs text-[var(--text-secondary)]">
                   {card.footnote}
                 </p>
@@ -110,7 +129,7 @@ export function TestimonialsPressSection() {
                     href={card.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 font-display text-xs font-extrabold tracking-wide text-bakery-orange uppercase hover:underline"
+                    className="mt-1.5 inline-flex items-center gap-1 font-display text-xs font-extrabold tracking-wide text-bakery-orange uppercase hover:underline"
                   >
                     <span>{card.linkLabel}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

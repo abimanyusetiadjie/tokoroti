@@ -5,7 +5,9 @@ import * as React from "react";
 import { CatalogSection } from "@/components/storefront/CatalogSection";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
 import { HampersBanner } from "@/components/storefront/HampersBanner";
+import { HeroSection } from "@/components/storefront/HeroSection";
 import { MarqueeTicker } from "@/components/storefront/MarqueeTicker";
+import { MobileCategoryRail } from "@/components/storefront/MobileCategoryRail";
 import { OccasionsSection } from "@/components/storefront/OccasionsSection";
 import { SignatureCollection } from "@/components/storefront/SignatureCollection";
 import { TrustBar } from "@/components/storefront/TrustBar";
@@ -30,6 +32,8 @@ export function StorefrontCatalogShell({
 
   return (
     <>
+      <MobileCategoryRail onSelectCategory={handleJumpToCategory} />
+      <HeroSection />
       <SignatureCollection availableImageMap={availableImageMap} />
       <OccasionsSection onSelectCategory={handleJumpToCategory} />
       <TrustBar />

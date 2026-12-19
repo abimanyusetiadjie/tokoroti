@@ -14,6 +14,7 @@ import { formatIDR, getMarketplaceSavings } from "@/lib/formatters";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import type { Product } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
+import { CarouselTrackBar } from "@/components/storefront/CarouselTrackBar";
 import { ProductVariantModal } from "@/components/storefront/ProductVariantModal";
 
 const BESTSELLER_IDS = [
@@ -55,7 +56,7 @@ export function SignatureCollection({
     if (!el) {
       return;
     }
-    const step = Math.max(300, Math.round(el.clientWidth * 0.75));
+    const step = Math.max(290, Math.round(el.clientWidth * 0.78));
     el.scrollBy({
       left: direction === "next" ? step : -step,
       behavior: "smooth",
@@ -66,25 +67,25 @@ export function SignatureCollection({
     <section
       id="terlaris"
       aria-labelledby="bestsellers-heading"
-      className="scroll-mt-24 bg-white py-12 sm:py-16"
+      className="scroll-mt-24 border-t border-forest/8 bg-white py-10 sm:py-16"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Centered Bold Uppercase Family-Friendly Header */}
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="mx-auto max-w-[1380px] sm:px-6 lg:px-10">
+        {/* Milk Bar-style Centered Bold Uppercase Header */}
+        <div className="mx-auto max-w-md px-5 text-center sm:max-w-2xl">
           <h2
             id="bestsellers-heading"
-            className="font-display text-3xl font-black tracking-tight text-forest uppercase sm:text-4xl"
+            className="font-display text-[26px] leading-[1.08] font-black tracking-tight text-forest uppercase sm:text-4xl"
           >
             Favorit Keluarga
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             Pilihan kue rumahan yang paling sering dicari untuk teman minum teh
-            sore, suguhan tamu, hingga buah tangan untuk orang tersayang.
+            sore, suguhan tamu, hingga buah tangan kerabat.
           </p>
         </div>
 
-        {/* Horizontal Carousel with Signature Orange Square Navigation Arrows */}
-        <div className="relative mt-8 sm:mt-10">
+        {/* Horizontal Carousel: 1 Full Card + Next-Card Peek on Mobile, 4 Cards on Desktop */}
+        <div className="relative mt-7 sm:mt-10">
           <button
             type="button"
             onClick={() => scrollSlider("prev")}
@@ -105,7 +106,7 @@ export function SignatureCollection({
 
           <div
             ref={sliderRef}
-            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:gap-5"
+            className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:gap-5 sm:px-0"
           >
             {featuredProducts.map((product) => {
               const hasVariants = Boolean(
@@ -150,10 +151,10 @@ export function SignatureCollection({
               return (
                 <article
                   key={product.id}
-                  className="group flex w-[76vw] max-w-[300px] shrink-0 snap-start flex-col sm:w-[272px] lg:w-[288px]"
+                  className="group flex w-[78vw] max-w-[292px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-forest/10 sm:w-[272px] lg:w-[288px]"
                 >
-                  {/* 1:1 Square Warm Cream (#FFF1E0) Photo Tile */}
-                  <div className="relative overflow-hidden rounded-2xl bg-cream">
+                  {/* Top 1:1 Square Warm Cream (#FFF1E0) Milk Bar Image Container */}
+                  <div className="relative overflow-hidden bg-cream">
                     <button
                       type="button"
                       onClick={() =>
@@ -197,36 +198,36 @@ export function SignatureCollection({
                     ) : null}
                   </div>
 
-                  {/* Centered Card Details + Transparent Rupiah Pricing */}
-                  <div className="mt-4 flex flex-1 flex-col items-center text-center">
-                    <h3 className="line-clamp-2 font-display text-base font-extrabold tracking-tight text-forest uppercase">
+                  {/* White Card Body — 100% Centered (Matches Milk Bar Mobile Shot 2b!) */}
+                  <div className="flex flex-1 flex-col items-center px-4 pt-4 pb-5 text-center">
+                    <h3 className="line-clamp-2 font-display text-[15px] leading-snug font-black tracking-tight text-forest uppercase sm:text-base">
                       {product.name}
                     </h3>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {product.shortDescription}
-                    </p>
-
-                    <div className="mt-3 flex items-baseline justify-center gap-2">
-                      <span className="price-idr tabular-nums text-base font-extrabold text-forest">
-                        {formatIDR(product.directPrice)}
-                      </span>
+                    <div className="mt-1.5 flex items-baseline justify-center gap-2">
                       {savings > 0 && product.marketplacePrice ? (
                         <span className="price-idr tabular-nums text-xs text-[var(--text-muted)] line-through">
                           {formatIDR(product.marketplacePrice)}
                         </span>
                       ) : null}
+                      <span className="price-idr tabular-nums text-base font-extrabold text-forest">
+                        {formatIDR(product.directPrice)}
+                      </span>
                     </div>
 
-                    {/* Full-Width Solid Forest Green CTA */}
-                    <div className="mt-4 w-full pt-1">
+                    <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                      {product.shortDescription}
+                    </p>
+
+                    {/* Nearly Full-Width Bold Solid Forest Green CTA Button */}
+                    <div className="mt-auto w-full pt-4">
                       {!hasVariants && directCartQty > 0 ? (
-                        <div className="flex h-11 w-full items-center justify-between overflow-hidden rounded-lg border-2 border-forest bg-sage/50">
+                        <div className="flex h-12 w-full items-center justify-between overflow-hidden rounded-lg border-2 border-forest bg-sage/50">
                           <button
                             type="button"
                             onClick={() => updateQuantity(defaultCartKey, -1)}
                             aria-label={`Kurangi ${product.name}`}
-                            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-forest transition-colors hover:bg-forest hover:text-white"
+                            className="inline-flex h-12 w-12 cursor-pointer items-center justify-center text-forest transition-colors hover:bg-forest hover:text-white"
                           >
                             <Minus className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -237,7 +238,7 @@ export function SignatureCollection({
                             type="button"
                             onClick={() => updateQuantity(defaultCartKey, 1)}
                             aria-label={`Tambah ${product.name}`}
-                            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-forest transition-colors hover:bg-forest hover:text-white"
+                            className="inline-flex h-12 w-12 cursor-pointer items-center justify-center text-forest transition-colors hover:bg-forest hover:text-white"
                           >
                             <Plus className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -246,7 +247,7 @@ export function SignatureCollection({
                         <button
                           type="button"
                           onClick={handleQuickAdd}
-                          className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-forest px-4 font-display text-xs font-extrabold tracking-widest text-white uppercase transition-colors hover:bg-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange focus-visible:ring-offset-2"
+                          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-forest px-4 font-display text-xs font-black tracking-widest text-white uppercase transition-colors hover:bg-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange focus-visible:ring-offset-2"
                         >
                           {hasVariants ? (
                             <>
@@ -273,6 +274,15 @@ export function SignatureCollection({
                 </article>
               );
             })}
+          </div>
+
+          {/* Signature Milk Bar Orange Scrollbar Track on Mobile/Tablet */}
+          <div className="px-3 md:hidden">
+            <CarouselTrackBar
+              scrollRef={sliderRef}
+              tone="orange"
+              ariaLabelPrefix="Geser daftar favorit keluarga"
+            />
           </div>
         </div>
       </div>

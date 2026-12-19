@@ -22,38 +22,42 @@ export function DemoModeBanner() {
       aria-label="Mode Preview Draft Jenju Bakery"
       className="relative z-50 w-full border-b border-white/10 bg-[#0B2418] text-emerald-50 sm:sticky sm:top-0"
     >
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 py-1.5 sm:h-8 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-8">
-        <p className="flex items-center gap-2 text-[11px] font-medium text-emerald-100/90">
+      <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-2 px-3 sm:h-8 sm:px-6 lg:px-8">
+        <p className="flex min-w-0 items-center gap-1.5 truncate text-[11px] font-medium text-emerald-100/90">
           <span
             aria-hidden="true"
             className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-bakery-orange"
           />
-          <span>Draft Preview — Jenju Bakery (Belum Dipublikasikan)</span>
+          <span className="truncate sm:hidden">Draft Preview — Jenju Bakery</span>
+          <span className="hidden truncate sm:inline">
+            Draft Preview — Jenju Bakery (Belum Dipublikasikan)
+          </span>
         </p>
 
         <nav
           aria-label="Navigasi cepat antar tampilan demo"
-          className="flex w-full items-center gap-1.5 sm:w-auto sm:shrink-0"
+          className="flex shrink-0 items-center gap-1.5"
         >
           <Link
             href="/"
             aria-current={!isOwnerMode ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange sm:min-h-6 sm:flex-none",
+              "inline-flex h-6 items-center justify-center gap-1 rounded px-2 text-[10px] font-bold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange sm:px-2.5 sm:text-[11px]",
               !isOwnerMode
                 ? "bg-bakery-orange text-white"
                 : "bg-white/10 text-emerald-50 hover:bg-white/20"
             )}
           >
             <Store className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Lihat Website</span>
+            <span className="hidden sm:inline">Lihat Website</span>
+            <span className="sm:hidden">Web</span>
           </Link>
 
           <Link
             href="/demo-owner"
             aria-current={isOwnerMode ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange sm:min-h-6 sm:flex-none",
+              "inline-flex h-6 items-center justify-center gap-1 rounded px-2 text-[10px] font-bold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange sm:px-2.5 sm:text-[11px]",
               isOwnerMode
                 ? "bg-bakery-orange text-white"
                 : "bg-white/10 text-emerald-50 hover:bg-white/20"

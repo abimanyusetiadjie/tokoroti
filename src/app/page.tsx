@@ -2,7 +2,6 @@ import { JsonLdSchema } from "@/components/shared/JsonLdSchema";
 import { BrandStorySection } from "@/components/storefront/BrandStorySection";
 import { CartDrawer } from "@/components/storefront/CartDrawer";
 import { FloatingCartBar } from "@/components/storefront/FloatingCartBar";
-import { HeroSection } from "@/components/storefront/HeroSection";
 import { HowToOrderSection } from "@/components/storefront/HowToOrderSection";
 import { LocationFooter } from "@/components/storefront/LocationFooter";
 import { MarqueeTicker } from "@/components/storefront/MarqueeTicker";
@@ -21,7 +20,6 @@ export default function HomePage() {
       <MarqueeTicker variant="fresh" />
 
       <main className="pb-24 sm:pb-0">
-        <HeroSection />
         <StorefrontCatalogShell availableImageMap={availableImageMap} />
         <TestimonialsPressSection />
         <HowToOrderSection />
