@@ -17,6 +17,7 @@ import type {
   OrderRecord,
   PaymentMethod,
   PosOrderItem,
+  ProductCategory,
   StorefrontOrderPayload,
   WarehouseItem,
 } from "@/types";
@@ -90,10 +91,12 @@ export interface JenjuStoreState {
   csvImportCount: number;
   _hasHydrated: boolean;
   isCartOpen: boolean;
+  selectedCategory: "all" | ProductCategory;
 
   // Hydration & ephemeral UI flags (not persisted)
   setHasHydrated: (hydrated: boolean) => void;
   setCartOpen: (open: boolean) => void;
+  setSelectedCategory: (category: "all" | ProductCategory) => void;
 
   // Cart actions
   addToCart: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
@@ -132,6 +135,7 @@ export const useJenjuStore = create<JenjuStoreState>()(
       csvImportCount: 0,
       _hasHydrated: false,
       isCartOpen: false,
+      selectedCategory: "all",
 
       setHasHydrated: (hydrated) => {
         set({ _hasHydrated: hydrated });
@@ -139,6 +143,10 @@ export const useJenjuStore = create<JenjuStoreState>()(
 
       setCartOpen: (open) => {
         set({ isCartOpen: open });
+      },
+
+      setSelectedCategory: (category) => {
+        set({ selectedCategory: category });
       },
 
       addToCart: (item, quantity = 1) => {

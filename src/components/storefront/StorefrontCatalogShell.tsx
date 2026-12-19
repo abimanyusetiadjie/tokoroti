@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { useJenjuStore } from "@/store/useJenjuStore";
 import { CatalogSection } from "@/components/storefront/CatalogSection";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
 import { HampersBanner } from "@/components/storefront/HampersBanner";
@@ -19,8 +20,8 @@ export interface StorefrontCatalogShellProps {
 export function StorefrontCatalogShell({
   availableImageMap,
 }: StorefrontCatalogShellProps) {
-  const [activeCategory, setActiveCategory] =
-    React.useState<CategoryFilterValue>("all");
+  const activeCategory = useJenjuStore((state) => state.selectedCategory);
+  const setActiveCategory = useJenjuStore((state) => state.setSelectedCategory);
   const [searchQuery, setSearchQuery] = React.useState<string>("");
 
   const handleJumpToCategory = (category: CategoryFilterValue) => {
