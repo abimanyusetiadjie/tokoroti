@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const OFFICIAL_CHANNELS = [
   {
     name: `Instagram ${BAKERY_INFO.contact.instagramHandle}`,
-    subtitle: "Update kue harian & hampers",
+    subtitle: "Info kue matang & hampers",
     href: BAKERY_INFO.contact.instagramUrl,
   },
   {
@@ -27,7 +27,7 @@ const OFFICIAL_CHANNELS = [
   },
   {
     name: "GrabFood",
-    subtitle: "Pengiriman instan area Tangerang",
+    subtitle: "Kirim instan area Tangerang",
     href: BAKERY_INFO.marketplaceLinks.grabfoodUrl,
   },
   {
@@ -42,11 +42,11 @@ export function LocationFooter() {
     <footer
       id="lokasi"
       aria-labelledby="footer-location-heading"
-      className="scroll-mt-36 bg-forest text-white"
+      className="scroll-mt-24 border-t-4 border-bakery-orange bg-[#134E4A] text-white"
     >
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Column 1: Real Jenju Bakery Logo in Crisp White Badge + Address & Maps CTA */}
+          {/* Column 1: Real Jenju Bakery Logo in Crisp White Badge + Address & Orange Maps CTA */}
           <div className="lg:col-span-4">
             <div className="inline-flex rounded-xl bg-white px-4 py-2.5 shadow-sm">
               <Image
@@ -62,19 +62,24 @@ export function LocationFooter() {
               id="footer-location-heading"
               className="mt-5 font-display text-xl font-black tracking-tight text-cream uppercase"
             >
-              Kunjungi Toko Kami
+              Mampir ke Toko &amp; Dapur Kami
             </h2>
 
-            <div className="mt-3 flex items-start gap-2.5 text-sm leading-relaxed text-emerald-100/90">
+            <p className="mt-1.5 text-xs leading-relaxed text-teal-100/85">
+              Ajak keluarga mampir memilih kue hangat langsung dari etalase
+              dapur kami di Taman Poris Gaga.
+            </p>
+
+            <div className="mt-3.5 flex items-start gap-2.5 text-sm leading-relaxed text-teal-50">
               <MapPin
-                className="mt-0.5 h-4.5 w-4.5 shrink-0 text-bakery-orange"
+                className="mt-0.5 h-4.5 w-4.5 shrink-0 text-orange-400"
                 aria-hidden="true"
               />
               <div>
                 <p className="font-bold text-white">
                   {BAKERY_INFO.address.street}
                 </p>
-                <p>
+                <p className="text-teal-100/90">
                   {BAKERY_INFO.address.area}, {BAKERY_INFO.address.city}
                 </p>
               </div>
@@ -85,7 +90,7 @@ export function LocationFooter() {
                 asChild
                 variant="orange"
                 size="default"
-                className="w-full font-display text-xs font-extrabold tracking-widest uppercase sm:w-auto"
+                className="w-full font-display text-xs font-extrabold tracking-widest uppercase shadow-md sm:w-auto"
               >
                 <a
                   href={BAKERY_INFO.address.googleMapsUrl}
@@ -93,7 +98,7 @@ export function LocationFooter() {
                   rel="noopener noreferrer"
                 >
                   <Navigation className="h-4 w-4" aria-hidden="true" />
-                  <span>Buka di Google Maps</span>
+                  <span>Petunjuk Arah Google Maps</span>
                 </a>
               </Button>
             </div>
@@ -102,21 +107,21 @@ export function LocationFooter() {
           {/* Column 2: Jam Operasional & Jadwal Pengiriman */}
           <div className="lg:col-span-4">
             <h3 className="flex items-center gap-2 font-display text-sm font-black tracking-widest text-cream uppercase">
-              <Clock className="h-4 w-4 text-bakery-orange" aria-hidden="true" />
-              <span>Jam Operasional</span>
+              <Clock className="h-4 w-4 text-orange-400" aria-hidden="true" />
+              <span>Jam Buka Toko</span>
             </h3>
 
             <dl className="mt-3 space-y-2 text-sm">
-              <div className="flex items-center justify-between gap-3 rounded-lg bg-white/8 px-3.5 py-2.5">
-                <dt className="text-emerald-100/85">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/8 px-3.5 py-2.5">
+                <dt className="text-teal-100">
                   {BAKERY_INFO.operatingHours.weekdayLabel}
                 </dt>
                 <dd className="price-idr tabular-nums font-bold text-white">
                   {BAKERY_INFO.operatingHours.weekdayHours}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-lg bg-white/8 px-3.5 py-2.5">
-                <dt className="text-emerald-100/85">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/8 px-3.5 py-2.5">
+                <dt className="text-teal-100">
                   {BAKERY_INFO.operatingHours.holidayLabel}
                 </dt>
                 <dd className="price-idr tabular-nums font-bold text-white">
@@ -126,16 +131,16 @@ export function LocationFooter() {
             </dl>
 
             <h3 className="mt-6 flex items-center gap-2 font-display text-sm font-black tracking-widest text-cream uppercase">
-              <Truck className="h-4 w-4 text-bakery-orange" aria-hidden="true" />
-              <span>Jadwal Pengiriman</span>
+              <Truck className="h-4 w-4 text-orange-400" aria-hidden="true" />
+              <span>Info Pengiriman Harian</span>
             </h3>
 
-            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-emerald-100/85">
+            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-teal-100/90">
               <li>
                 <strong className="font-bold text-white">
                   Instant &amp; Sameday:
                 </strong>{" "}
-                Setiap hari termasuk Minggu (batas Sameday 14.00 WIB).
+                Aktif setiap hari termasuk Minggu (batas Sameday 14.00 WIB).
               </li>
               <li>
                 <strong className="font-bold text-white">Reguler:</strong>{" "}
@@ -143,7 +148,7 @@ export function LocationFooter() {
               </li>
               <li>
                 <strong className="font-bold text-white">Ambil di Toko:</strong>{" "}
-                Bebas ongkir di Taman Poris Gaga sesuai jam buka.
+                Bebas ongkir, ambil hangat di Taman Poris Gaga sesuai jam buka.
               </li>
             </ul>
           </div>
@@ -151,11 +156,14 @@ export function LocationFooter() {
           {/* Column 3: Official Social & Marketplace Hub */}
           <div className="lg:col-span-4">
             <h3 className="font-display text-sm font-black tracking-widest text-cream uppercase">
-              Tautan Resmi &amp; Marketplace
+              Kanal Resmi &amp; Marketplace
             </h3>
-            <p className="mt-1.5 text-xs text-emerald-100/80">
-              Pesan langsung di website ini lebih hemat Rp6.000–Rp14.000/kotak,
-              atau kunjungi kanal resmi kami:
+            <p className="mt-1.5 text-xs text-teal-100/85">
+              Pesan langsung di website ini lebih hemat{" "}
+              <span className="font-bold text-orange-300">
+                Rp6.000–Rp14.000/kotak
+              </span>
+              , atau kunjungi toko resmi kami di:
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -165,7 +173,7 @@ export function LocationFooter() {
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-14 flex-col justify-between rounded-xl border border-white/15 bg-white/7 px-3 py-2.5 transition-colors hover:border-bakery-orange hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="group flex min-h-14 flex-col justify-between rounded-xl border border-white/15 bg-white/8 px-3 py-2.5 transition-colors hover:border-orange-400 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
                 >
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="truncate text-xs font-bold text-white">
@@ -176,7 +184,7 @@ export function LocationFooter() {
                       aria-hidden="true"
                     />
                   </div>
-                  <span className="mt-0.5 truncate text-[11px] text-emerald-100/75">
+                  <span className="mt-0.5 truncate text-[11px] text-teal-100/80">
                     {channel.subtitle}
                   </span>
                 </a>
@@ -186,13 +194,16 @@ export function LocationFooter() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center text-xs text-emerald-100/75 sm:flex-row sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center text-xs text-teal-100/80 sm:flex-row sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {BAKERY_INFO.brandName} (dulu{" "}
-            {BAKERY_INFO.formerName}). Fresh Baked Sejak{" "}
+            {BAKERY_INFO.formerName}) &middot; Dapur Kue Rumahan Keluarga Sejak{" "}
             {BAKERY_INFO.foundedYear}.
           </p>
-          <p>Taman Poris Gaga, Cipondoh, Kota Tangerang &middot; 100% Halal</p>
+          <p>
+            Taman Poris Gaga, Cipondoh, Kota Tangerang &middot; 100% Halal &amp;
+            Tanpa Pengawet
+          </p>
         </div>
       </div>
     </footer>

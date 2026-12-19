@@ -4,23 +4,23 @@ const ORDER_STEPS = [
   {
     number: "01",
     icon: ShoppingBag,
-    title: "Pilih Kue & Varian",
+    title: "Pilih Kue Kesukaan",
     description:
-      "Klik tombol Tambah pada kue favorit Anda di katalog, lalu pilih rasa atau ukuran loyang yang diinginkan.",
+      "Klik tombol Tambah pada kue favorit keluarga Anda, lalu pilih varian rasa atau ukuran loyang yang pas.",
   },
   {
     number: "02",
     icon: CalendarCheck,
-    title: "Atur Kirim & Ucapan",
+    title: "Atur Jadwal & Ucapan",
     description:
-      "Buka keranjang, isi nama pemesan, pilih Ambil di Toko / Kurir Instan / Sameday, serta opsi Kartu Ucapan (+Rp3.000).",
+      "Buka keranjang, tulis nama pemesan, pilih Ambil di Toko / Kurir Instan / Sameday, dan tambahkan Kartu Ucapan (+Rp3.000) bila perlu.",
   },
   {
     number: "03",
     icon: MessageCircle,
-    title: "Konfirmasi WhatsApp",
+    title: "Lanjut ke WhatsApp",
     description:
-      "Klik Pesan via WhatsApp — rincian pesanan dan total harga langsung tersusun rapi dan siap dikonfirmasi admin toko.",
+      "Klik Pesan via WhatsApp — daftar belanja dan total harga langsung rapi dan siap dibantu admin dapur kami.",
   },
 ] as const;
 
@@ -29,12 +29,12 @@ export function HowToOrderSection() {
     <section
       id="cara-pesan"
       aria-labelledby="how-to-order-heading"
-      className="scroll-mt-36 bg-white py-12 sm:py-16"
+      className="scroll-mt-24 bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full bg-sage px-3.5 py-1 font-display text-[11px] font-extrabold tracking-widest text-leaf uppercase">
-            Cepat &amp; Tanpa Ribet
+            Mudah &amp; Ramah Untuk Semua
           </span>
           <h2
             id="how-to-order-heading"
@@ -43,8 +43,8 @@ export function HowToOrderSection() {
             Cara Pesan Dalam 3 Langkah
           </h2>
           <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
-            Tidak perlu buat akun atau unduh aplikasi. Pesanan Anda langsung
-            terhubung ke dapur Taman Poris Gaga.
+            Tanpa perlu bikin akun atau install aplikasi — cukup pilih kue dari
+            HP dan langsung terhubung ke dapur Taman Poris Gaga.
           </p>
         </div>
 

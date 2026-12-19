@@ -83,23 +83,23 @@ export function CatalogSection({
     <section
       id="katalog"
       aria-labelledby="catalog-heading"
-      className="scroll-mt-36 bg-white pb-16"
+      className="scroll-mt-24 bg-white pb-16"
     >
-      {/* Centered Milk Bar Section Title */}
+      {/* Centered Family-Friendly Catalog Title */}
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-6 text-center sm:px-6 sm:pt-16 lg:px-8">
         <span className="inline-flex items-center rounded-full bg-sage px-3.5 py-1 font-display text-[11px] font-extrabold tracking-widest text-leaf uppercase">
-          28 Pilihan Kue &amp; Hampers
+          28 Pilihan Kue Rumahan
         </span>
         <h2
           id="catalog-heading"
           className="mt-3 font-display text-3xl font-black tracking-tight text-forest uppercase sm:text-4xl"
         >
-          Semua Menu Jenju Bakery
+          Menu Kue Dapur Jenju
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)] sm:text-base">
           {activeCategoryMeta
             ? activeCategoryMeta.description
-            : "Pilih kue yang Anda mau, atur jumlahnya, lalu kirim pesanan langsung via WhatsApp dengan harga lebih hemat."}
+            : "Semua kue dipanggang baru setiap pagi. Pilih kue kesukaan keluarga, atur jumlahnya, lalu pesan cepat via WhatsApp."}
         </p>
       </div>
 
@@ -120,7 +120,7 @@ export function CatalogSection({
             <span className="font-extrabold text-forest">
               {filteredProducts.length}
             </span>{" "}
-            dari {PRODUCTS.length} menu
+            dari {PRODUCTS.length} kue
           </p>
           {activeCategory !== "all" || normalizedQuery ? (
             <button
@@ -156,7 +156,7 @@ export function CatalogSection({
               aria-hidden="true"
             />
             <h3 className="mt-3 font-display text-lg font-extrabold text-forest uppercase">
-              Menu Tidak Ditemukan
+              Kue Tidak Ditemukan
             </h3>
             <p className="mt-1 max-w-sm text-sm text-[var(--text-secondary)]">
               Coba kata kunci lain seperti &ldquo;Bika Ambon&rdquo;,

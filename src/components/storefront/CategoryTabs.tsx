@@ -37,9 +37,7 @@ export function CategoryTabs({
     <div
       className={cn(
         "sticky z-30 border-y border-forest/12 bg-white/95 backdrop-blur-md",
-        IS_DEMO_MODE
-          ? "top-16 sm:top-[104px] md:top-[144px]"
-          : "top-16 md:top-[104px]"
+        IS_DEMO_MODE ? "top-14 sm:top-[96px]" : "top-14 sm:top-16"
       )}
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">

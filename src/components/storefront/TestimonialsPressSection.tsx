@@ -21,8 +21,8 @@ export function TestimonialsPressSection() {
       source: "Google Maps",
       badge: "4.9★ · 803+ Ulasan",
       quote:
-        "“Bika Ambon-nya lembut, bersarang cantik, dan wangi daun jeruknya pas. Setiap beli selalu masih hangat baru keluar oven — favorit sekeluarga di Poris.”",
-      footnote: "Ulasan Pelanggan Terverifikasi · Cipondoh, Tangerang",
+        "“Bika Ambon-nya lembut, bersarang rapi, dan wangi daun jeruknya pas. Anak-anak sampai orang tua di rumah suka semua karena tidak enek dan selalu baru matang.”",
+      footnote: "Ulasan Pelanggan Keluarga · Cipondoh, Tangerang",
       linkUrl: BAKERY_INFO.address.googleMapsUrl,
       linkLabel: "Lihat di Google Maps",
     },
@@ -31,10 +31,10 @@ export function TestimonialsPressSection() {
       source: "Tokopedia & GoFood",
       badge: "5.0★ · 5.161+ Terjual",
       quote:
-        "“Packing aman banget buat kirim kurir instan, Bolu Marmer dan Brownies Almond-nya terasa mentega asli dan tidak terlalu manis. Langganan buat arisan kantor.”",
+        "“Packing rapi banget buat kirim ke rumah saudara, Bolu Marmer dan Brownies Almond-nya terasa mentega asli tanpa pengawet. Jadi langganan buat arisan & kumpul keluarga.”",
       footnote: "Rating 5.0★ di Tokopedia & 700+ Rating Rasa Enak di GoFood",
       linkUrl: BAKERY_INFO.marketplaceLinks.tokopediaUrl,
-      linkLabel: "Lihat Reputasi Online",
+      linkLabel: "Lihat Ulasan Online",
     },
     {
       id: "tangerang-tv",
@@ -53,7 +53,7 @@ export function TestimonialsPressSection() {
       className="w-full bg-cream py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Milk Bar "WORD ON THE STREET" Header */}
+        {/* Milk Bar "WORD ON THE STREET" Family-Adapted Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 font-display text-[11px] font-black tracking-widest text-bakery-orange uppercase shadow-2xs">
@@ -61,23 +61,23 @@ export function TestimonialsPressSection() {
                 className="h-3.5 w-3.5 fill-bakery-orange text-bakery-orange"
                 aria-hidden="true"
               />
-              <span>Dipercaya Ribuan Pelanggan</span>
+              <span>Cerita Pelanggan Kami</span>
             </span>
             <h2
               id="word-on-street-heading"
               className="mt-3 font-display text-3xl font-black tracking-tight text-forest uppercase sm:text-4xl"
             >
-              Kata Pelanggan &amp; Liputan
+              Kata Keluarga &amp; Liputan
             </h2>
           </div>
 
           <p className="max-w-sm text-sm text-[var(--text-secondary)]">
-            Konsistensi rasa dan bahan tanpa pengawet membuat Jenju Bakery terus
-            dipercaya warga Tangerang &amp; Jabodetabek sejak 2015.
+            Kebahagiaan terbesar kami adalah melihat kue rumahan Jenju selalu
+            hadir menemani momen hangat keluarga di Tangerang &amp; sekitarnya.
           </p>
         </div>
 
-        {/* 3 White Rounded Cards with Crisp Forest Green 1.5px Border */}
+        {/* 3 Staggered White Rounded Cards with Crisp Forest Green 1.5px Border */}
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
           {cards.map((card, index) => (
             <article

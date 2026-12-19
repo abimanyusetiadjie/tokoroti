@@ -25,73 +25,73 @@ interface HeroSlide {
 
 const HERO_SLIDES: readonly HeroSlide[] = [
   {
-    id: "fresh-daily",
-    eyebrow: "Fresh Baked Sejak 2015",
-    headline: "Bika Ambon & Bolu Segar Setiap Hari",
+    id: "fresh-family",
+    eyebrow: "Dapur Rumahan Sejak 2015 · Poris Gaga",
+    headline: "Kue Rumahan Hangat Untuk Seisi Keluarga",
     description:
-      "Dipanggang baru setiap pagi di Taman Poris Gaga — 100% Halal tanpa pengawet. Pesan langsung lewat website lebih hangat dan hemat Rp6.000–Rp14.000/kotak.",
-    ctaLabel: "Lihat Menu & Pesan",
+      "Bika Ambon Medan dan aneka bolu lembut yang dipanggang baru setiap pagi — 100% Halal, tanpa pengawet, aman dinikmati anak-anak hingga orang tua. Pesan langsung di sini lebih hemat Rp6.000–Rp14.000/kotak.",
+    ctaLabel: "Lihat Menu Hari Ini",
     ctaHref: "#katalog",
-    secondaryLabel: "Menu Terlaris",
+    secondaryLabel: "Favorit Keluarga",
     secondaryHref: "#terlaris",
     align: "text-left",
     photos: [
       {
         src: "/images/editorial/hero-slide-1-a.webp",
-        alt: "Bika Ambon Medan Jenju Bakery dengan kemasan kotak hijau tua dan pita oranye",
+        alt: "Bika Ambon Medan hangat Jenju Bakery dengan kotak hijau tua dan pita oranye",
         caption: "Bika Ambon Medan · Mulai Rp44.000",
       },
       {
         src: "/images/editorial/hero-slide-1-b.webp",
-        alt: "Keluarga menikmati potongan Bolu Marmer dan bolu hangat bersama teh",
-        caption: "Suguhan Keluarga & Arisan",
+        alt: "Keluarga Indonesia menikmati potongan Bolu Marmer hangat dan teh bersama",
+        caption: "Hangatnya Momen Kumpul Keluarga",
       },
     ],
   },
   {
-    id: "hampers-acara",
-    eyebrow: "Hampers & Pesanan Partai",
-    headline: "Kirim Hampers & Kue Untuk Setiap Acara",
+    id: "hampers-keluarga",
+    eyebrow: "Hantaran & Momen Kebersamaan",
+    headline: "Manisnya Berbagi Untuk Orang Tersayang",
     description:
-      "Paket hampers hari raya, arisan, hantaran keluarga, hingga acara kantor. Bisa tambah kartu ucapan personal (+Rp3.000) dengan kurir instan setiap hari.",
+      "Dari buah tangan ke rumah orang tua, sajian arisan dan pengajian, sampai hampers hari raya. Bisa tambah Kartu Ucapan (+Rp3.000) dan langsung kirim kurir instan setiap hari.",
     ctaLabel: "Lihat Paket Hampers",
     ctaHref: "#hampers",
-    secondaryLabel: "Pilih Untuk Acara",
+    secondaryLabel: "Pilih Sesuai Momen",
     secondaryHref: "#acara",
     align: "text-right",
     photos: [
       {
         src: "/images/editorial/hero-slide-2-a.webp",
-        alt: "Kotak hampers premium Jenju Bakery dengan pita rapi untuk hantaran",
+        alt: "Kotak hampers kue rumahan Jenju Bakery bertali pita rapi untuk hantaran keluarga",
         caption: "Paket Hampers Siap Kirim",
       },
       {
         src: "/images/editorial/hero-slide-2-b.webp",
-        alt: "Kue kering Nastar klasik Wijsman berwarna keemasan",
+        alt: "Kue kering Nastar klasik Wijsman berwarna keemasan untuk suguhan rumah",
         caption: "Nastar & Kue Kering Wijsman",
       },
     ],
   },
   {
-    id: "bolu-brownies",
-    eyebrow: "4.9★ Google Maps · 803 Ulasan",
-    headline: "Bolu Marmer & Brownies Mentega Asli",
+    id: "bolu-klasik",
+    eyebrow: "4.9★ Google Maps · 803+ Keluarga Puas",
+    headline: "Resep Bolu Klasik Yang Bikin Kangen Rumah",
     description:
-      "Dari Bolu Marmer klasik, Bolu Karamel Sarang Semut, hingga Brownies Almond panggang. Lebih dari 5.161 kue terjual dengan rating 5.0★ di Tokopedia & GoFood.",
-    ctaLabel: "Jelajahi 28 Menu",
+      "Bolu Marmer wangi mentega, Bolu Karamel lembut, sampai Brownies Almond kesukaan anak-anak. Tanpa bahan pengawet, dibuat segar tiap pagi dari dapur keluarga kami di Tangerang.",
+    ctaLabel: "Pilih Kue Favorit",
     ctaHref: "#katalog",
-    secondaryLabel: "Cara Pesan",
+    secondaryLabel: "Cara Pesan Mudah",
     secondaryHref: "#cara-pesan",
     align: "text-left",
     photos: [
       {
         src: "/images/editorial/hero-slide-3-a.webp",
-        alt: "Bolu Marmer panggang potongan rapi dari Jenju Bakery",
+        alt: "Bolu Marmer panggang rumahan potongan lembut dari Jenju Bakery",
         caption: "Bolu Marmer · Rp60.000",
       },
       {
         src: "/images/editorial/hero-slide-3-b.webp",
-        alt: "Brownies Panggang Cokelat taburan kacang almond panggang",
+        alt: "Brownies Panggang Cokelat taburan kacang almond kesukaan keluarga",
         caption: "Brownies Almond · Rp46.000",
       },
     ],
@@ -128,7 +128,7 @@ export function HeroSection() {
       aria-label="Sorotan Utama Jenju Bakery"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full bg-white py-6 sm:py-9 lg:py-11"
+      className="relative w-full bg-white py-5 sm:py-8 lg:py-10"
     >
       <div className="relative mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-14">
         {/* Milk Bar-style Left / Right Orange Chevron Controls (Desktop) */}
@@ -155,7 +155,7 @@ export function HeroSection() {
           {/* Copy Column (4 cols on desktop) */}
           <div
             className={cn(
-              "flex flex-col items-start text-left lg:col-span-4 lg:items-center lg:px-3 lg:text-center",
+              "flex flex-col items-start text-left lg:col-span-4 lg:items-center lg:px-2 lg:text-center",
               activeSlide.align === "text-right" && "lg:order-2"
             )}
           >
@@ -163,15 +163,15 @@ export function HeroSection() {
               {activeSlide.eyebrow}
             </span>
 
-            <h1 className="mt-4 font-display text-3xl leading-[1.05] font-black tracking-tight text-forest uppercase sm:text-4xl lg:text-[42px]">
+            <h1 className="mt-3.5 font-display text-3xl leading-[1.06] font-black tracking-tight text-forest uppercase sm:text-4xl lg:text-[40px]">
               {activeSlide.headline}
             </h1>
 
-            <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
               {activeSlide.description}
             </p>
 
-            <div className="mt-6 flex w-full flex-wrap items-center gap-3 lg:justify-center">
+            <div className="mt-5 flex w-full flex-wrap items-center gap-2.5 lg:justify-center">
               <Button
                 asChild
                 variant="default"
