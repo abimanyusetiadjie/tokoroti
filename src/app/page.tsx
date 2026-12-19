@@ -1,6 +1,7 @@
 import { JsonLdSchema } from "@/components/shared/JsonLdSchema";
 import { BrandStorySection } from "@/components/storefront/BrandStorySection";
 import { CartDrawer } from "@/components/storefront/CartDrawer";
+import { CommunitySection } from "@/components/storefront/CommunitySection";
 import { FloatingCartBar } from "@/components/storefront/FloatingCartBar";
 import { HowToOrderSection } from "@/components/storefront/HowToOrderSection";
 import { LocationFooter } from "@/components/storefront/LocationFooter";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <TestimonialsPressSection />
         <HowToOrderSection />
         <BrandStorySection />
+        <CommunitySection />
       </main>
 
       <LocationFooter />

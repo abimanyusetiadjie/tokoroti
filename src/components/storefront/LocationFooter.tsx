@@ -1,125 +1,129 @@
 import Image from "next/image";
-import { Clock, ExternalLink, MapPin, Navigation, Truck } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
-import { Button } from "@/components/ui/button";
+import { PRODUCTS } from "@/data/products";
+import { buildBulkOrderInquiryUrl } from "@/lib/whatsapp";
 
-const FOOTER_NAV_LINKS = [
+const MENU_LINKS = [
   { href: "#terlaris", label: "Favorit Keluarga" },
-  { href: "#katalog", label: "Semua Menu (28 Kue)" },
+  { href: "#katalog", label: `Semua Menu (${PRODUCTS.length} Kue)` },
   { href: "#acara", label: "Momen & Acara" },
   { href: "#hampers", label: "Paket Hampers" },
+] as const;
+
+const INFO_LINKS = [
   { href: "#cara-pesan", label: "Cara Pesan" },
   { href: "#tentang-kami", label: "Cerita Dapur Kami" },
+  { href: "#komunitas", label: "Komunitas & Sosmed" },
+  { href: BAKERY_INFO.address.googleMapsUrl, label: "Google Maps", external: true },
 ] as const;
 
-const OFFICIAL_CHANNELS = [
-  {
-    name: "Instagram",
-    handle: BAKERY_INFO.contact.instagramHandle,
-    href: BAKERY_INFO.contact.instagramUrl,
-  },
-  {
-    name: "Tokopedia",
-    handle: "5.0★ · 5.161+ terjual",
-    href: BAKERY_INFO.marketplaceLinks.tokopediaUrl,
-  },
-  {
-    name: "Shopee",
-    handle: "Toko Resmi",
-    href: BAKERY_INFO.marketplaceLinks.shopeeUrl,
-  },
-  {
-    name: "GoFood",
-    handle: "5.0★ · Pesan Cepat",
-    href: BAKERY_INFO.marketplaceLinks.gofoodUrl,
-  },
-  {
-    name: "GrabFood",
-    handle: "Area Tangerang",
-    href: BAKERY_INFO.marketplaceLinks.grabfoodUrl,
-  },
-  {
-    name: "ShopeeFood",
-    handle: "Promo Ongkir",
-    href: BAKERY_INFO.marketplaceLinks.shopeefoodUrl,
-  },
-] as const;
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
+/**
+ * Airy, warm bakery footer in Deep Roasted Espresso (#1E1510) + Warm Cream (#FFF1E0) + Bakery Orange (#EA580C):
+ * Harmonizes with the chocolate-brown & golden tones of Jenju Bakery's real logo while keeping mobile super spacious.
+ */
 export function LocationFooter() {
+  const waUrl = buildBulkOrderInquiryUrl("Halo Jenju Bakery, saya ingin bertanya tentang menu kue");
+
   return (
     <footer
       id="lokasi"
       aria-labelledby="footer-location-heading"
-      className="scroll-mt-24 border-t-4 border-bakery-orange bg-[#134E4A] text-white"
+      className="scroll-mt-24 border-t-[3px] border-bakery-orange bg-[#1E1510] text-[#F5EAE0]"
     >
-      <div className="mx-auto max-w-7xl px-5 py-11 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-10">
-          {/* Block 1: Brand Badge + Address + Orange Maps CTA */}
-          <div className="lg:col-span-4">
-            <div className="inline-flex rounded-xl bg-white px-3.5 py-2 shadow-sm">
+      <div className="mx-auto max-w-7xl px-5 pt-11 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+        {/* Top Row: Real Jenju Bakery Logo + Clean Social Action Icons (Milk Bar Rhythm) */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-8">
+          <div className="flex items-center gap-3.5">
+            <div className="inline-flex rounded-xl bg-white px-3 py-1.5 shadow-sm">
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
                 width={520}
                 height={439}
-                className="h-11 w-auto object-contain"
+                className="h-9 w-auto object-contain sm:h-10"
               />
             </div>
-
-            <h2
-              id="footer-location-heading"
-              className="mt-4 font-display text-lg font-black tracking-tight text-cream uppercase sm:text-xl"
-            >
-              Mampir ke Toko &amp; Dapur Kami
-            </h2>
-
-            <div className="mt-2.5 flex items-start gap-2.5 text-sm leading-relaxed text-teal-50">
-              <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-orange-400"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="font-bold text-white">
-                  {BAKERY_INFO.address.street}
-                </p>
-                <p className="text-teal-100/90">
-                  {BAKERY_INFO.address.area}, {BAKERY_INFO.address.city}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <Button
-                asChild
-                variant="orange"
-                size="default"
-                className="w-full font-display text-xs font-black tracking-widest uppercase shadow-md sm:w-auto"
+            <div>
+              <h2
+                id="footer-location-heading"
+                className="font-display text-base font-black tracking-wide text-cream uppercase sm:text-lg"
               >
-                <a
-                  href={BAKERY_INFO.address.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Navigation className="h-4 w-4" aria-hidden="true" />
-                  <span>Petunjuk Arah Google Maps</span>
-                </a>
-              </Button>
+                {BAKERY_INFO.brandName}
+              </h2>
+              <p className="text-xs text-[#CBB8A6]">
+                Dapur Kue Rumahan Keluarga &middot; Sejak {BAKERY_INFO.foundedYear}
+              </p>
             </div>
           </div>
 
-          {/* Block 2 & 3: Milk Bar-Style Clean 2-Column Side-by-Side Grid on Mobile (`JELAJAHI` | `KANAL RESMI`) */}
-          <div className="grid grid-cols-2 gap-6 lg:col-span-4 lg:gap-8">
+          <div className="flex items-center gap-2">
+            <a
+              href={BAKERY_INFO.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${BAKERY_INFO.contact.instagramHandle}`}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/6 text-cream transition-colors hover:border-bakery-orange hover:bg-bakery-orange hover:text-white"
+            >
+              <InstagramIcon className="h-4.5 w-4.5" />
+            </a>
+
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Jenju Bakery"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/6 text-cream transition-colors hover:border-bakery-orange hover:bg-bakery-orange hover:text-white"
+            >
+              <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+            </a>
+
+            <a
+              href={BAKERY_INFO.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buka Google Maps Jenju Bakery"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/6 text-cream transition-colors hover:border-bakery-orange hover:bg-bakery-orange hover:text-white"
+            >
+              <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* Main Content: Airy 2-Column Nav on Mobile + Clean Store Info (Spacious & Uncluttered!) */}
+        <div className="mt-8 grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-10">
+          {/* 2-Column Clean Links (Exact Milk Bar Mobile Rhythm) */}
+          <div className="grid grid-cols-2 gap-6 lg:col-span-5 lg:gap-8">
             <div>
-              <h3 className="font-display text-xs font-black tracking-widest text-cream uppercase sm:text-sm">
-                Jelajahi
+              <h3 className="font-display text-xs font-black tracking-widest text-cream uppercase">
+                Menu Kami
               </h3>
-              <ul className="mt-3.5 space-y-2.5 text-sm text-teal-50/90">
-                {FOOTER_NAV_LINKS.map((link) => (
+              <ul className="mt-3.5 space-y-2.5 text-sm text-[#E2D2C3]">
+                {MENU_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="transition-colors hover:text-orange-300"
+                      className="transition-colors hover:text-orange-400"
                     >
                       {link.label}
                     </a>
@@ -129,85 +133,97 @@ export function LocationFooter() {
             </div>
 
             <div>
-              <h3 className="font-display text-xs font-black tracking-widest text-cream uppercase sm:text-sm">
-                Kanal Resmi
+              <h3 className="font-display text-xs font-black tracking-widest text-cream uppercase">
+                Informasi
               </h3>
-              <ul className="mt-3.5 space-y-2.5 text-sm text-teal-50/90">
-                {OFFICIAL_CHANNELS.map((channel) => (
-                  <li key={channel.name}>
-                    <a
-                      href={channel.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-orange-300"
-                    >
-                      <span>{channel.name}</span>
-                      <ExternalLink
-                        className="h-3 w-3 shrink-0 text-orange-300/90"
-                        aria-hidden="true"
-                      />
-                    </a>
+              <ul className="mt-3.5 space-y-2.5 text-sm text-[#E2D2C3]">
+                {INFO_LINKS.map((link) => (
+                  <li key={link.label}>
+                    {"external" in link && link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-orange-400"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <a
+                        href={link.href}
+                        className="transition-colors hover:text-orange-400"
+                      >
+                        {link.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Block 4: Jam Buka & Jadwal Pengiriman */}
-          <div className="lg:col-span-4">
-            <h3 className="flex items-center gap-2 font-display text-xs font-black tracking-widest text-cream uppercase sm:text-sm">
-              <Clock className="h-4 w-4 text-orange-400" aria-hidden="true" />
-              <span>Jam Buka Toko</span>
-            </h3>
-
-            <dl className="mt-3 space-y-2 text-xs sm:text-sm">
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/8 px-3.5 py-2.5">
-                <dt className="text-teal-100">
-                  {BAKERY_INFO.operatingHours.weekdayLabel}
-                </dt>
-                <dd className="price-idr tabular-nums font-bold text-white">
-                  {BAKERY_INFO.operatingHours.weekdayHours}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/8 px-3.5 py-2.5">
-                <dt className="text-teal-100">
-                  {BAKERY_INFO.operatingHours.holidayLabel}
-                </dt>
-                <dd className="price-idr tabular-nums font-bold text-white">
-                  {BAKERY_INFO.operatingHours.holidayHours}
-                </dd>
-              </div>
-            </dl>
-
-            <h3 className="mt-5 flex items-center gap-2 font-display text-xs font-black tracking-widest text-cream uppercase sm:text-sm">
-              <Truck className="h-4 w-4 text-orange-400" aria-hidden="true" />
-              <span>Info Pengiriman</span>
-            </h3>
-
-            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-teal-100/90">
-              <li>
+          {/* Store Location & Operating Hours (Clean, Zero Heavy Nested Boxes) */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7 lg:gap-8">
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-xs font-black tracking-widest text-cream uppercase">
+                <MapPin className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                <span>Alamat Toko</span>
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#E2D2C3]">
                 <strong className="font-bold text-white">
-                  Instant &amp; Sameday:
-                </strong>{" "}
-                Setiap hari termasuk Minggu (batas Sameday 14.00 WIB).
-              </li>
-              <li>
-                <strong className="font-bold text-white">Reguler:</strong>{" "}
-                Senin–Sabtu · <strong className="font-bold text-white">Ambil di Toko:</strong> Bebas ongkir.
-              </li>
-            </ul>
+                  {BAKERY_INFO.address.street}
+                </strong>
+                <br />
+                {BAKERY_INFO.address.area}, {BAKERY_INFO.address.city}
+              </p>
+
+              <a
+                href={BAKERY_INFO.address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-bakery-orange px-4 py-2 font-display text-[11px] font-black tracking-widest text-white uppercase transition-colors hover:bg-bakery-orange-hover"
+              >
+                <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Buka Google Maps</span>
+              </a>
+            </div>
+
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-xs font-black tracking-widest text-cream uppercase">
+                <Clock className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                <span>Jam Buka &amp; Pengiriman</span>
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-[#E2D2C3]">
+                <li className="flex items-center justify-between gap-2">
+                  <span>{BAKERY_INFO.operatingHours.weekdayLabel}</span>
+                  <span className="price-idr tabular-nums font-bold text-white">
+                    {BAKERY_INFO.operatingHours.weekdayHours}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-2">
+                  <span>{BAKERY_INFO.operatingHours.holidayLabel}</span>
+                  <span className="price-idr tabular-nums font-bold text-white">
+                    {BAKERY_INFO.operatingHours.holidayHours}
+                  </span>
+                </li>
+              </ul>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#B9A491]">
+                Kurir Instan &amp; Sameday tersedia setiap hari termasuk Minggu.
+                Pengiriman Reguler Senin–Sabtu.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Copyright Strip (Clean Pipe-Separated like Milk Bar Mobile!) */}
-        <div className="mt-9 border-t border-white/15 pt-5 text-xs leading-relaxed text-teal-100/80">
+        {/* Bottom Minimal Legal Bar */}
+        <div className="mt-9 border-t border-white/10 pt-5 text-xs leading-relaxed text-[#B9A491]">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>
               &copy; {new Date().getFullYear()} {BAKERY_INFO.brandName} (dulu{" "}
               {BAKERY_INFO.formerName})
             </span>
             <span aria-hidden="true">|</span>
-            <span>Dapur Rumahan Sejak {BAKERY_INFO.foundedYear}</span>
+            <span>Taman Poris Gaga, Tangerang</span>
             <span aria-hidden="true">|</span>
             <span>100% Halal &amp; Tanpa Pengawet</span>
           </p>
