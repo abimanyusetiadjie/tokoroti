@@ -1,19 +1,35 @@
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  MapPin,
+  Package,
+  Store,
+  Truck,
+  Zap,
+} from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
+import type { DeliveryMethod } from "@/types";
+import { Button } from "@/components/ui/button";
 
-interface OfficialChannelLink {
-  id: string;
-  name: string;
-  meta: string;
-  href: string;
+function DeliveryIcon({ method }: { method: DeliveryMethod }) {
+  switch (method) {
+    case "PICKUP":
+      return <Store className="h-4 w-4 text-amber-400" aria-hidden="true" />;
+    case "INSTANT":
+      return <Zap className="h-4 w-4 text-amber-400" aria-hidden="true" />;
+    case "SAMEDAY":
+      return <Truck className="h-4 w-4 text-amber-400" aria-hidden="true" />;
+    case "REGULER":
+      return <Package className="h-4 w-4 text-amber-400" aria-hidden="true" />;
+  }
 }
 
-const OFFICIAL_CHANNELS: readonly OfficialChannelLink[] = [
+const OFFICIAL_CHANNELS = [
   {
     id: "instagram",
     name: `Instagram ${BAKERY_INFO.contact.instagramHandle}`,
-    meta: "Katalog harian & hampers",
+    meta: "Update menu & hampers",
     href: BAKERY_INFO.contact.instagramUrl,
   },
   {
@@ -53,44 +69,38 @@ export function LocationFooter() {
     <footer
       id="lokasi"
       aria-labelledby="location-footer-heading"
-      className="scroll-mt-24 bg-[#191410] text-[#F2ECE2] sm:scroll-mt-28"
+      className="scroll-mt-24 bg-stone-900 text-stone-200 sm:scroll-mt-28"
     >
-      {/* 1. Architectural Delivery Schedule Ledger */}
-      <div className="border-b border-white/12">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[10px] font-semibold tracking-[0.24em] text-[#DFC498] uppercase sm:text-[11px]">
-                Layanan Pengambilan &amp; Pengiriman
-              </p>
-              <h2
-                id="location-footer-heading"
-                className="mt-2 font-display text-3xl font-normal tracking-tight text-[#FAF6EF] sm:text-4xl"
-              >
-                Jadwal Pengiriman &amp; Lokasi Dapur
-              </h2>
-            </div>
-            <p className="max-w-sm text-xs leading-relaxed text-[#C2B6A8]">
-              Kurir Instan &amp; Sameday tersedia setiap hari termasuk Minggu.
-              Pengiriman Reguler setiap Senin–Sabtu.
-            </p>
-          </div>
+      {/* 1. Delivery Schedule */}
+      <div className="border-b border-stone-800">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+          <h2
+            id="location-footer-heading"
+            className="text-xl font-bold tracking-tight text-white sm:text-2xl"
+          >
+            Jadwal Pengiriman &amp; Lokasi Toko
+          </h2>
+          <p className="mt-1 text-sm text-stone-400">
+            Kurir Instan &amp; Sameday tersedia setiap hari termasuk Minggu.
+            Pengiriman Reguler tersedia Senin–Sabtu.
+          </p>
 
-          <div className="mt-8 grid grid-cols-1 divide-y divide-white/12 border-y border-white/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {BAKERY_INFO.deliverySchedules.map((schedule, index) => (
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {BAKERY_INFO.deliverySchedules.map((schedule) => (
               <div
                 key={schedule.method}
-                className={`py-5 sm:px-5 sm:py-6 first:sm:pl-0 last:lg:pr-0 ${
-                  index >= 2 ? "sm:border-t sm:border-white/12 lg:border-t-0" : ""
-                } ${index % 2 === 1 ? "sm:border-l sm:border-white/12" : ""}`}
+                className="rounded-xl border border-stone-800 bg-stone-800/40 p-4"
               >
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#B8935E] uppercase">
-                  0{index + 1} · {schedule.label}
-                </p>
-                <p className="mt-2 text-xs font-medium text-[#FAF6EF]">
+                <div className="flex items-center gap-2">
+                  <DeliveryIcon method={schedule.method} />
+                  <h3 className="text-sm font-bold text-white">
+                    {schedule.label}
+                  </h3>
+                </div>
+                <p className="mt-2 text-xs font-semibold text-amber-400">
                   {schedule.availability}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#B8ACA0]">
+                <p className="mt-1 text-xs leading-relaxed text-stone-400">
                   {schedule.description}
                 </p>
               </div>
@@ -99,67 +109,58 @@ export function LocationFooter() {
         </div>
       </div>
 
-      {/* 2. Main Maison Address, Hours & Minimalist Official Links Hub */}
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Maison Identity, Address & Hours */}
+      {/* 2. Address, Hours & Official Channels */}
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Address & Hours */}
           <div className="lg:col-span-5">
-            <p className="font-display text-2xl font-semibold tracking-[0.14em] text-[#FAF6EF] uppercase sm:text-3xl">
+            <p className="text-lg font-extrabold tracking-tight text-white">
               {BAKERY_INFO.brandName}
             </p>
-            <p className="mt-1 font-display text-sm italic text-[#DFC498]">
-              Sebelumnya {BAKERY_INFO.formerName} · Est.{" "}
+            <p className="mt-0.5 text-xs text-stone-400">
+              Sebelumnya {BAKERY_INFO.formerName} · Sejak{" "}
               {BAKERY_INFO.foundedYear}
             </p>
 
-            <div className="mt-7 space-y-5 text-sm">
-              <div className="flex items-start gap-3">
+            <div className="mt-5 space-y-4 text-sm">
+              <div className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#B8935E]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.18em] text-[#B8ACA0] uppercase">
-                    Alamat Dapur &amp; Pickup
+                  <p className="text-xs font-semibold text-stone-400">
+                    Alamat Toko &amp; Pickup
                   </p>
-                  <p className="mt-1 leading-relaxed text-[#FAF6EF]">
+                  <p className="mt-0.5 leading-relaxed text-stone-100">
                     {BAKERY_INFO.address.full}
                   </p>
-                  <a
-                    href={BAKERY_INFO.address.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 border-b border-[#B8935E] pb-0.5 text-[11px] font-semibold tracking-[0.16em] text-[#DFC498] uppercase transition-colors hover:border-white hover:text-white"
-                  >
-                    <span>Buka di Google Maps</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 border-t border-white/10 pt-5">
+              <div className="flex items-start gap-2.5">
                 <Clock
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#B8935E]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
                   aria-hidden="true"
                 />
                 <div className="w-full">
-                  <p className="text-[10px] font-semibold tracking-[0.18em] text-[#B8ACA0] uppercase">
+                  <p className="text-xs font-semibold text-stone-400">
                     Jam Operasional
                   </p>
-                  <dl className="mt-2 space-y-1.5 text-xs sm:text-sm">
+                  <dl className="mt-1 space-y-1 text-xs sm:text-sm">
                     <div className="flex items-center justify-between gap-4">
-                      <dt className="text-[#C2B6A8]">
+                      <dt className="text-stone-400">
                         {BAKERY_INFO.operatingHours.weekdayLabel}
                       </dt>
-                      <dd className="price-idr tabular-nums font-medium text-[#FAF6EF]">
+                      <dd className="price-idr tabular-nums font-semibold text-white">
                         {BAKERY_INFO.operatingHours.weekdayHours}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-4">
-                      <dt className="text-[#C2B6A8]">
+                      <dt className="text-stone-400">
                         {BAKERY_INFO.operatingHours.holidayLabel}
                       </dt>
-                      <dd className="price-idr tabular-nums font-medium text-[#FAF6EF]">
+                      <dd className="price-idr tabular-nums font-semibold text-white">
                         {BAKERY_INFO.operatingHours.holidayHours}
                       </dd>
                     </div>
@@ -167,22 +168,35 @@ export function LocationFooter() {
                 </div>
               </div>
             </div>
+
+            <div className="mt-5">
+              <Button asChild variant="default" size="default">
+                <a
+                  href={BAKERY_INFO.address.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  <span>Buka di Google Maps</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
           </div>
 
-          {/* Right: Minimalist Official Channels Directory (Linktree Replacement) */}
+          {/* Official Links Hub */}
           <div className="lg:col-span-7">
-            <p className="text-[10px] font-semibold tracking-[0.22em] text-[#DFC498] uppercase">
+            <h3 className="text-base font-bold text-white">
               Kanal Resmi {BAKERY_INFO.brandName}
-            </p>
-            <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#C2B6A8] sm:text-sm">
-              Seluruh platform resmi kami dalam satu direktori. Untuk harga
-              paling hemat tanpa potongan admin marketplace, pesan langsung
-              melalui website ini.
+            </h3>
+            <p className="mt-1 text-xs text-stone-400 sm:text-sm">
+              Temukan kami di media sosial dan platform pesan antar berikut, atau
+              pesan langsung di website ini untuk harga lebih hemat.
             </p>
 
             <nav
               aria-label="Tautan kanal resmi Jenju Bakery"
-              className="mt-6 grid grid-cols-1 gap-x-8 sm:grid-cols-2"
+              className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
             >
               {OFFICIAL_CHANNELS.map((channel) => (
                 <a
@@ -190,16 +204,18 @@ export function LocationFooter() {
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-14 items-center justify-between border-b border-white/12 py-3 transition-colors hover:border-[#B8935E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8935E]"
+                  className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-stone-800 bg-stone-800/50 px-3.5 py-2.5 transition-colors hover:border-amber-500/60 hover:bg-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                 >
-                  <div className="min-w-0 pr-3">
-                    <p className="text-sm font-medium text-[#FAF6EF] transition-colors group-hover:text-[#DFC498]">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-white">
                       {channel.name}
                     </p>
-                    <p className="text-[11px] text-[#A99D90]">{channel.meta}</p>
+                    <p className="truncate text-xs text-stone-400">
+                      {channel.meta}
+                    </p>
                   </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#B8935E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  <ExternalLink
+                    className="h-4 w-4 shrink-0 text-stone-400"
                     aria-hidden="true"
                   />
                 </a>
@@ -208,8 +224,8 @@ export function LocationFooter() {
           </div>
         </div>
 
-        {/* 3. Copyright Strip (Generous bottom padding so FloatingCartBar never overlaps) */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/12 pt-6 pb-20 text-center text-[11px] text-[#A99D90] sm:flex-row sm:pb-24 sm:text-left">
+        {/* Copyright (Generous bottom padding so FloatingCartBar never covers text) */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-stone-800 pt-6 pb-20 text-center text-xs text-stone-400 sm:flex-row sm:pb-24 sm:text-left">
           <p>
             &copy; {BAKERY_INFO.foundedYear}–2026 {BAKERY_INFO.brandName} (dulu{" "}
             {BAKERY_INFO.formerName}). Seluruh hak cipta dilindungi.

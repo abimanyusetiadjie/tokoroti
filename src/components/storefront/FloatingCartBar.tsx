@@ -22,27 +22,30 @@ export function FloatingCartBar() {
     <div
       role="region"
       aria-label="Ringkasan keranjang belanja"
-      className="pointer-events-none fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl sm:inset-x-4 sm:bottom-6"
+      className="pointer-events-none fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl sm:inset-x-4 sm:bottom-5"
     >
-      <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-[4px] border border-[#B8935E]/35 bg-[#191410]/96 px-4 py-3 text-[#FAF6EF] shadow-2xl shadow-black/30 backdrop-blur-md sm:px-5">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center border border-[#B8935E]/40 text-[#DFC498]">
-            <ShoppingBag className="h-4 w-4 stroke-[1.6]" aria-hidden="true" />
-            <span className="price-idr tabular-nums absolute -top-2 -right-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8935E] px-1 text-[10px] font-bold text-[#140F0C]">
+      <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white/98 px-4 py-3 shadow-xl shadow-stone-900/10 backdrop-blur-md">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-800">
+            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+            <span className="price-idr tabular-nums absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-800 px-1 text-[11px] font-bold text-white">
               {totals.totalQty}
             </span>
           </div>
 
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold tracking-[0.16em] text-[#DFC498] uppercase">
-              {totals.totalQty} Sajian Dipilih
+            <p className="text-xs font-medium text-stone-500">
+              <span className="price-idr tabular-nums font-semibold text-stone-900">
+                {totals.totalQty} item
+              </span>{" "}
+              di keranjang
             </p>
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <p className="price-idr tabular-nums text-base font-semibold text-[#FAF6EF] sm:text-lg">
+              <p className="price-idr tabular-nums text-base font-bold text-stone-900">
                 {formatIDR(totals.subtotal)}
               </p>
               {totals.totalSavings > 0 ? (
-                <span className="price-idr tabular-nums hidden text-[11px] text-[#9FD6B9] sm:inline">
+                <span className="price-idr tabular-nums hidden text-xs font-semibold text-emerald-700 sm:inline">
                   Hemat {formatIDR(totals.totalSavings)}
                 </span>
               ) : null}
@@ -51,13 +54,13 @@ export function FloatingCartBar() {
         </div>
 
         <Button
-          variant="ivory"
+          variant="default"
           size="default"
           onClick={() => setCartOpen(true)}
-          className="shrink-0 px-4 text-xs font-semibold tracking-[0.14em] uppercase sm:px-6"
+          className="shrink-0"
         >
           <span>Lanjut Pesan</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
     </div>

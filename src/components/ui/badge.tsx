@@ -8,27 +8,19 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[var(--accent-caramel)] text-white",
-        soft: "bg-[var(--accent-soft)] text-[var(--accent-caramel)]",
-        bestseller: "bg-[var(--accent-caramel)] text-white shadow-xs",
-        hampers:
-          "border-[#E3CBB8] bg-[var(--accent-soft)] text-[var(--text-primary)]",
-        outline:
-          "border-[var(--border-warm)] bg-[var(--bg-surface)] text-[var(--text-secondary)]",
-        aman: "bg-[var(--status-aman-bg)] text-[var(--status-aman-text)]",
-        menipis:
-          "bg-[var(--status-menipis-bg)] text-[var(--status-menipis-text)]",
-        kritis: "bg-[var(--status-kritis-bg)] text-[var(--status-kritis-text)]",
-        directWeb:
-          "bg-[var(--status-direct-web-bg)] text-[var(--status-direct-web-text)]",
-        shopee:
-          "bg-[var(--status-shopee-bg)] text-[var(--status-shopee-text)]",
-        tokopedia:
-          "bg-[var(--status-tokopedia-bg)] text-[var(--status-tokopedia-text)]",
-        gofood:
-          "bg-[var(--status-gofood-bg)] text-[var(--status-gofood-text)]",
-        walkIn:
-          "bg-[var(--status-walk-in-bg)] text-[var(--status-walk-in-text)]",
+        default: "bg-amber-800 text-white",
+        soft: "bg-amber-50 text-amber-900 border-amber-200/80",
+        bestseller: "bg-amber-800 text-white shadow-xs",
+        hampers: "border-amber-200 bg-amber-50 text-amber-900",
+        outline: "border-stone-200 bg-white text-stone-700",
+        aman: "bg-emerald-50 text-emerald-700",
+        menipis: "bg-amber-50 text-amber-800",
+        kritis: "bg-red-50 text-red-700",
+        directWeb: "bg-emerald-50 text-emerald-700",
+        shopee: "bg-orange-50 text-orange-700",
+        tokopedia: "bg-emerald-50 text-emerald-700",
+        gofood: "bg-red-50 text-red-700",
+        walkIn: "bg-stone-100 text-stone-700",
       },
     },
     defaultVariants: {

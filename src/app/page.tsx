@@ -7,6 +7,7 @@ import { BrandStorySection } from "@/components/storefront/BrandStorySection";
 import { CartDrawer } from "@/components/storefront/CartDrawer";
 import { FloatingCartBar } from "@/components/storefront/FloatingCartBar";
 import { HeroSection } from "@/components/storefront/HeroSection";
+import { HowToOrderSection } from "@/components/storefront/HowToOrderSection";
 import { LocationFooter } from "@/components/storefront/LocationFooter";
 import { Navbar } from "@/components/storefront/Navbar";
 import { SignatureCollection } from "@/components/storefront/SignatureCollection";
@@ -20,7 +21,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col bg-stone-50">
       <JsonLdSchema />
       <Navbar />
 
@@ -29,6 +30,7 @@ export default function HomePage() {
         <TrustBar />
         <SignatureCollection availableImageMap={availableImageMap} />
         <StorefrontCatalogShell availableImageMap={availableImageMap} />
+        <HowToOrderSection />
         <BrandStorySection />
       </main>
 

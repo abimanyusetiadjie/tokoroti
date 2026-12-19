@@ -63,7 +63,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-[4px] border border-[var(--border-warm)] bg-[var(--bg-surface)] p-5 text-[var(--text-primary)] shadow-2xl focus:outline-none sm:p-6 data-[state=open]:animate-[jenju-dialog-in_180ms_ease-out] data-[state=closed]:animate-[jenju-dialog-out_140ms_ease-in]",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 shadow-xl focus:outline-none sm:p-6 data-[state=open]:animate-[jenju-dialog-in_180ms_ease-out] data-[state=closed]:animate-[jenju-dialog-out_140ms_ease-in]",
           className
         )}
         {...props}

@@ -80,17 +80,17 @@ export function CatalogSection({
   const activeCategoryMeta = React.useMemo(() => {
     if (activeCategory === "all") {
       return {
-        label: "Koleksi Lengkap",
+        label: "Menu Kue Jenju Bakery",
         description:
-          "Seluruh 28 kreasi Bika Ambon Medan, aneka bolu lembut, brownies, rolen, hingga hampers — dipanggang segar setiap pagi.",
+          "Pilih Bika Ambon Medan, aneka bolu, brownies, rolen, roti lembut, dan hampers — dipanggang segar setiap pagi.",
       };
     }
     const found = PRODUCT_CATEGORIES.find((cat) => cat.id === activeCategory);
     return {
-      label: found?.label ?? "Koleksi Menu",
+      label: found?.label ?? "Menu Kue",
       description:
         found?.description ??
-        "Pilihan kue segar rumahan halal dan tanpa pengawet.",
+        "Pilihan kue rumahan halal dan tanpa bahan pengawet.",
     };
   }, [activeCategory]);
 
@@ -108,33 +108,32 @@ export function CatalogSection({
     <section
       id="katalog"
       aria-labelledby="catalog-heading"
-      className="scroll-mt-20 bg-[var(--bg-cream)] pt-16 pb-20 sm:scroll-mt-28 sm:pt-24 sm:pb-28"
+      className="scroll-mt-20 bg-stone-50 pb-14 sm:scroll-mt-28 sm:pb-20"
     >
-      {/* Poised Editorial Section Header */}
-      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.24em] text-[var(--accent-gold)] uppercase">
-              La Carte · Katalog Langsung Dapur
-            </p>
             <h2
               id="catalog-heading"
-              className="mt-2 font-display text-3xl font-normal tracking-tight text-[var(--text-primary)] sm:text-5xl"
+              className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl"
             >
               {activeCategoryMeta.label}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-1 max-w-2xl text-sm text-stone-600">
               {activeCategoryMeta.description}
             </p>
           </div>
 
-          <p className="price-idr tabular-nums shrink-0 text-xs font-medium tracking-[0.06em] text-[var(--text-secondary)]">
-            {filteredProducts.length} dari {PRODUCTS.length} sajian
+          <p className="price-idr tabular-nums shrink-0 text-xs font-medium text-stone-500">
+            Menampilkan{" "}
+            <span className="font-bold text-stone-900">
+              {filteredProducts.length}
+            </span>{" "}
+            dari {PRODUCTS.length} produk
           </p>
         </div>
       </div>
 
-      {/* Sticky Minimalist Underline Category Bar */}
       <CategoryTabs
         activeCategory={activeCategory}
         onCategoryChange={onCategoryChange}
@@ -143,10 +142,9 @@ export function CatalogSection({
         categoryCounts={categoryCounts}
       />
 
-      {/* Airy Frameless Patisserie Gallery Grid */}
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-14">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -157,32 +155,30 @@ export function CatalogSection({
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center border border-[var(--border-warm)] bg-[var(--bg-surface)] px-6 py-16 text-center">
-            <SearchX
-              className="h-7 w-7 stroke-[1.5] text-[var(--accent-gold)]"
-              aria-hidden="true"
-            />
-            <h3 className="mt-4 font-display text-2xl font-medium text-[var(--text-primary)]">
-              Sajian yang dicari belum ditemukan
+          <div className="flex flex-col items-center justify-center rounded-xl border border-stone-200 bg-white px-6 py-14 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">
+              <SearchX className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold text-stone-900">
+              Kue tidak ditemukan
             </h3>
-            <p className="mt-1.5 max-w-md text-sm text-[var(--text-secondary)]">
-              Coba kata kunci lain seperti &ldquo;Bika Ambon&rdquo;,
-              &ldquo;Bolu Marmer&rdquo;, atau tampilkan seluruh menu kami.
+            <p className="mt-1 max-w-md text-sm text-stone-600">
+              Coba kata kunci lain seperti &ldquo;Bika Ambon&rdquo;, &ldquo;Bolu
+              Marmer&rdquo;, atau tampilkan semua menu.
             </p>
             <Button
               variant="outline"
               size="default"
               onClick={handleResetFilters}
-              className="mt-6 text-xs tracking-[0.14em] uppercase"
+              className="mt-5"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Tampilkan Semua Menu</span>
             </Button>
           </div>
         )}
       </div>
 
-      {/* Single Shared Variant Modal */}
       <ProductVariantModal
         product={selectedProduct}
         open={modalOpen}

@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { DemoModeBanner } from "@/components/shared/DemoModeBanner";
 import "./globals.css";
 
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -23,11 +15,11 @@ const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
 export const metadata: Metadata = {
   title: {
-    default: "Jenju Bakery — Artisan Heritage Bakery Sejak 2015",
+    default: "Jenju Bakery — Bika Ambon Medan & Aneka Bolu Tangerang",
     template: "%s | Jenju Bakery",
   },
   description:
-    "Bika Ambon Medan bersarang lembut dan aneka bolu rumahan Halal & tanpa pengawet sejak 2015 di Taman Poris Gaga, Cipondoh, Tangerang. Pesan langsung dari dapur kami lebih hemat.",
+    "Toko kue rumahan di Taman Poris Gaga, Cipondoh, Tangerang sejak 2015. Bika Ambon Medan, Bolu Marmer, Brownies, dan Hampers — 100% Halal & tanpa pengawet.",
   robots: isDemoMode
     ? {
         index: false,
@@ -51,11 +43,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
-    >
-      <body className="min-h-dvh overflow-x-clip bg-[var(--bg-cream)] font-sans text-[var(--text-primary)] antialiased selection:bg-[#B8935E]/25 selection:text-[var(--text-primary)]">
+    <html lang="id" className={plusJakartaSans.variable}>
+      <body className="min-h-dvh overflow-x-clip bg-stone-50 font-sans text-stone-900 antialiased">
         <DemoModeBanner />
         {children}
       </body>
