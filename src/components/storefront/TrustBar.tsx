@@ -1,80 +1,62 @@
-import { Award, BadgePercent, ShieldCheck, Star } from "lucide-react";
+import { BadgePercent, ShieldCheck, Truck } from "lucide-react";
 
-const TRUST_ITEMS = [
+const VALUE_PROPS = [
   {
-    id: "google",
-    title: "4.9★ Google Maps",
-    subtitle: "803+ ulasan pelanggan",
-    icon: "star" as const,
+    icon: ShieldCheck,
+    title: "Fresh Baked & 100% Halal",
+    description:
+      "Dipanggang baru setiap pagi mulai 06.30 WIB tanpa bahan pengawet, memakai mentega pilihan sesuai resep keluarga sejak 2015.",
   },
   {
-    id: "sales",
-    title: "5.161+ Kue Terjual",
-    subtitle: "5.0★ Tokopedia & GoFood",
-    icon: "award" as const,
+    icon: BadgePercent,
+    title: "Harga Direct Lebih Hemat",
+    description:
+      "Pesan langsung lewat website ini hemat Rp6.000–Rp14.000 per kotak karena bebas biaya admin marketplace.",
   },
   {
-    id: "halal",
-    title: "100% Halal & Fresh",
-    subtitle: "Tanpa bahan pengawet",
-    icon: "shield" as const,
+    icon: Truck,
+    title: "Kirim Instan Setiap Hari",
+    description:
+      "Kurir Instant & Sameday aktif setiap hari termasuk Minggu, atau ambil langsung hangat di toko Taman Poris Gaga.",
   },
-  {
-    id: "savings",
-    title: "Harga Lebih Hemat",
-    subtitle: "Hemat Rp6rb–Rp14rb/kotak",
-    icon: "savings" as const,
-  },
-];
-
-function TrustIcon({ icon }: { icon: (typeof TRUST_ITEMS)[number]["icon"] }) {
-  switch (icon) {
-    case "star":
-      return (
-        <Star
-          className="h-5 w-5 fill-amber-500 text-amber-500"
-          aria-hidden="true"
-        />
-      );
-    case "award":
-      return <Award className="h-5 w-5 text-amber-800" aria-hidden="true" />;
-    case "shield":
-      return (
-        <ShieldCheck className="h-5 w-5 text-emerald-700" aria-hidden="true" />
-      );
-    case "savings":
-      return (
-        <BadgePercent className="h-5 w-5 text-emerald-700" aria-hidden="true" />
-      );
-  }
-}
+] as const;
 
 export function TrustBar() {
   return (
     <section
-      aria-label="Keunggulan Jenju Bakery"
-      className="border-y border-stone-200 bg-stone-50"
+      aria-labelledby="why-jenju-heading"
+      className="w-full bg-cream py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {TRUST_ITEMS.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-center gap-3 rounded-xl border border-stone-200/80 bg-white p-3.5 shadow-2xs"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100">
-                <TrustIcon icon={item.icon} />
-              </div>
-              <div className="min-w-0">
-                <p className="price-idr tabular-nums text-xs font-bold text-stone-900 sm:text-sm">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2
+          id="why-jenju-heading"
+          className="text-center font-display text-2xl font-black tracking-tight text-forest uppercase sm:text-3xl"
+        >
+          Kenapa Pesan di Jenju Bakery?
+        </h2>
+
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 md:grid-cols-3 lg:gap-12">
+          {VALUE_PROPS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="flex flex-col items-center text-center"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-forest bg-sage text-forest shadow-xs">
+                  <Icon className="h-7 w-7 stroke-[2]" aria-hidden="true" />
+                </div>
+
+                <h3 className="mt-5 font-display text-base font-black tracking-wide text-forest uppercase sm:text-lg">
                   {item.title}
-                </p>
-                <p className="mt-0.5 text-[11px] text-stone-500 sm:text-xs">
-                  {item.subtitle}
+                </h3>
+
+                <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {item.description}
                 </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

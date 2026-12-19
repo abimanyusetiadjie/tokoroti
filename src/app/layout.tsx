@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 
 import { DemoModeBanner } from "@/components/shared/DemoModeBanner";
 import "./globals.css";
@@ -8,6 +8,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -43,8 +50,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={plusJakartaSans.variable}>
-      <body className="min-h-dvh overflow-x-clip bg-stone-50 font-sans text-stone-900 antialiased">
+    <html
+      lang="id"
+      className={`${plusJakartaSans.variable} ${outfit.variable}`}
+    >
+      <body className="min-h-dvh overflow-x-clip bg-white font-sans text-forest antialiased selection:bg-bakery-orange/20 selection:text-forest">
         <DemoModeBanner />
         {children}
       </body>

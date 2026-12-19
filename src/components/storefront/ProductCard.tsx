@@ -1,42 +1,24 @@
 "use client";
 
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, SlidersHorizontal } from "lucide-react";
 
-import { PRODUCT_CATEGORIES } from "@/data/products";
-import { formatIDR } from "@/lib/formatters";
-import { cn } from "@/lib/utils";
+import { formatIDR, getMarketplaceSavings } from "@/lib/formatters";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
-import type { Product, ProductBadge } from "@/types";
+import type { Product } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
-import { Badge, type BadgeProps } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-
-const CATEGORY_LABEL_MAP: Record<string, string> = Object.fromEntries(
-  PRODUCT_CATEGORIES.map((category) => [category.id, category.shortLabel])
-);
-
-function getBadgeVariant(badge: ProductBadge): BadgeProps["variant"] {
-  switch (badge) {
-    case "Best Seller":
-      return "bestseller";
-    case "Hampers":
-      return "hampers";
-    case "Favorit":
-    case "Rekomendasi Owner":
-      return "soft";
-  }
-}
 
 export interface ProductCardProps {
   product: Product;
-  hasLocalImage?: boolean;
-  onOpenVariantModal: (product: Product) => void;
+  categoryLabel: string;
+  hasLocalImage: boolean;
+  onOpenVariants: (product: Product) => void;
 }
 
 export function ProductCard({
   product,
-  hasLocalImage = false,
-  onOpenVariantModal,
+  categoryLabel,
+  hasLocalImage,
+  onOpenVariants,
 }: ProductCardProps) {
   const isStoreReady = useStoreReady();
   const cart = useJenjuStore((state) => state.cart);
@@ -44,216 +26,179 @@ export function ProductCard({
   const updateQuantity = useJenjuStore((state) => state.updateQuantity);
 
   const hasVariants = Boolean(product.variants && product.variants.length > 0);
-  const hasPriceRange = Boolean(
-    product.variants &&
-      new Set(product.variants.map((variant) => variant.directPrice)).size > 1
-  );
-
   const defaultCartKey = `${product.id}__default`;
-  const matchingCartItems = isStoreReady
-    ? cart.filter((item) => item.productId === product.id)
-    : [];
-  const totalProductQty = matchingCartItems.reduce(
-    (sum, item) => sum + item.quantity,
-    0
+
+  const directCartQty = isStoreReady
+    ? cart.find((item) => item.cartKey === defaultCartKey)?.quantity ?? 0
+    : 0;
+
+  const totalProductQty = isStoreReady
+    ? cart
+        .filter((item) => item.productId === product.id)
+        .reduce((sum, item) => sum + item.quantity, 0)
+    : 0;
+
+  const savings = getMarketplaceSavings(
+    product.directPrice,
+    product.marketplacePrice
   );
-  const primaryCartItem =
-    matchingCartItems.length === 1 ? matchingCartItems[0] : undefined;
 
-  const categoryLabel = CATEGORY_LABEL_MAP[product.category] ?? "Jenju Bakery";
   const primaryBadge = product.badges?.[0];
-
-  const savings =
-    product.marketplacePrice !== undefined &&
-    product.marketplacePrice > product.directPrice
-      ? product.marketplacePrice - product.directPrice
-      : 0;
 
   const handleQuickAdd = () => {
     if (hasVariants) {
-      onOpenVariantModal(product);
+      onOpenVariants(product);
       return;
     }
 
-    addToCart({
-      cartKey: defaultCartKey,
-      productId: product.id,
-      name: product.name,
-      unitPrice: product.directPrice,
-      marketplaceUnitPrice: product.marketplacePrice,
-      image: product.image,
-      placeholder: product.placeholder,
-      stockItemId: product.stockItemId,
-    });
-  };
-
-  const handleDecrement = () => {
-    if (hasVariants && matchingCartItems.length > 1) {
-      onOpenVariantModal(product);
-      return;
-    }
-    const targetKey = primaryCartItem?.cartKey ?? defaultCartKey;
-    updateQuantity(targetKey, -1);
-  };
-
-  const handleIncrement = () => {
-    if (hasVariants && matchingCartItems.length > 1) {
-      onOpenVariantModal(product);
-      return;
-    }
-    const targetKey = primaryCartItem?.cartKey ?? defaultCartKey;
-    updateQuantity(targetKey, 1);
-  };
-
-  const handleCardInspect = () => {
-    if (hasVariants) {
-      onOpenVariantModal(product);
-    }
+    addToCart(
+      {
+        cartKey: defaultCartKey,
+        productId: product.id,
+        name: product.name,
+        unitPrice: product.directPrice,
+        marketplaceUnitPrice: product.marketplacePrice,
+        image: product.image,
+        placeholder: product.placeholder,
+        stockItemId: product.stockItemId,
+      },
+      1
+    );
   };
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-2xs transition-shadow duration-200 hover:shadow-md">
-      {/* Uniform 4:5 Product Image */}
-      <div
-        className={cn(
-          "relative aspect-[4/5] w-full overflow-hidden bg-stone-100",
-          hasVariants && "cursor-pointer"
-        )}
-        onClick={hasVariants ? handleCardInspect : undefined}
-      >
-        <ProductImage
-          name={product.name}
-          categoryLabel={categoryLabel}
-          placeholder={product.placeholder}
-          src={product.image}
-          hasLocalImage={hasLocalImage}
-          aspectClassName="aspect-[4/5]"
-          className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+    <article className="group flex flex-col">
+      {/* 1:1 Square Warm Cream (#FFF1E0) Milk Bar Photo Container */}
+      <div className="relative overflow-hidden rounded-2xl bg-cream">
+        <button
+          type="button"
+          onClick={() =>
+            hasVariants ? onOpenVariants(product) : handleQuickAdd()
+          }
+          aria-label={
+            hasVariants
+              ? `Pilih varian untuk ${product.name}`
+              : `Tambah ${product.name} ke keranjang`
+          }
+          className="block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bakery-orange"
+        >
+          <ProductImage
+            name={product.name}
+            categoryLabel={categoryLabel}
+            placeholder={product.placeholder}
+            src={product.image}
+            hasLocalImage={hasLocalImage}
+            aspectClassName="aspect-square"
+            className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+        </button>
 
-        {primaryBadge ? (
-          <div className="pointer-events-none absolute top-2.5 left-2.5 z-10">
-            <Badge variant={getBadgeVariant(primaryBadge)}>
-              {primaryBadge}
-            </Badge>
+        {/* Top-Left Milk Bar White Pill Promo / Status Badge */}
+        {savings > 0 || primaryBadge ? (
+          <div className="pointer-events-none absolute top-2.5 left-2.5">
+            <span className="price-idr tabular-nums inline-flex items-center rounded-full bg-white px-2.5 py-1 font-display text-[10px] font-black tracking-wide text-bakery-orange uppercase shadow-sm sm:text-[11px]">
+              {savings > 0 ? `Hemat ${formatIDR(savings)}` : primaryBadge}
+            </span>
           </div>
         ) : null}
 
-        {hasVariants && product.variants ? (
-          <span className="pointer-events-none absolute right-2.5 bottom-2.5 z-10 rounded-md bg-stone-900/75 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-            {product.variants.length} varian
-          </span>
+        {/* Top-Right In-Cart Qty Indicator */}
+        {totalProductQty > 0 ? (
+          <div className="pointer-events-none absolute top-2.5 right-2.5">
+            <span className="price-idr tabular-nums inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-forest px-2 text-xs font-extrabold text-white shadow-sm">
+              {totalProductQty}
+            </span>
+          </div>
         ) : null}
       </div>
 
-      {/* Product Details */}
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <div className="min-w-0">
-          {hasVariants ? (
-            <button
-              type="button"
-              onClick={handleCardInspect}
-              className="cursor-pointer text-left focus-visible:outline-none focus-visible:underline"
-            >
-              <h3 className="line-clamp-2 text-sm font-bold leading-snug text-stone-900 transition-colors group-hover:text-amber-800 sm:text-[15px]">
-                {product.name}
-              </h3>
-            </button>
-          ) : (
-            <h3 className="line-clamp-2 text-sm font-bold leading-snug text-stone-900 sm:text-[15px]">
-              {product.name}
-            </h3>
-          )}
+      {/* Clean Milk Bar Card Details + Transparent Direct Pricing */}
+      <div className="mt-3 flex flex-1 flex-col">
+        <h3 className="line-clamp-2 font-display text-sm font-extrabold leading-snug tracking-tight text-forest uppercase sm:text-[15px]">
+          {product.name}
+        </h3>
 
-          {product.sizeInfo ? (
-            <p className="mt-1 line-clamp-1 text-xs text-stone-500">
-              {product.sizeInfo}
-            </p>
-          ) : null}
-        </div>
+        <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-[var(--text-muted)] sm:text-xs">
+          {product.sizeInfo}
+        </p>
 
-        {/* Price & Savings */}
-        <div className="mt-2.5">
-          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-            {hasPriceRange ? (
-              <span className="text-[11px] font-medium text-stone-500">
-                Mulai
-              </span>
-            ) : null}
-            <span className="price-idr tabular-nums text-sm font-bold text-stone-900 sm:text-base">
+        <p className="mt-1.5 hidden line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:block">
+          {product.shortDescription}
+        </p>
+
+        {/* Direct Price & Marketplace Comparison */}
+        <div className="mt-auto pt-3">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="price-idr tabular-nums text-sm font-extrabold text-forest sm:text-base">
               {formatIDR(product.directPrice)}
             </span>
-            {savings > 0 && product.marketplacePrice !== undefined ? (
-              <span className="price-idr tabular-nums text-xs text-stone-400 line-through">
+            {savings > 0 && product.marketplacePrice ? (
+              <span className="price-idr tabular-nums text-[11px] text-[var(--text-muted)] line-through sm:text-xs">
                 {formatIDR(product.marketplacePrice)}
               </span>
             ) : null}
           </div>
 
           {savings > 0 ? (
-            <p className="price-idr tabular-nums mt-0.5 text-[11px] font-semibold text-emerald-700">
-              Hemat {formatIDR(savings)}
+            <p className="price-idr tabular-nums mt-0.5 text-[11px] font-bold text-leaf">
+              Lebih hemat vs marketplace
             </p>
           ) : null}
-        </div>
 
-        {/* Action Button / 44px Touch Stepper */}
-        <div className="mt-auto pt-3">
-          {totalProductQty === 0 ? (
-            <Button
-              variant="default"
-              size="default"
-              onClick={handleQuickAdd}
-              className="w-full"
-              aria-label={
-                hasVariants
-                  ? `Pilih varian ${product.name}`
-                  : `Tambah ${product.name} ke keranjang`
-              }
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>{hasVariants ? "Pilih Varian" : "Tambah"}</span>
-            </Button>
-          ) : (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between overflow-hidden rounded-lg border border-amber-300 bg-amber-50">
+          {/* Full-Width Solid Forest Green CTA / Stepper (min 44px touch target) */}
+          <div className="mt-3">
+            {!hasVariants && directCartQty > 0 ? (
+              <div className="flex h-11 w-full items-center justify-between overflow-hidden rounded-lg border-2 border-forest bg-sage/50">
                 <button
                   type="button"
-                  onClick={handleDecrement}
+                  onClick={() => updateQuantity(defaultCartKey, -1)}
                   aria-label={`Kurangi jumlah ${product.name}`}
-                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-amber-900 transition-colors hover:bg-amber-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-700"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-forest transition-colors hover:bg-forest hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bakery-orange"
                 >
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <span
                   aria-live="polite"
-                  className="price-idr tabular-nums flex-1 text-center text-sm font-bold text-stone-900"
+                  className="price-idr tabular-nums min-w-8 text-center text-sm font-extrabold text-forest"
                 >
-                  {totalProductQty}
+                  {directCartQty}
                 </span>
                 <button
                   type="button"
-                  onClick={handleIncrement}
+                  onClick={() => updateQuantity(defaultCartKey, 1)}
                   aria-label={`Tambah jumlah ${product.name}`}
-                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-amber-900 transition-colors hover:bg-amber-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-700"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-forest transition-colors hover:bg-forest hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bakery-orange"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-
-              {hasVariants ? (
-                <button
-                  type="button"
-                  onClick={() => onOpenVariantModal(product)}
-                  className="w-full cursor-pointer text-center text-xs font-semibold text-amber-800 hover:underline"
-                >
-                  {matchingCartItems.length > 1
-                    ? `${matchingCartItems.length} varian · Atur`
-                    : "Pilih varian lain"}
-                </button>
-              ) : null}
-            </div>
-          )}
+            ) : (
+              <button
+                type="button"
+                onClick={handleQuickAdd}
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-forest px-3 font-display text-xs font-extrabold tracking-wider text-white uppercase transition-colors hover:bg-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange focus-visible:ring-offset-2"
+              >
+                {hasVariants ? (
+                  <>
+                    <SlidersHorizontal
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {totalProductQty > 0
+                        ? `Varian (${totalProductQty})`
+                        : "Pilih Varian"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Tambah</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </article>

@@ -36,8 +36,10 @@ export function CategoryTabs({
   return (
     <div
       className={cn(
-        "sticky z-30 border-y border-stone-200 bg-white/95 backdrop-blur-md",
-        IS_DEMO_MODE ? "top-16 sm:top-[104px]" : "top-16"
+        "sticky z-30 border-y border-forest/12 bg-white/95 backdrop-blur-md",
+        IS_DEMO_MODE
+          ? "top-16 sm:top-[104px] md:top-[144px]"
+          : "top-16 md:top-[104px]"
       )}
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">
@@ -59,19 +61,19 @@ export function CategoryTabs({
                 aria-selected={isActive}
                 onClick={() => onCategoryChange(tab.id)}
                 className={cn(
-                  "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 sm:text-sm",
+                  "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 font-display text-xs font-extrabold tracking-wide whitespace-nowrap uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange",
                   isActive
-                    ? "bg-amber-800 text-white shadow-2xs"
-                    : "border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 hover:text-stone-900"
+                    ? "bg-forest text-white shadow-xs"
+                    : "border border-forest/15 bg-cream/60 text-forest hover:bg-cream"
                 )}
               >
                 <span>{tab.label}</span>
                 <span
                   className={cn(
-                    "price-idr tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                    "price-idr tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none",
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-stone-200/80 text-stone-600"
+                      ? "bg-bakery-orange text-white"
+                      : "bg-white text-forest/75"
                   )}
                 >
                   {count}
@@ -85,22 +87,23 @@ export function CategoryTabs({
         <div className="relative w-full shrink-0 lg:w-64">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400"
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-forest/50"
           />
           <input
+            id="catalog-search-input"
             type="text"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Cari Bika Ambon, Bolu, Nastar..."
             aria-label="Cari nama kue"
-            className="h-10 w-full rounded-lg border border-stone-300 bg-white pr-10 pl-9 text-sm text-stone-900 placeholder:text-stone-400 transition-colors focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20"
+            className="h-10 w-full rounded-lg border border-forest/20 bg-white pr-10 pl-9 text-sm text-forest placeholder:text-[var(--text-muted)] transition-colors focus:border-bakery-orange focus:outline-none focus:ring-2 focus:ring-bakery-orange/20"
           />
           {searchQuery.length > 0 ? (
             <button
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Hapus pencarian"
-              className="absolute top-0 right-0 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-r-lg text-stone-400 hover:text-stone-700"
+              className="absolute top-0 right-0 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-r-lg text-forest/50 hover:text-forest"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

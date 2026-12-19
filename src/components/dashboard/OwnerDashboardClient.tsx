@@ -100,7 +100,7 @@ export function OwnerDashboardClient({
   };
 
   return (
-    <div className="flex min-h-[calc(100dvh-2.5rem)] flex-col bg-[var(--bg-cream)]">
+    <div className="flex min-h-[calc(100dvh-2.5rem)] flex-col bg-[#F7F9F7]">
       <DashboardHeader
         activePeriod={activePeriod}
         onPeriodChange={setActivePeriod}

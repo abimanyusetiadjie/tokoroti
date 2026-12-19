@@ -1,170 +1,189 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Menu, ShoppingBag } from "lucide-react";
+import { MapPin, Menu, Search, ShoppingBag, X } from "lucide-react";
 
-import { BAKERY_INFO } from "@/data/bakery-info";
 import { cn } from "@/lib/utils";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
-import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 
 const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
-const NAV_ANCHORS = [
-  { label: "Menu", href: "#katalog" },
-  { label: "Hampers", href: "#hampers" },
-  { label: "Cara Pesan", href: "#cara-pesan" },
-  { label: "Tentang Kami", href: "#tentang-kami" },
-  { label: "Lokasi", href: "#lokasi" },
+const NAV_LINKS = [
+  { href: "#terlaris", label: "Terlaris" },
+  { href: "#katalog", label: "Menu Lengkap" },
+  { href: "#hampers", label: "Hampers" },
+  { href: "#acara", label: "Untuk Acara" },
+  { href: "#cara-pesan", label: "Cara Pesan" },
+  { href: "#tentang-kami", label: "Tentang Kami" },
+  { href: "#lokasi", label: "Lokasi" },
 ] as const;
 
-export interface NavbarProps {
-  onOpenCart?: () => void;
-}
-
-export function Navbar({ onOpenCart }: NavbarProps) {
+export function Navbar() {
+  const isStoreReady = useStoreReady();
+  const cart = useJenjuStore((state) => state.cart);
+  const setCartOpen = useJenjuStore((state) => state.setCartOpen);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
-  const isStoreReady = useStoreReady();
-  const setCartOpen = useJenjuStore((state) => state.setCartOpen);
-  const totalCartItems = useJenjuStore((state) =>
-    state.cart.reduce((sum, item) => sum + item.quantity, 0)
-  );
+  const totalItems = isStoreReady
+    ? cart.reduce((sum, item) => sum + item.quantity, 0)
+    : 0;
 
-  const visibleCount = isStoreReady ? totalCartItems : 0;
-
-  const handleCartClick = () => {
-    if (onOpenCart) {
-      onOpenCart();
+  const handleJumpToSearch = () => {
+    setMobileMenuOpen(false);
+    const searchInput = document.getElementById("catalog-search-input");
+    if (searchInput) {
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => {
+        (searchInput as HTMLInputElement).focus();
+      }, 350);
       return;
     }
-    setCartOpen(true);
+    const catalog = document.getElementById("katalog");
+    catalog?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <header
-      className={cn(
-        "sticky z-40 w-full border-b border-stone-200 bg-white/95 backdrop-blur-md",
-        IS_DEMO_MODE ? "top-0 sm:top-10" : "top-0"
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <Link
-          href="/"
-          className="flex min-h-11 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700"
-        >
-          <span className="text-lg font-extrabold tracking-tight text-stone-900 sm:text-xl">
-            {BAKERY_INFO.brandName}
+    <>
+      {/* Top Promo Announcement Bar — Deep Forest Green (Milk Bar-inspired) */}
+      <div className="w-full bg-forest px-4 py-2 text-center text-white">
+        <p className="mx-auto max-w-7xl font-display text-[11px] font-extrabold tracking-widest uppercase sm:text-xs">
+          Pesan Langsung Lebih Hemat{" "}
+          <span className="text-orange-300">Rp6.000–Rp14.000/Kotak</span>{" "}
+          <span className="hidden sm:inline">
+            &middot; Fresh Baked Setiap Hari Mulai 06.30 WIB
           </span>
-          <span className="hidden rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600 sm:inline-block">
-            Sejak {BAKERY_INFO.foundedYear}
-          </span>
-        </Link>
+        </p>
+      </div>
 
-        {/* Desktop Nav */}
+      {/* Two-Tier Sticky White Header with Centered Real Jenju Bakery Logo */}
+      <header
+        className={cn(
+          "sticky top-0 z-40 w-full border-b border-forest/12 bg-white/95 backdrop-blur-md",
+          IS_DEMO_MODE && "sm:top-10"
+        )}
+      >
+        {/* Tier 1: Utility Icons Left | Centered Jenju Bakery Logo | Utility Icons Right */}
+        <div className="mx-auto grid h-16 max-w-7xl grid-cols-3 items-center px-3 sm:px-6 lg:px-8">
+          {/* Left utilities */}
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange md:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+
+            <a
+              href="#lokasi"
+              aria-label="Lokasi toko Taman Poris Gaga"
+              className="inline-flex h-11 items-center gap-1.5 rounded-lg px-2 text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+            >
+              <MapPin className="h-4.5 w-4.5 shrink-0 text-bakery-orange" aria-hidden="true" />
+              <span className="hidden text-xs font-bold tracking-wide text-forest lg:inline">
+                Poris Gaga, Tangerang
+              </span>
+            </a>
+          </div>
+
+          {/* Center: Authentic Jenju Bakery Logo */}
+          <div className="flex justify-center">
+            <Link
+              href="/"
+              aria-label="Jenju Bakery — Kembali ke Beranda"
+              className="inline-flex items-center justify-center rounded-lg px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+            >
+              <Image
+                src="/images/logo-jenju.webp"
+                alt="Jenju Bakery"
+                width={520}
+                height={439}
+                priority
+                className="h-11 w-auto object-contain sm:h-12"
+              />
+            </Link>
+          </div>
+
+          {/* Right utilities: Search + Cart */}
+          <div className="flex items-center justify-end gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={handleJumpToSearch}
+              aria-label="Cari menu kue"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Buka keranjang belanja (${totalItems} item)`}
+              className="relative inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-forest bg-white px-3 text-xs font-bold text-forest transition-colors hover:bg-forest hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange sm:px-3.5"
+            >
+              <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden font-display tracking-wider uppercase sm:inline">
+                Keranjang
+              </span>
+              <span
+                className={cn(
+                  "price-idr tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-extrabold transition-colors",
+                  totalItems > 0
+                    ? "bg-bakery-orange text-white"
+                    : "bg-sage text-forest"
+                )}
+              >
+                {totalItems}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Tier 2: Desktop Centered Uppercase Category Navigation */}
         <nav
-          aria-label="Navigasi utama"
-          className="hidden items-center gap-1 lg:flex"
+          aria-label="Navigasi utama Jenju Bakery"
+          className="hidden h-10 items-center justify-center gap-6 border-t border-forest/8 bg-white px-6 md:flex lg:gap-9"
         >
-          {NAV_ANCHORS.map((item) => (
+          {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-10 items-center rounded-lg px-3.5 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700"
+              className="font-display text-xs font-extrabold tracking-widest text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Right: Cart & Mobile Menu */}
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="default"
-            onClick={handleCartClick}
-            aria-label={
-              visibleCount > 0
-                ? `Buka keranjang belanja, ${visibleCount} item`
-                : "Buka keranjang belanja"
-            }
-            className="min-w-11 px-3 sm:px-4"
+        {/* Mobile Collapsible Navigation Drawer */}
+        {mobileMenuOpen ? (
+          <nav
+            aria-label="Navigasi mobile"
+            className="border-t border-forest/10 bg-cream/60 px-4 py-3 md:hidden"
           >
-            <ShoppingBag
-              className="h-4 w-4 text-amber-800"
-              aria-hidden="true"
-            />
-            <span className="hidden sm:inline">Keranjang</span>
-            <span
-              className={cn(
-                "price-idr tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-bold",
-                visibleCount > 0
-                  ? "bg-amber-800 text-white"
-                  : "bg-stone-100 text-stone-600"
-              )}
-            >
-              {visibleCount}
-            </span>
-          </Button>
-
-          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Buka menu navigasi"
-                className="lg:hidden"
-              >
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[82vw] max-w-xs">
-              <SheetHeader>
-                <SheetTitle>{BAKERY_INFO.brandName}</SheetTitle>
-                <SheetDescription>
-                  Taman Poris Gaga, Tangerang · Sejak {BAKERY_INFO.foundedYear}
-                </SheetDescription>
-              </SheetHeader>
-              <nav
-                aria-label="Navigasi mobile"
-                className="flex flex-col gap-1 p-4"
-              >
-                {NAV_ANCHORS.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-              <div className="mt-auto border-t border-stone-200 bg-stone-50 p-4 text-xs text-stone-600">
-                <p className="font-semibold text-stone-900">Jam Buka</p>
-                <p className="mt-1">
-                  {BAKERY_INFO.operatingHours.weekdayLabel}:{" "}
-                  {BAKERY_INFO.operatingHours.weekdayHours}
-                </p>
-                <p>
-                  {BAKERY_INFO.operatingHours.holidayLabel}:{" "}
-                  {BAKERY_INFO.operatingHours.holidayHours}
-                </p>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-      </div>
-    </header>
+            <div className="grid grid-cols-2 gap-2">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-11 items-center justify-center rounded-lg border border-forest/10 bg-white px-3 font-display text-xs font-extrabold tracking-wider text-forest uppercase transition-colors hover:bg-forest hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        ) : null}
+      </header>
+    </>
   );
 }

@@ -1,109 +1,274 @@
-import { ArrowRight, CheckCircle2, Clock, MapPin } from "lucide-react";
+"use client";
 
-import { BAKERY_INFO } from "@/data/bakery-info";
-import { formatIDR } from "@/lib/formatters";
+import * as React from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-export interface HeroSectionProps {
-  hasHeroImage?: boolean;
+interface HeroSlide {
+  id: string;
+  eyebrow: string;
+  headline: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  align: "text-left" | "text-right";
+  photos: [
+    { src: string; alt: string; caption: string },
+    { src: string; alt: string; caption: string },
+  ];
 }
 
-export function HeroSection({ hasHeroImage = true }: HeroSectionProps) {
+const HERO_SLIDES: readonly HeroSlide[] = [
+  {
+    id: "fresh-daily",
+    eyebrow: "Fresh Baked Sejak 2015",
+    headline: "Bika Ambon & Bolu Segar Setiap Hari",
+    description:
+      "Dipanggang baru setiap pagi di Taman Poris Gaga — 100% Halal tanpa pengawet. Pesan langsung lewat website lebih hangat dan hemat Rp6.000–Rp14.000/kotak.",
+    ctaLabel: "Lihat Menu & Pesan",
+    ctaHref: "#katalog",
+    secondaryLabel: "Menu Terlaris",
+    secondaryHref: "#terlaris",
+    align: "text-left",
+    photos: [
+      {
+        src: "/images/editorial/hero-slide-1-a.webp",
+        alt: "Bika Ambon Medan Jenju Bakery dengan kemasan kotak hijau tua dan pita oranye",
+        caption: "Bika Ambon Medan · Mulai Rp44.000",
+      },
+      {
+        src: "/images/editorial/hero-slide-1-b.webp",
+        alt: "Keluarga menikmati potongan Bolu Marmer dan bolu hangat bersama teh",
+        caption: "Suguhan Keluarga & Arisan",
+      },
+    ],
+  },
+  {
+    id: "hampers-acara",
+    eyebrow: "Hampers & Pesanan Partai",
+    headline: "Kirim Hampers & Kue Untuk Setiap Acara",
+    description:
+      "Paket hampers hari raya, arisan, hantaran keluarga, hingga acara kantor. Bisa tambah kartu ucapan personal (+Rp3.000) dengan kurir instan setiap hari.",
+    ctaLabel: "Lihat Paket Hampers",
+    ctaHref: "#hampers",
+    secondaryLabel: "Pilih Untuk Acara",
+    secondaryHref: "#acara",
+    align: "text-right",
+    photos: [
+      {
+        src: "/images/editorial/hero-slide-2-a.webp",
+        alt: "Kotak hampers premium Jenju Bakery dengan pita rapi untuk hantaran",
+        caption: "Paket Hampers Siap Kirim",
+      },
+      {
+        src: "/images/editorial/hero-slide-2-b.webp",
+        alt: "Kue kering Nastar klasik Wijsman berwarna keemasan",
+        caption: "Nastar & Kue Kering Wijsman",
+      },
+    ],
+  },
+  {
+    id: "bolu-brownies",
+    eyebrow: "4.9★ Google Maps · 803 Ulasan",
+    headline: "Bolu Marmer & Brownies Mentega Asli",
+    description:
+      "Dari Bolu Marmer klasik, Bolu Karamel Sarang Semut, hingga Brownies Almond panggang. Lebih dari 5.161 kue terjual dengan rating 5.0★ di Tokopedia & GoFood.",
+    ctaLabel: "Jelajahi 28 Menu",
+    ctaHref: "#katalog",
+    secondaryLabel: "Cara Pesan",
+    secondaryHref: "#cara-pesan",
+    align: "text-left",
+    photos: [
+      {
+        src: "/images/editorial/hero-slide-3-a.webp",
+        alt: "Bolu Marmer panggang potongan rapi dari Jenju Bakery",
+        caption: "Bolu Marmer · Rp60.000",
+      },
+      {
+        src: "/images/editorial/hero-slide-3-b.webp",
+        alt: "Brownies Panggang Cokelat taburan kacang almond panggang",
+        caption: "Brownies Almond · Rp46.000",
+      },
+    ],
+  },
+] as const;
+
+export function HeroSection() {
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const [isPaused, setIsPaused] = React.useState(false);
+
+  const slideCount = HERO_SLIDES.length;
+  const activeSlide = HERO_SLIDES[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % slideCount);
+  };
+
+  React.useEffect(() => {
+    if (isPaused) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slideCount);
+    }, 7500);
+    return () => window.clearInterval(timer);
+  }, [isPaused, slideCount]);
+
   return (
     <section
-      aria-labelledby="hero-heading"
-      className="bg-white py-8 sm:py-12 lg:py-16"
+      aria-label="Sorotan Utama Jenju Bakery"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative w-full bg-white py-6 sm:py-9 lg:py-11"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Copy */}
-        <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
-            <MapPin className="h-3.5 w-3.5 text-amber-800" aria-hidden="true" />
-            <span>Taman Poris Gaga, Tangerang · Sejak {BAKERY_INFO.foundedYear}</span>
-          </div>
+      <div className="relative mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-14">
+        {/* Milk Bar-style Left / Right Orange Chevron Controls (Desktop) */}
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Slide sebelumnya"
+          className="absolute top-1/2 left-1.5 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-bakery-orange shadow-sm ring-1 ring-forest/10 transition-colors hover:bg-bakery-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange md:inline-flex lg:left-3"
+        >
+          <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+        </button>
 
-          <h1
-            id="hero-heading"
-            className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-stone-900 sm:text-4xl lg:text-5xl"
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Slide berikutnya"
+          className="absolute top-1/2 right-1.5 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-bakery-orange shadow-sm ring-1 ring-forest/10 transition-colors hover:bg-bakery-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange md:inline-flex lg:right-3"
+        >
+          <ChevronRight className="h-6 w-6" aria-hidden="true" />
+        </button>
+
+        {/* 3-Column Milk Bar Asymmetric Split: 1 Copy Column + 2 Large Vertical Rounded Photos */}
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-7">
+          {/* Copy Column (4 cols on desktop) */}
+          <div
+            className={cn(
+              "flex flex-col items-start text-left lg:col-span-4 lg:items-center lg:px-3 lg:text-center",
+              activeSlide.align === "text-right" && "lg:order-2"
+            )}
           >
-            Bika Ambon Medan &amp; Aneka Bolu Segar Setiap Hari
-          </h1>
+            <span className="inline-flex items-center rounded-full bg-sage px-3.5 py-1 font-display text-[11px] font-extrabold tracking-widest text-leaf uppercase">
+              {activeSlide.eyebrow}
+            </span>
 
-          <p className="mt-4 text-sm leading-relaxed text-stone-600 sm:text-base">
-            Dipanggang baru setiap pagi — 100% Halal dan tanpa bahan pengawet.
-            Pesan langsung lewat website lebih hangat dan{" "}
-            <span className="font-semibold text-emerald-700">
-              hemat Rp6.000–Rp14.000 per kotak
-            </span>{" "}
-            dibanding marketplace.
-          </p>
+            <h1 className="mt-4 font-display text-3xl leading-[1.05] font-black tracking-tight text-forest uppercase sm:text-4xl lg:text-[42px]">
+              {activeSlide.headline}
+            </h1>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button asChild variant="default" size="lg" className="w-full sm:w-auto">
-              <a href="#katalog">
-                <span>Lihat Menu &amp; Pesan</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </Button>
+            <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+              {activeSlide.description}
+            </p>
 
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-              <a href="#hampers">Hampers &amp; Pesanan Acara</a>
-            </Button>
+            <div className="mt-6 flex w-full flex-wrap items-center gap-3 lg:justify-center">
+              <Button
+                asChild
+                variant="default"
+                size="lg"
+                className="flex-1 font-display text-xs font-extrabold tracking-widest uppercase sm:flex-none sm:text-sm"
+              >
+                <a href={activeSlide.ctaHref}>{activeSlide.ctaLabel}</a>
+              </Button>
+
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="flex-1 font-display text-xs font-extrabold tracking-widest uppercase sm:flex-none sm:text-sm"
+              >
+                <a href={activeSlide.secondaryHref}>
+                  {activeSlide.secondaryLabel}
+                </a>
+              </Button>
+            </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-stone-200 pt-5 text-xs text-stone-600">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2
-                className="h-4 w-4 text-emerald-700"
-                aria-hidden="true"
-              />
-              <span>100% Halal &amp; Tanpa Pengawet</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-amber-800" aria-hidden="true" />
-              <span>Buka tiap hari mulai 06.30 WIB</span>
-            </span>
+          {/* 2 Tall Rounded Editorial Photos (8 cols on desktop = 2 × 4 cols) */}
+          <div
+            className={cn(
+              "grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-8",
+              activeSlide.align === "text-right" && "lg:order-1"
+            )}
+          >
+            {activeSlide.photos.map((photo, idx) => (
+              <div
+                key={`${activeSlide.id}-${idx}`}
+                className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream shadow-xs"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  priority={activeIndex === 0}
+                  sizes="(max-width: 768px) 48vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest/80 via-forest/25 to-transparent p-3 pt-10 sm:p-4">
+                  <span className="inline-block rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs sm:text-xs">
+                    {photo.caption}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Product Showcase Photo */}
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-sm">
-            <div className="aspect-[4/3] w-full overflow-hidden">
-              {hasHeroImage ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src="/images/editorial/hero-bika-ambon.webp"
-                  alt="Bika Ambon Medan segar dari dapur Jenju Bakery Taman Poris Gaga"
-                  className="h-full w-full object-cover object-right sm:object-center"
-                />
-              ) : null}
-            </div>
+        {/* Slide Indicator Dots + Mobile Prev/Next */}
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Slide sebelumnya"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-forest/15 text-bakery-orange md:hidden"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-white px-4 py-3">
-              <div>
-                <p className="text-sm font-bold text-stone-900">
-                  Bika Ambon Medan Sedang (17×17 cm)
-                </p>
-                <p className="text-xs text-stone-500">
-                  Produk paling laris · Original &amp; Pandan
-                </p>
-              </div>
-              <div className="text-right">
-                <div className="flex items-baseline justify-end gap-1.5">
-                  <span className="price-idr tabular-nums text-base font-bold text-stone-900">
-                    {formatIDR(72000)}
-                  </span>
-                  <span className="price-idr tabular-nums text-xs text-stone-400 line-through">
-                    {formatIDR(80000)}
-                  </span>
-                </div>
-                <p className="price-idr tabular-nums text-xs font-semibold text-emerald-700">
-                  Hemat {formatIDR(8000)} beli langsung
-                </p>
-              </div>
-            </div>
+          <div
+            role="tablist"
+            aria-label="Pilih sorotan utama"
+            className="flex items-center gap-2"
+          >
+            {HERO_SLIDES.map((slide, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Tampilkan sorotan ${index + 1}: ${slide.headline}`}
+                  onClick={() => setActiveIndex(index)}
+                  className={cn(
+                    "h-2.5 cursor-pointer rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange",
+                    isActive
+                      ? "w-8 bg-bakery-orange"
+                      : "w-2.5 bg-forest/20 hover:bg-forest/40"
+                  )}
+                />
+              );
+            })}
           </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Slide berikutnya"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-forest/15 text-bakery-orange md:hidden"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

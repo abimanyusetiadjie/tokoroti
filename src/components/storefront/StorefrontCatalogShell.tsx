@@ -5,6 +5,10 @@ import * as React from "react";
 import { CatalogSection } from "@/components/storefront/CatalogSection";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
 import { HampersBanner } from "@/components/storefront/HampersBanner";
+import { MarqueeTicker } from "@/components/storefront/MarqueeTicker";
+import { OccasionsSection } from "@/components/storefront/OccasionsSection";
+import { SignatureCollection } from "@/components/storefront/SignatureCollection";
+import { TrustBar } from "@/components/storefront/TrustBar";
 
 export interface StorefrontCatalogShellProps {
   availableImageMap: Record<string, boolean>;
@@ -17,8 +21,8 @@ export function StorefrontCatalogShell({
     React.useState<CategoryFilterValue>("all");
   const [searchQuery, setSearchQuery] = React.useState<string>("");
 
-  const handleSelectHampersCategory = () => {
-    setActiveCategory("hampers-kue-kering");
+  const handleJumpToCategory = (category: CategoryFilterValue) => {
+    setActiveCategory(category);
     setSearchQuery("");
     const catalogElement = document.getElementById("katalog");
     catalogElement?.scrollIntoView({ behavior: "smooth" });
@@ -26,13 +30,21 @@ export function StorefrontCatalogShell({
 
   return (
     <>
-      <HampersBanner onSelectHampersCategory={handleSelectHampersCategory} />
+      <SignatureCollection availableImageMap={availableImageMap} />
+      <OccasionsSection onSelectCategory={handleJumpToCategory} />
+      <TrustBar />
+      <MarqueeTicker variant="heritage" />
       <CatalogSection
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         availableImageMap={availableImageMap}
+      />
+      <HampersBanner
+        onSelectHampersCategory={() =>
+          handleJumpToCategory("hampers-kue-kering")
+        }
       />
     </>
   );

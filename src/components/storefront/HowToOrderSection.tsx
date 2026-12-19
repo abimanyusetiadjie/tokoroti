@@ -1,89 +1,80 @@
-import { ClipboardList, MessageCircle, ShoppingBag } from "lucide-react";
+import { CalendarCheck, MessageCircle, ShoppingBag } from "lucide-react";
 
 const ORDER_STEPS = [
   {
-    step: "1",
+    number: "01",
+    icon: ShoppingBag,
     title: "Pilih Kue & Varian",
     description:
-      "Pilih Bika Ambon Medan, aneka bolu, brownies, atau hampers favorit Anda dari katalog, lalu masukkan ke keranjang.",
-    icon: "bag" as const,
+      "Klik tombol Tambah pada kue favorit Anda di katalog, lalu pilih rasa atau ukuran loyang yang diinginkan.",
   },
   {
-    step: "2",
-    title: "Isi Data & Jadwal Kirim",
+    number: "02",
+    icon: CalendarCheck,
+    title: "Atur Kirim & Ucapan",
     description:
-      "Tentukan ambil langsung di toko (Taman Poris Gaga), kurir Instan, Sameday, atau Reguler. Bisa tambahkan Kartu Ucapan (+Rp3.000).",
-    icon: "form" as const,
+      "Buka keranjang, isi nama pemesan, pilih Ambil di Toko / Kurir Instan / Sameday, serta opsi Kartu Ucapan (+Rp3.000).",
   },
   {
-    step: "3",
-    title: "Konfirmasi via WhatsApp",
+    number: "03",
+    icon: MessageCircle,
+    title: "Konfirmasi WhatsApp",
     description:
-      "Klik tombol Pesan via WhatsApp — rincian pesanan otomatis terformat rapi dan langsung terkirim ke admin kami untuk konfirmasi.",
-    icon: "wa" as const,
+      "Klik Pesan via WhatsApp — rincian pesanan dan total harga langsung tersusun rapi dan siap dikonfirmasi admin toko.",
   },
-];
-
-function StepIcon({ icon }: { icon: (typeof ORDER_STEPS)[number]["icon"] }) {
-  switch (icon) {
-    case "bag":
-      return <ShoppingBag className="h-5 w-5 text-amber-800" aria-hidden="true" />;
-    case "form":
-      return (
-        <ClipboardList className="h-5 w-5 text-amber-800" aria-hidden="true" />
-      );
-    case "wa":
-      return (
-        <MessageCircle className="h-5 w-5 text-emerald-700" aria-hidden="true" />
-      );
-  }
-}
+] as const;
 
 export function HowToOrderSection() {
   return (
     <section
       id="cara-pesan"
       aria-labelledby="how-to-order-heading"
-      className="scroll-mt-24 border-y border-stone-200 bg-white py-12 sm:scroll-mt-28 sm:py-16"
+      className="scroll-mt-36 bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center rounded-full bg-sage px-3.5 py-1 font-display text-[11px] font-extrabold tracking-widest text-leaf uppercase">
+            Cepat &amp; Tanpa Ribet
+          </span>
           <h2
             id="how-to-order-heading"
-            className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl"
+            className="mt-3 font-display text-3xl font-black tracking-tight text-forest uppercase sm:text-4xl"
           >
-            Cara Pesan
+            Cara Pesan Dalam 3 Langkah
           </h2>
-          <p className="mt-1 text-sm text-stone-600 sm:text-base">
-            Pesan langsung dari website dalam 3 langkah mudah tanpa perlu buat
-            akun.
+          <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+            Tidak perlu buat akun atau unduh aplikasi. Pesanan Anda langsung
+            terhubung ke dapur Taman Poris Gaga.
           </p>
         </div>
 
-        <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-          {ORDER_STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="flex flex-col rounded-xl border border-stone-200 bg-stone-50/70 p-5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-2xs ring-1 ring-stone-200">
-                  <StepIcon icon={item.icon} />
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-3 lg:gap-6">
+          {ORDER_STEPS.map((step) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={step.number}
+                className="flex flex-col rounded-2xl border border-forest/12 bg-white p-6 shadow-2xs transition-colors hover:border-forest/30"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-3xl font-black text-bakery-orange">
+                    {step.number}
+                  </span>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cream text-forest">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
                 </div>
-                <span className="price-idr tabular-nums rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900">
-                  Langkah {item.step}
-                </span>
-              </div>
 
-              <h3 className="mt-4 text-base font-bold text-stone-900">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+                <h3 className="mt-4 font-display text-lg font-extrabold text-forest uppercase">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {step.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

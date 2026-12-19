@@ -38,7 +38,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-[#2B1E16]/50 backdrop-blur-[2px] data-[state=open]:animate-[jenju-fade-in_150ms_ease-out] data-[state=closed]:animate-[jenju-fade-out_150ms_ease-in]",
+        "fixed inset-0 z-50 bg-forest/55 backdrop-blur-[2px] data-[state=open]:animate-[jenju-fade-in_150ms_ease-out] data-[state=closed]:animate-[jenju-fade-out_140ms_ease-in]",
         className
       )}
       {...props}
@@ -63,7 +63,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 shadow-xl focus:outline-none sm:p-6 data-[state=open]:animate-[jenju-dialog-in_180ms_ease-out] data-[state=closed]:animate-[jenju-dialog-out_140ms_ease-in]",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl border border-forest/15 bg-white p-5 text-forest shadow-2xl focus:outline-none sm:p-6 data-[state=open]:animate-[jenju-dialog-in_180ms_ease-out] data-[state=closed]:animate-[jenju-dialog-out_140ms_ease-in]",
           className
         )}
         {...props}
@@ -72,7 +72,7 @@ function DialogContent({
         {showCloseButton ? (
           <DialogPrimitive.Close
             aria-label="Tutup dialog"
-            className="absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-caramel)]"
+            className="absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-forest/70 transition-colors hover:bg-cream hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </DialogPrimitive.Close>
@@ -113,7 +113,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "font-display text-lg font-bold leading-snug text-[var(--text-primary)] sm:text-xl",
+        "font-display text-lg font-extrabold leading-snug text-forest sm:text-xl",
         className
       )}
       {...props}

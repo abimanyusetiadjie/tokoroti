@@ -57,6 +57,16 @@ export function formatIDR(amount: number): string {
   return `${prefix}${ID_NUMBER_FORMATTER.format(Math.abs(safeAmount))}`;
 }
 
+export function getMarketplaceSavings(
+  directPrice: number,
+  marketplacePrice?: number
+): number {
+  if (!marketplacePrice || marketplacePrice <= directPrice) {
+    return 0;
+  }
+  return marketplacePrice - directPrice;
+}
+
 export function formatDateID(
   dateInput: string | Date,
   style: "long" | "short" = "long"

@@ -1,42 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  /* Retained semantic aliases for dashboard status compatibility */
-  --bg-cream: #fafaf9;
+  /* Semantic Brand Palette — Deep Forest Green, Fresh Sage, Bakery Orange & Warm Cream */
+  --bg-cream: #fff1e0;
   --bg-surface: #ffffff;
-  --bg-placeholder: #f5f5f4;
-  --border-warm: #e7e5e4;
-  --text-primary: #1c1917;
-  --text-secondary: #57534e;
-  --text-muted: #a8a29e;
-  --accent-caramel: #92400e;
-  --accent-caramel-hover: #78350f;
-  --accent-soft: #fef3c7;
-  --wa-green: #047857;
-  --wa-green-hover: #065f46;
+  --bg-placeholder: #fff1e0;
+  --border-warm: #e8dccb;
+  --text-primary: #133a27;
+  --text-secondary: #4a5d52;
+  --text-muted: #7c8f84;
+  --accent-caramel: #ea580c;
+  --accent-caramel-hover: #c2410c;
+  --accent-soft: #fff1e0;
+  --wa-green: #1e6b45;
+  --wa-green-hover: #133a27;
 
   /* Surface B — Dashboard Status & Channel Colors */
-  --status-aman-bg: #ecfdf5;
-  --status-aman-text: #047857;
-  --status-direct-web-bg: #ecfdf5;
-  --status-direct-web-text: #047857;
-  --status-menipis-bg: #fffbeb;
-  --status-menipis-text: #b45309;
+  --status-aman-bg: #e6f3ec;
+  --status-aman-text: #1e6b45;
+  --status-direct-web-bg: #e6f3ec;
+  --status-direct-web-text: #1e6b45;
+  --status-menipis-bg: #fff7ed;
+  --status-menipis-text: #c2410c;
   --status-shopee-bg: #fff7ed;
-  --status-shopee-text: #c2410c;
+  --status-shopee-text: #ea580c;
   --status-kritis-bg: #fef2f2;
   --status-kritis-text: #b91c1c;
-  --status-tokopedia-bg: #ecfdf5;
-  --status-tokopedia-text: #047857;
+  --status-tokopedia-bg: #e6f3ec;
+  --status-tokopedia-text: #1e6b45;
   --status-gofood-bg: #fef2f2;
   --status-gofood-text: #dc2626;
-  --status-walk-in-bg: #f5f5f4;
-  --status-walk-in-text: #44403c;
+  --status-walk-in-bg: #f4f5f3;
+  --status-walk-in-text: #374a3f;
 }
 
 @theme inline {
   --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Jenju Bakery Brand Utilities (Tailwind v4) */
+  --color-forest: #133a27;
+  --color-forest-hover: #0b2619;
+  --color-leaf: #1e6b45;
+  --color-sage: #e6f3ec;
+  --color-sage-deep: #cce6d8;
+  --color-bakery-orange: #ea580c;
+  --color-bakery-orange-hover: #c2410c;
+  --color-cream: #fff1e0;
+  --color-cream-deep: #f8e2c7;
 }
 
 @layer base {
@@ -56,12 +67,38 @@
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-/* Clean hidden scrollbar for horizontal mobile category lists */
+/* Clean hidden scrollbar for horizontal sliders & category pills */
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Milk Bar-inspired smooth marquee ticker */
+@keyframes jenju-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-jenju-marquee {
+  display: flex;
+  width: max-content;
+  animation: jenju-marquee 34s linear infinite;
+}
+
+.animate-jenju-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-jenju-marquee {
+    animation: none;
   }
 }
 

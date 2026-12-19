@@ -13,6 +13,10 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 import { ProductVariantModal } from "@/components/storefront/ProductVariantModal";
 import { Button } from "@/components/ui/button";
 
+const CATEGORY_LABEL_MAP: Record<string, string> = Object.fromEntries(
+  PRODUCT_CATEGORIES.map((category) => [category.id, category.shortLabel])
+);
+
 export interface CatalogSectionProps {
   activeCategory: CategoryFilterValue;
   onCategoryChange: (category: CategoryFilterValue) => void;
@@ -31,7 +35,6 @@ export function CatalogSection({
   const [selectedProduct, setSelectedProduct] = React.useState<Product | null>(
     null
   );
-  const [modalOpen, setModalOpen] = React.useState<boolean>(false);
 
   const categoryCounts = React.useMemo<Record<CategoryFilterValue, number>>(
     () => ({
@@ -52,88 +55,55 @@ export function CatalogSection({
 
   const filteredProducts = React.useMemo(() => {
     return PRODUCTS.filter((product) => {
-      if (!product.isAvailable) {
+      const matchesCategory =
+        activeCategory === "all" || product.category === activeCategory;
+      if (!matchesCategory) {
         return false;
       }
-
-      if (activeCategory !== "all" && product.category !== activeCategory) {
-        return false;
+      if (!normalizedQuery) {
+        return true;
       }
 
-      if (normalizedQuery.length > 0) {
-        const nameMatch = product.name.toLowerCase().includes(normalizedQuery);
-        const descMatch = product.shortDescription
-          .toLowerCase()
-          .includes(normalizedQuery);
-        const variantMatch =
-          product.variants?.some((variant) =>
-            variant.label.toLowerCase().includes(normalizedQuery)
-          ) ?? false;
+      const variantText =
+        product.variants?.map((v) => v.label).join(" ").toLowerCase() ?? "";
 
-        return nameMatch || descMatch || variantMatch;
-      }
-
-      return true;
+      return (
+        product.name.toLowerCase().includes(normalizedQuery) ||
+        product.shortDescription.toLowerCase().includes(normalizedQuery) ||
+        variantText.includes(normalizedQuery)
+      );
     });
   }, [activeCategory, normalizedQuery]);
 
-  const activeCategoryMeta = React.useMemo(() => {
-    if (activeCategory === "all") {
-      return {
-        label: "Menu Kue Jenju Bakery",
-        description:
-          "Pilih Bika Ambon Medan, aneka bolu, brownies, rolen, roti lembut, dan hampers — dipanggang segar setiap pagi.",
-      };
-    }
-    const found = PRODUCT_CATEGORIES.find((cat) => cat.id === activeCategory);
-    return {
-      label: found?.label ?? "Menu Kue",
-      description:
-        found?.description ??
-        "Pilihan kue rumahan halal dan tanpa bahan pengawet.",
-    };
-  }, [activeCategory]);
-
-  const handleOpenVariantModal = (product: Product) => {
-    setSelectedProduct(product);
-    setModalOpen(true);
-  };
-
-  const handleResetFilters = () => {
-    onCategoryChange("all");
-    onSearchChange("");
-  };
+  const activeCategoryMeta = PRODUCT_CATEGORIES.find(
+    (category) => category.id === activeCategory
+  );
 
   return (
     <section
       id="katalog"
       aria-labelledby="catalog-heading"
-      className="scroll-mt-20 bg-stone-50 pb-14 sm:scroll-mt-28 sm:pb-20"
+      className="scroll-mt-36 bg-white pb-16"
     >
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2
-              id="catalog-heading"
-              className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl"
-            >
-              {activeCategoryMeta.label}
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm text-stone-600">
-              {activeCategoryMeta.description}
-            </p>
-          </div>
-
-          <p className="price-idr tabular-nums shrink-0 text-xs font-medium text-stone-500">
-            Menampilkan{" "}
-            <span className="font-bold text-stone-900">
-              {filteredProducts.length}
-            </span>{" "}
-            dari {PRODUCTS.length} produk
-          </p>
-        </div>
+      {/* Centered Milk Bar Section Title */}
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-6 text-center sm:px-6 sm:pt-16 lg:px-8">
+        <span className="inline-flex items-center rounded-full bg-sage px-3.5 py-1 font-display text-[11px] font-extrabold tracking-widest text-leaf uppercase">
+          28 Pilihan Kue &amp; Hampers
+        </span>
+        <h2
+          id="catalog-heading"
+          className="mt-3 font-display text-3xl font-black tracking-tight text-forest uppercase sm:text-4xl"
+        >
+          Semua Menu Jenju Bakery
+        </h2>
+        <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)] sm:text-base">
+          {activeCategoryMeta
+            ? activeCategoryMeta.description
+            : "Pilih kue yang Anda mau, atur jumlahnya, lalu kirim pesanan langsung via WhatsApp dengan harga lebih hemat."}
+        </p>
       </div>
 
+      {/* Sticky Category Tabs + Search */}
       <CategoryTabs
         activeCategory={activeCategory}
         onCategoryChange={onCategoryChange}
@@ -142,47 +112,80 @@ export function CatalogSection({
         categoryCounts={categoryCounts}
       />
 
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+      {/* Product Grid */}
+      <div className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 sm:pt-9 lg:px-8">
+        <div className="mb-5 flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)]">
+          <p className="price-idr tabular-nums">
+            Menampilkan{" "}
+            <span className="font-extrabold text-forest">
+              {filteredProducts.length}
+            </span>{" "}
+            dari {PRODUCTS.length} menu
+          </p>
+          {activeCategory !== "all" || normalizedQuery ? (
+            <button
+              type="button"
+              onClick={() => {
+                onCategoryChange("all");
+                onSearchChange("");
+              }}
+              className="inline-flex cursor-pointer items-center gap-1 font-display text-xs font-extrabold tracking-wide text-bakery-orange uppercase hover:underline"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reset Filter</span>
+            </button>
+          ) : null}
+        </div>
+
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 sm:gap-x-5 sm:gap-y-9 md:grid-cols-3 lg:grid-cols-4">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
+                categoryLabel={CATEGORY_LABEL_MAP[product.category] ?? "Menu"}
                 hasLocalImage={Boolean(availableImageMap[product.id])}
-                onOpenVariantModal={handleOpenVariantModal}
+                onOpenVariants={(item) => setSelectedProduct(item)}
               />
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-stone-200 bg-white px-6 py-14 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">
-              <SearchX className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <h3 className="mt-4 text-lg font-bold text-stone-900">
-              Kue tidak ditemukan
+          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-forest/20 bg-cream/50 px-6 py-14 text-center">
+            <SearchX
+              className="h-10 w-10 text-bakery-orange"
+              aria-hidden="true"
+            />
+            <h3 className="mt-3 font-display text-lg font-extrabold text-forest uppercase">
+              Menu Tidak Ditemukan
             </h3>
-            <p className="mt-1 max-w-md text-sm text-stone-600">
-              Coba kata kunci lain seperti &ldquo;Bika Ambon&rdquo;, &ldquo;Bolu
-              Marmer&rdquo;, atau tampilkan semua menu.
+            <p className="mt-1 max-w-sm text-sm text-[var(--text-secondary)]">
+              Coba kata kunci lain seperti &ldquo;Bika Ambon&rdquo;,
+              &ldquo;Marmer&rdquo;, atau &ldquo;Nastar&rdquo;.
             </p>
             <Button
-              variant="outline"
-              size="default"
-              onClick={handleResetFilters}
-              className="mt-5"
+              variant="default"
+              size="sm"
+              onClick={() => {
+                onCategoryChange("all");
+                onSearchChange("");
+              }}
+              className="mt-4 font-display tracking-wider uppercase"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Tampilkan Semua Menu</span>
+              Tampilkan Semua Menu
             </Button>
           </div>
         )}
       </div>
 
+      {/* Variant Selector Modal */}
       <ProductVariantModal
         product={selectedProduct}
-        open={modalOpen}
-        onOpenChange={setModalOpen}
+        open={selectedProduct !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedProduct(null);
+          }
+        }}
         hasLocalImage={
           selectedProduct ? Boolean(availableImageMap[selectedProduct.id]) : false
         }
