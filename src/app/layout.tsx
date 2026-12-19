@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 
 import { DemoModeBanner } from "@/components/shared/DemoModeBanner";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -22,11 +23,11 @@ const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
 export const metadata: Metadata = {
   title: {
-    default: "Jenju Bakery — Fresh Baked Setiap Hari Sejak 2015",
+    default: "Jenju Bakery — Artisan Heritage Bakery Sejak 2015",
     template: "%s | Jenju Bakery",
   },
   description:
-    "Bika Ambon Medan dan aneka bolu rumahan Halal & tanpa pengawet sejak 2015 di Taman Poris Gaga, Cipondoh, Tangerang. Pesan langsung via WhatsApp lebih hemat.",
+    "Bika Ambon Medan bersarang lembut dan aneka bolu rumahan Halal & tanpa pengawet sejak 2015 di Taman Poris Gaga, Cipondoh, Tangerang. Pesan langsung dari dapur kami lebih hemat.",
   robots: isDemoMode
     ? {
         index: false,
@@ -52,9 +53,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-dvh overflow-x-clip bg-[var(--bg-cream)] font-sans text-[var(--text-primary)] antialiased">
+      <body className="min-h-dvh overflow-x-clip bg-[var(--bg-cream)] font-sans text-[var(--text-primary)] antialiased selection:bg-[#B8935E]/25 selection:text-[var(--text-primary)]">
         <DemoModeBanner />
         {children}
       </body>

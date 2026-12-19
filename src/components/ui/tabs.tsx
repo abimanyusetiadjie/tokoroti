@@ -26,7 +26,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "no-scrollbar inline-flex w-full items-center gap-1.5 overflow-x-auto rounded-xl border border-[var(--border-warm)] bg-[var(--bg-surface)] p-1.5 text-[var(--text-secondary)] sm:w-fit",
+        "no-scrollbar inline-flex w-full items-center gap-1.5 overflow-x-auto rounded-[4px] border border-[var(--border-warm)] bg-[var(--bg-surface)] p-1 text-[var(--text-secondary)] sm:w-fit",
         className
       )}
       {...props}
@@ -42,7 +42,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:bg-[var(--accent-soft)]/70 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-caramel)] disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[var(--accent-caramel)] data-[state=active]:text-white data-[state=active]:shadow-xs",
+        "inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[3px] px-4 py-2 text-xs font-semibold tracking-[0.04em] whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-linen)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[var(--text-primary)] data-[state=active]:text-[#FAF6EF] sm:text-sm",
         className
       )}
       {...props}

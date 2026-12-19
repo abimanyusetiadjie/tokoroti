@@ -1,50 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  /* Surface A — Storefront Palette (Warm Editorial Heritage) */
-  --bg-cream: #faf7f2;
+  /* Surface A — Quiet Heritage Maison Palette (Ladurée × GAIL's × Union) */
+  --bg-cream: #f9f6f0;
+  --bg-linen: #f1ebe0;
   --bg-surface: #ffffff;
-  --bg-placeholder: #f3ece1;
-  --bg-placeholder-from: #efe5d8;
-  --bg-placeholder-to: #e5d3be;
-  --border-warm: #eae2d6;
-  --text-primary: #2b1e16;
-  --text-secondary: #6e5d52;
-  --text-muted: #9a8b80;
-  --accent-caramel: #a85a2a;
-  --accent-caramel-hover: #8c471e;
-  --accent-soft: #f5e9df;
-  --wa-green: #1f7a4c;
-  --wa-green-hover: #17603b;
+  --bg-noir: #191410;
+  --bg-placeholder: #efe8dc;
+  --bg-placeholder-from: #efe8dc;
+  --bg-placeholder-to: #e2d6c4;
+  --border-warm: #e5ddd0;
+  --text-primary: #1e1611;
+  --text-secondary: #685c52;
+  --text-muted: #9a8d81;
+  --accent-caramel: #9c5a32;
+  --accent-caramel-hover: #7d4422;
+  --accent-gold: #b8935e;
+  --accent-soft: #f3eadf;
+  --wa-green: #1d4d38;
+  --wa-green-hover: #143828;
 
   /* Surface B — Dashboard Status & Channel Colors */
-  --status-aman-bg: #e8f5ee;
-  --status-aman-text: #1f7a4c;
-  --status-direct-web-bg: #e8f5ee;
-  --status-direct-web-text: #1f7a4c;
-  --status-menipis-bg: #fff3e6;
-  --status-menipis-text: #c2571a;
-  --status-shopee-bg: #fff3e6;
-  --status-shopee-text: #c2571a;
-  --status-kritis-bg: #fdecec;
-  --status-kritis-text: #b91c1c;
-  --status-tokopedia-bg: #ecfdf5;
-  --status-tokopedia-text: #047857;
-  --status-gofood-bg: #fef2f2;
-  --status-gofood-text: #dc2626;
-  --status-walk-in-bg: #f3efea;
-  --status-walk-in-text: #4a372b;
+  --status-aman-bg: #e7f3ec;
+  --status-aman-text: #1d4d38;
+  --status-direct-web-bg: #e7f3ec;
+  --status-direct-web-text: #1d4d38;
+  --status-menipis-bg: #fdf1e4;
+  --status-menipis-text: #b2531c;
+  --status-shopee-bg: #fdf1e4;
+  --status-shopee-text: #b2531c;
+  --status-kritis-bg: #fceaea;
+  --status-kritis-text: #a61e1e;
+  --status-tokopedia-bg: #eaf7f1;
+  --status-tokopedia-text: #0f6b4b;
+  --status-gofood-bg: #fdf0f0;
+  --status-gofood-text: #c22727;
+  --status-walk-in-bg: #f1ebe3;
+  --status-walk-in-text: #3f2f24;
 }
 
 @theme inline {
   /* Typography */
   --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display), "Playfair Display", Georgia, serif;
-  --font-serif: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
 
   /* Surface A Colors */
   --color-cream: var(--bg-cream);
+  --color-linen: var(--bg-linen);
   --color-surface: var(--bg-surface);
+  --color-noir: var(--bg-noir);
   --color-placeholder: var(--bg-placeholder);
   --color-border-warm: var(--border-warm);
   --color-espresso: var(--text-primary);
@@ -52,6 +57,7 @@
   --color-muted-warm: var(--text-muted);
   --color-caramel: var(--accent-caramel);
   --color-caramel-hover: var(--accent-caramel-hover);
+  --color-gold: var(--accent-gold);
   --color-accent-soft: var(--accent-soft);
   --color-wa-green: var(--wa-green);
   --color-wa-green-hover: var(--wa-green-hover);
@@ -94,7 +100,7 @@
   }
 }
 
-/* Rupiah & KPI tabular number alignment utility (complements built-in Tailwind `tabular-nums`) */
+/* Rupiah & KPI tabular number alignment utility */
 @utility price-idr {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
@@ -131,7 +137,7 @@
 @keyframes jenju-dialog-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -48%) scale(0.97);
+    transform: translate(-50%, -48%) scale(0.98);
   }
   to {
     opacity: 1;
@@ -146,7 +152,7 @@
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -48%) scale(0.97);
+    transform: translate(-50%, -48%) scale(0.98);
   }
 }
 

@@ -1,30 +1,32 @@
 "use client";
 
-import { Layers, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 import { PRODUCT_CATEGORIES } from "@/data/products";
+import { formatIDR } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import type { Product, ProductBadge } from "@/types";
-import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { ProductImage } from "@/components/shared/ProductImage";
-import { Badge, type BadgeProps } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 const CATEGORY_LABEL_MAP: Record<string, string> = Object.fromEntries(
   PRODUCT_CATEGORIES.map((category) => [category.id, category.shortLabel])
 );
 
-function getBadgeVariant(badge: ProductBadge): BadgeProps["variant"] {
-  switch (badge) {
-    case "Best Seller":
-      return "bestseller";
-    case "Hampers":
-      return "hampers";
-    case "Favorit":
-    case "Rekomendasi Owner":
-      return "soft";
+function getQuietEditorialStamp(badges?: ProductBadge[]): string | null {
+  if (!badges || badges.length === 0) {
+    return null;
   }
+  if (badges.includes("Best Seller")) {
+    return "Best Seller";
+  }
+  if (badges.includes("Hampers")) {
+    return "Hampers";
+  }
+  if (badges.includes("Rekomendasi Owner")) {
+    return "Pilihan Chef";
+  }
+  return null;
 }
 
 export interface ProductCardProps {
@@ -61,7 +63,13 @@ export function ProductCard({
     matchingCartItems.length === 1 ? matchingCartItems[0] : undefined;
 
   const categoryLabel = CATEGORY_LABEL_MAP[product.category] ?? "Jenju Bakery";
-  const primaryBadge = product.badges?.[0];
+  const editorialStamp = getQuietEditorialStamp(product.badges);
+
+  const savings =
+    product.marketplacePrice !== undefined &&
+    product.marketplacePrice > product.directPrice
+      ? product.marketplacePrice - product.directPrice
+      : 0;
 
   const handleQuickAdd = () => {
     if (hasVariants) {
@@ -106,140 +114,136 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-surface)] p-2.5 shadow-2xs transition-shadow duration-200 hover:shadow-md sm:p-3.5">
-      {/* Uniform 4:5 Visual Area */}
-      <div
-        className={cn(
-          "relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--bg-placeholder)]",
-          hasVariants && "cursor-pointer"
-        )}
-        onClick={hasVariants ? handleCardInspect : undefined}
-      >
-        <ProductImage
-          name={product.name}
-          categoryLabel={categoryLabel}
-          placeholder={product.placeholder}
-          src={product.image}
-          hasLocalImage={hasLocalImage}
-          aspectClassName="aspect-[4/5]"
-          className="h-full w-full"
-        />
-
-        {/* Optional Top-Left Badge */}
-        {primaryBadge ? (
-          <div className="pointer-events-none absolute top-2 left-2 z-10 sm:top-2.5 sm:left-2.5">
-            <Badge variant={getBadgeVariant(primaryBadge)}>
-              {primaryBadge}
-            </Badge>
-          </div>
-        ) : null}
-
-        {/* Variant Count Indicator Pill */}
-        {hasVariants && product.variants ? (
-          <div className="pointer-events-none absolute right-2 bottom-2 z-10 sm:right-2.5 sm:bottom-2.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#2B1E16]/80 px-2 py-0.5 text-[10px] font-semibold text-[#FAF7F2] backdrop-blur-xs">
-              <Layers className="h-3 w-3" aria-hidden="true" />
-              <span>{product.variants.length} varian</span>
-            </span>
-          </div>
-        ) : null}
-      </div>
-
-      {/* Product Info */}
-      <div className="mt-2.5 flex flex-1 flex-col sm:mt-3">
-        <div className="min-w-0">
-          {hasVariants ? (
-            <button
-              type="button"
-              onClick={handleCardInspect}
-              className="cursor-pointer text-left focus-visible:outline-none focus-visible:underline"
-            >
-              <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-caramel)] sm:text-[15px]">
-                {product.name}
-              </h3>
-            </button>
-          ) : (
-            <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-[var(--text-primary)] sm:text-[15px]">
-              {product.name}
-            </h3>
-          )}
-
-          {product.sizeInfo ? (
-            <p className="mt-1 line-clamp-1 text-[11px] text-[var(--text-secondary)] sm:text-xs">
-              {product.sizeInfo}
-            </p>
-          ) : null}
+    <article className="group flex h-full min-w-0 flex-col">
+      {/* Frameless 4:5 Editorial Food Photograph */}
+      <div className="relative overflow-hidden rounded-[2px] bg-[var(--bg-placeholder)]">
+        <div
+          className={cn("w-full", hasVariants && "cursor-pointer")}
+          onClick={hasVariants ? handleCardInspect : undefined}
+        >
+          <ProductImage
+            name={product.name}
+            categoryLabel={categoryLabel}
+            placeholder={product.placeholder}
+            src={product.image}
+            hasLocalImage={hasLocalImage}
+            aspectClassName="aspect-[4/5]"
+            className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
         </div>
 
-        {/* Direct Price + Marketplace Savings */}
-        <PriceDisplay
-          directPrice={product.directPrice}
-          marketplacePrice={product.marketplacePrice}
-          hasPriceRange={hasPriceRange}
-          showSavingsBadge
-          size="md"
-          className="mt-2"
-        />
+        {/* Whisper-Quiet Top-Left Editorial Tag (No noisy badges) */}
+        {editorialStamp ? (
+          <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 bg-[#F9F6F0]/92 px-2.5 py-1 text-[9px] font-semibold tracking-[0.18em] text-[#1E1611] uppercase backdrop-blur-xs">
+            {editorialStamp}
+          </span>
+        ) : null}
 
-        {/* Action Button / 44x44px Stepper */}
-        <div className="mt-auto pt-3">
+        {/* Minimalist Floating Quick-Add / Stepper over Bottom-Right Corner */}
+        <div className="absolute right-2.5 bottom-2.5 z-10">
           {totalProductQty === 0 ? (
-            <Button
-              variant="default"
-              size="default"
+            <button
+              type="button"
               onClick={handleQuickAdd}
-              className="w-full"
               aria-label={
                 hasVariants
                   ? `Pilih varian ${product.name}`
                   : `Tambah ${product.name} ke keranjang`
               }
+              className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] bg-[#F9F6F0]/95 px-3 text-xs font-semibold tracking-[0.1em] text-[#1E1611] uppercase shadow-sm backdrop-blur-xs transition-all duration-200 hover:bg-[#1E1611] hover:text-[#FAF6EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Tambah</span>
-            </Button>
+              <span className="hidden sm:inline">
+                {hasVariants ? "Pilih" : "Tambah"}
+              </span>
+            </button>
           ) : (
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between overflow-hidden rounded-xl border border-[var(--accent-caramel)]/35 bg-[var(--accent-soft)]/60">
-                <button
-                  type="button"
-                  onClick={handleDecrement}
-                  aria-label={`Kurangi jumlah ${product.name}`}
-                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[var(--accent-caramel)] transition-colors hover:bg-[var(--accent-caramel)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-caramel)]"
-                >
-                  <Minus className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <span
-                  aria-live="polite"
-                  className="price-idr tabular-nums flex-1 text-center text-sm font-bold text-[var(--text-primary)]"
-                >
-                  {totalProductQty}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={handleIncrement}
-                  aria-label={`Tambah jumlah ${product.name}`}
-                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-[var(--accent-caramel)] transition-colors hover:bg-[var(--accent-caramel)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-caramel)]"
-                >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              {hasVariants ? (
-                <button
-                  type="button"
-                  onClick={() => onOpenVariantModal(product)}
-                  className="w-full cursor-pointer py-0.5 text-center text-[11px] font-semibold text-[var(--accent-caramel)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-caramel)] rounded"
-                >
-                  {matchingCartItems.length > 1
-                    ? `${matchingCartItems.length} varian di keranjang · Atur`
-                    : "Pilih varian lain"}
-                </button>
-              ) : null}
+            <div className="flex items-center overflow-hidden rounded-[2px] bg-[#191410]/95 text-[#FAF6EF] shadow-md backdrop-blur-xs">
+              <button
+                type="button"
+                onClick={handleDecrement}
+                aria-label={`Kurangi jumlah ${product.name}`}
+                className="inline-flex h-11 w-10 cursor-pointer items-center justify-center transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8935E] sm:w-11"
+              >
+                <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <span
+                aria-live="polite"
+                className="price-idr tabular-nums min-w-7 text-center text-xs font-semibold"
+              >
+                {totalProductQty}
+              </span>
+              <button
+                type="button"
+                onClick={handleIncrement}
+                aria-label={`Tambah jumlah ${product.name}`}
+                className="inline-flex h-11 w-10 cursor-pointer items-center justify-center transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8935E] sm:w-11"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Clean Gallery Typography Below Photograph */}
+      <div className="flex flex-1 flex-col pt-3.5">
+        {hasVariants ? (
+          <button
+            type="button"
+            onClick={handleCardInspect}
+            className="cursor-pointer text-left focus-visible:outline-none focus-visible:underline"
+          >
+            <h3 className="line-clamp-2 font-display text-lg font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-caramel)] sm:text-[21px]">
+              {product.name}
+            </h3>
+          </button>
+        ) : (
+          <h3 className="line-clamp-2 font-display text-lg font-semibold leading-snug text-[var(--text-primary)] sm:text-[21px]">
+            {product.name}
+          </h3>
+        )}
+
+        {/* Quiet Size / Variant Metadata */}
+        <p className="mt-1 line-clamp-1 text-[11px] text-[var(--text-secondary)] sm:text-xs">
+          {product.sizeInfo ?? categoryLabel}
+          {hasVariants && product.variants
+            ? ` · ${product.variants.length} varian`
+            : ""}
+        </p>
+
+        {/* Dignified Price Row */}
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <span className="price-idr tabular-nums text-sm font-semibold text-[var(--text-primary)] sm:text-[15px]">
+            {hasPriceRange ? "Mulai " : ""}
+            {formatIDR(product.directPrice)}
+          </span>
+          {savings > 0 && product.marketplacePrice !== undefined ? (
+            <span className="price-idr tabular-nums text-[11px] text-[var(--text-muted)] line-through sm:text-xs">
+              {formatIDR(product.marketplacePrice)}
+            </span>
+          ) : null}
+        </div>
+
+        {/* Quiet Direct Savings / Variant Switcher Footnote */}
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-1 text-[11px]">
+          {savings > 0 ? (
+            <span className="price-idr tabular-nums font-medium text-[var(--wa-green)]">
+              Hemat {formatIDR(savings)} direct
+            </span>
+          ) : (
+            <span className="text-[var(--text-muted)]">Harga langsung dapur</span>
+          )}
+
+          {hasVariants && totalProductQty > 0 ? (
+            <button
+              type="button"
+              onClick={() => onOpenVariantModal(product)}
+              className="cursor-pointer font-medium text-[var(--accent-caramel)] underline underline-offset-2 hover:text-[var(--text-primary)]"
+            >
+              Ubah varian
+            </button>
+          ) : null}
         </div>
       </div>
     </article>

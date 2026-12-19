@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { getAvailableProductImageMap } from "@/lib/product-images.server";
 import { JsonLdSchema } from "@/components/shared/JsonLdSchema";
 import { BrandStorySection } from "@/components/storefront/BrandStorySection";
@@ -6,11 +9,15 @@ import { FloatingCartBar } from "@/components/storefront/FloatingCartBar";
 import { HeroSection } from "@/components/storefront/HeroSection";
 import { LocationFooter } from "@/components/storefront/LocationFooter";
 import { Navbar } from "@/components/storefront/Navbar";
+import { SignatureCollection } from "@/components/storefront/SignatureCollection";
 import { StorefrontCatalogShell } from "@/components/storefront/StorefrontCatalogShell";
 import { TrustBar } from "@/components/storefront/TrustBar";
 
 export default function HomePage() {
   const availableImageMap = getAvailableProductImageMap();
+  const hasHeroImage = fs.existsSync(
+    path.join(process.cwd(), "public/images/editorial/hero-bika-ambon.webp")
+  );
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -18,8 +25,9 @@ export default function HomePage() {
       <Navbar />
 
       <main className="min-w-0 flex-1">
-        <HeroSection hasHeroImage={Boolean(availableImageMap["bika-sedang"])} />
+        <HeroSection hasHeroImage={hasHeroImage} />
         <TrustBar />
+        <SignatureCollection availableImageMap={availableImageMap} />
         <StorefrontCatalogShell availableImageMap={availableImageMap} />
         <BrandStorySection />
       </main>

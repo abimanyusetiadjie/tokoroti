@@ -1,96 +1,61 @@
-import { Award, BadgePercent, ShieldCheck, Star } from "lucide-react";
-
-interface TrustStripItem {
+interface TrustLedgerItem {
   id: string;
-  title: string;
-  subtitle: string;
-  icon: "star" | "award" | "shield" | "savings";
+  figure: string;
+  label: string;
+  detail: string;
 }
 
-const TRUST_STRIP_ITEMS: readonly TrustStripItem[] = [
+const TRUST_LEDGER_ITEMS: readonly TrustLedgerItem[] = [
   {
     id: "google-maps",
-    title: "4.9★ Google Maps",
-    subtitle: "800+ ulasan pelanggan asli",
-    icon: "star",
+    figure: "4.9★",
+    label: "Google Maps",
+    detail: "803+ ulasan pelanggan asli",
   },
   {
     id: "online-sales",
-    title: "5.000+ Kue Terjual Online",
-    subtitle: "5.0★ Tokopedia & 5.0★ GoFood",
-    icon: "award",
+    figure: "5.161+",
+    label: "Kue Terjual Online",
+    detail: "5.0★ Tokopedia & 5.0★ GoFood",
   },
   {
     id: "halal-fresh",
-    title: "100% Halal & Tanpa Pengawet",
-    subtitle: "Bahan pilihan, panggang tiap pagi",
-    icon: "shield",
+    figure: "100%",
+    label: "Halal & Tanpa Pengawet",
+    detail: "Dipanggang hangat mulai 06.30 WIB",
   },
   {
     id: "direct-savings",
-    title: "Harga Direct Lebih Hemat",
-    subtitle: "Lebih terjangkau dari marketplace",
-    icon: "savings",
+    figure: "Direct",
+    label: "Harga Langsung Dapur",
+    detail: "Hemat Rp6.000–Rp14.000/kotak",
   },
 ] as const;
-
-function TrustIcon({ icon }: { icon: TrustStripItem["icon"] }) {
-  switch (icon) {
-    case "star":
-      return (
-        <Star
-          className="h-4 w-4 fill-[var(--accent-caramel)] text-[var(--accent-caramel)] sm:h-5 sm:w-5"
-          aria-hidden="true"
-        />
-      );
-    case "award":
-      return (
-        <Award
-          className="h-4 w-4 text-[var(--accent-caramel)] sm:h-5 sm:w-5"
-          aria-hidden="true"
-        />
-      );
-    case "shield":
-      return (
-        <ShieldCheck
-          className="h-4 w-4 text-[var(--wa-green)] sm:h-5 sm:w-5"
-          aria-hidden="true"
-        />
-      );
-    case "savings":
-      return (
-        <BadgePercent
-          className="h-4 w-4 text-[var(--wa-green)] sm:h-5 sm:w-5"
-          aria-hidden="true"
-        />
-      );
-  }
-}
 
 export function TrustBar() {
   return (
     <section
-      aria-label="Keunggulan dan reputasi Jenju Bakery"
-      className="border-y border-[var(--border-warm)] bg-[var(--bg-surface)]"
+      aria-label="Reputasi dan jaminan kualitas Jenju Bakery"
+      className="border-b border-[var(--border-warm)] bg-[var(--bg-cream)]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
-          {TRUST_STRIP_ITEMS.map((item) => (
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 divide-[var(--border-warm)] lg:grid-cols-4 lg:divide-x">
+          {TRUST_LEDGER_ITEMS.map((item, index) => (
             <div
               key={item.id}
-              className="flex items-start gap-2.5 rounded-xl border border-[var(--border-warm)]/80 bg-[var(--bg-cream)]/60 p-3 sm:items-center sm:gap-3 sm:p-3.5"
+              className={`flex flex-col items-center px-3 py-6 text-center sm:px-6 sm:py-8 ${
+                index >= 2 ? "border-t border-[var(--border-warm)] lg:border-t-0" : ""
+              } ${index % 2 === 1 ? "border-l border-[var(--border-warm)] lg:border-l" : ""}`}
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface)] ring-1 ring-[var(--border-warm)] sm:h-10 sm:w-10">
-                <TrustIcon icon={item.icon} />
-              </div>
-              <div className="min-w-0">
-                <p className="price-idr tabular-nums text-xs font-bold leading-snug text-[var(--text-primary)] sm:text-sm">
-                  {item.title}
-                </p>
-                <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-secondary)] sm:text-xs">
-                  {item.subtitle}
-                </p>
-              </div>
+              <p className="price-idr tabular-nums font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                {item.figure}
+              </p>
+              <p className="mt-1 text-[10px] font-semibold tracking-[0.18em] text-[var(--accent-caramel)] uppercase sm:text-[11px]">
+                {item.label}
+              </p>
+              <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)] sm:text-xs">
+                {item.detail}
+              </p>
             </div>
           ))}
         </div>

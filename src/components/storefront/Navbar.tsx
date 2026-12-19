@@ -7,7 +7,6 @@ import { Menu, ShoppingBag } from "lucide-react";
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { cn } from "@/lib/utils";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -24,12 +23,17 @@ interface NavAnchor {
   href: string;
 }
 
-const NAV_ANCHORS: readonly NavAnchor[] = [
+const LEFT_ANCHORS: readonly NavAnchor[] = [
   { label: "Menu", href: "#katalog" },
   { label: "Hampers", href: "#hampers" },
-  { label: "Tentang Kami", href: "#tentang-kami" },
+] as const;
+
+const RIGHT_ANCHORS: readonly NavAnchor[] = [
+  { label: "Cerita", href: "#tentang-kami" },
   { label: "Lokasi", href: "#lokasi" },
 ] as const;
+
+const ALL_ANCHORS: readonly NavAnchor[] = [...LEFT_ANCHORS, ...RIGHT_ANCHORS];
 
 export interface NavbarProps {
   onOpenCart?: () => void;
@@ -61,116 +65,140 @@ export function Navbar({ onOpenCart }: NavbarProps) {
         IS_DEMO_MODE ? "top-0 sm:top-10" : "top-0"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Wordmark */}
-        <Link
-          href="/"
-          className="group flex min-h-11 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-caramel)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-cream)] rounded-lg"
-        >
-          <span className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-caramel)] sm:text-2xl">
-            {BAKERY_INFO.brandName}
-          </span>
-          <span className="hidden rounded-full border border-[var(--border-warm)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)] sm:inline-flex">
-            Sejak {BAKERY_INFO.foundedYear}
-          </span>
-        </Link>
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-3 items-center px-4 sm:h-[74px] sm:px-6 lg:px-8">
+        {/* Left: Mobile Menu Trigger OR Desktop Left Nav */}
+        <div className="flex items-center justify-start">
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                aria-label="Buka menu navigasi"
+                className="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[var(--text-primary)] transition-colors hover:text-[var(--accent-caramel)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] md:hidden"
+              >
+                <Menu className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[82vw] max-w-xs">
+              <SheetHeader>
+                <SheetTitle className="tracking-[0.12em] uppercase">
+                  {BAKERY_INFO.brandName}
+                </SheetTitle>
+                <SheetDescription>
+                  Taman Poris Gaga · Sejak {BAKERY_INFO.foundedYear}
+                </SheetDescription>
+              </SheetHeader>
+              <nav
+                aria-label="Navigasi mobile"
+                className="flex flex-col divide-y divide-[var(--border-warm)] px-5 py-3"
+              >
+                {ALL_ANCHORS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex min-h-12 items-center font-display text-xl font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-caramel)]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="mt-auto border-t border-[var(--border-warm)] bg-[var(--bg-cream)] px-5 py-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-[var(--accent-gold)] uppercase">
+                  Jam Operasional
+                </p>
+                <p className="mt-2">
+                  {BAKERY_INFO.operatingHours.weekdayLabel}:{" "}
+                  <span className="font-medium text-[var(--text-primary)]">
+                    {BAKERY_INFO.operatingHours.weekdayHours}
+                  </span>
+                </p>
+                <p className="mt-0.5">
+                  {BAKERY_INFO.operatingHours.holidayLabel}:{" "}
+                  <span className="font-medium text-[var(--text-primary)]">
+                    {BAKERY_INFO.operatingHours.holidayHours}
+                  </span>
+                </p>
+              </div>
+            </SheetContent>
+          </Sheet>
 
-        {/* Desktop Anchor Links */}
-        <nav
-          aria-label="Navigasi utama"
-          className="hidden items-center gap-1 md:flex"
-        >
-          {NAV_ANCHORS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-caramel)]"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+          <nav
+            aria-label="Navigasi utama kiri"
+            className="hidden items-center gap-7 md:flex"
+          >
+            {LEFT_ANCHORS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="py-2 text-[11px] font-semibold tracking-[0.2em] text-[var(--text-secondary)] uppercase transition-colors hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-        {/* Right Actions: Cart + Mobile Menu */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <Button
-            variant="outline"
-            size="default"
+        {/* Center: Symmetrical Maison Wordmark */}
+        <div className="flex justify-center">
+          <Link
+            href="/"
+            className="group flex flex-col items-center justify-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]"
+          >
+            <span className="font-display text-xl font-semibold tracking-[0.14em] whitespace-nowrap text-[var(--text-primary)] uppercase transition-colors group-hover:text-[var(--accent-caramel)] sm:text-[26px]">
+              {BAKERY_INFO.brandName}
+            </span>
+            <span className="hidden font-display text-[11px] italic tracking-[0.08em] text-[var(--text-secondary)] sm:block">
+              Est. {BAKERY_INFO.foundedYear} · Taman Poris Gaga
+            </span>
+          </Link>
+        </div>
+
+        {/* Right: Desktop Right Nav + Minimalist Cart Action */}
+        <div className="flex items-center justify-end gap-6">
+          <nav
+            aria-label="Navigasi utama kanan"
+            className="hidden items-center gap-7 md:flex"
+          >
+            {RIGHT_ANCHORS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="py-2 text-[11px] font-semibold tracking-[0.2em] text-[var(--text-secondary)] uppercase transition-colors hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
             onClick={handleCartClick}
             aria-label={
               visibleCount > 0
                 ? `Buka keranjang belanja, ${visibleCount} kue dipilih`
                 : "Buka keranjang belanja"
             }
-            className="relative min-w-11 px-3 sm:px-4"
+            className="-mr-2 inline-flex min-h-11 cursor-pointer items-center gap-2 px-2.5 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-caramel)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] sm:mr-0"
           >
-            <ShoppingBag
-              className="h-5 w-5 text-[var(--accent-caramel)]"
-              aria-hidden="true"
-            />
-            <span className="hidden text-sm font-semibold sm:inline">
-              Keranjang
+            <span className="relative inline-flex items-center justify-center">
+              <ShoppingBag
+                className="h-5 w-5 stroke-[1.5]"
+                aria-hidden="true"
+              />
+              {visibleCount > 0 ? (
+                <span className="price-idr tabular-nums absolute -top-1.5 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--text-primary)] px-1 text-[10px] font-semibold text-[#FAF7F2] sm:hidden">
+                  {visibleCount}
+                </span>
+              ) : null}
             </span>
-            {visibleCount > 0 ? (
-              <span className="price-idr tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-caramel)] px-1.5 text-[11px] font-bold text-white">
-                {visibleCount}
-              </span>
-            ) : (
-              <span className="price-idr tabular-nums hidden h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-soft)] px-1.5 text-[11px] font-semibold text-[var(--text-secondary)] sm:inline-flex">
-                0
-              </span>
-            )}
-          </Button>
 
-          {/* Mobile Hamburger Menu */}
-          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Buka menu navigasi"
-                className="md:hidden"
-              >
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[82vw] max-w-xs">
-              <SheetHeader>
-                <SheetTitle>{BAKERY_INFO.brandName}</SheetTitle>
-                <SheetDescription>
-                  Taman Poris Gaga, Cipondoh · Sejak {BAKERY_INFO.foundedYear}
-                </SheetDescription>
-              </SheetHeader>
-              <nav
-                aria-label="Navigasi mobile"
-                className="flex flex-col gap-1 p-4"
-              >
-                {NAV_ANCHORS.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center rounded-xl px-4 py-2.5 text-base font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-caramel)]"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-              <div className="mt-auto border-t border-[var(--border-warm)] bg-[var(--bg-cream)]/70 p-4 text-xs leading-relaxed text-[var(--text-secondary)]">
-                <p className="font-semibold text-[var(--text-primary)]">
-                  Jam Operasional
-                </p>
-                <p className="mt-1">
-                  {BAKERY_INFO.operatingHours.weekdayLabel}:{" "}
-                  {BAKERY_INFO.operatingHours.weekdayHours}
-                </p>
-                <p>
-                  {BAKERY_INFO.operatingHours.holidayLabel}:{" "}
-                  {BAKERY_INFO.operatingHours.holidayHours}
-                </p>
-              </div>
-            </SheetContent>
-          </Sheet>
+            <span className="hidden text-[11px] font-semibold tracking-[0.18em] uppercase sm:inline">
+              Keranjang
+              <span className="price-idr tabular-nums ml-1 text-[var(--accent-caramel)]">
+                ({visibleCount})
+              </span>
+            </span>
+          </button>
         </div>
       </div>
     </header>
