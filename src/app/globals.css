@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  /* Surface A — Storefront Palette (Warm Editorial Heritage) */
+  --bg-cream: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-placeholder: #f3ece1;
+  --bg-placeholder-from: #efe5d8;
+  --bg-placeholder-to: #e5d3be;
+  --border-warm: #eae2d6;
+  --text-primary: #2b1e16;
+  --text-secondary: #6e5d52;
+  --text-muted: #9a8b80;
+  --accent-caramel: #a85a2a;
+  --accent-caramel-hover: #8c471e;
+  --accent-soft: #f5e9df;
+  --wa-green: #1f7a4c;
+  --wa-green-hover: #17603b;
+
+  /* Surface B — Dashboard Status & Channel Colors */
+  --status-aman-bg: #e8f5ee;
+  --status-aman-text: #1f7a4c;
+  --status-direct-web-bg: #e8f5ee;
+  --status-direct-web-text: #1f7a4c;
+  --status-menipis-bg: #fff3e6;
+  --status-menipis-text: #c2571a;
+  --status-shopee-bg: #fff3e6;
+  --status-shopee-text: #c2571a;
+  --status-kritis-bg: #fdecec;
+  --status-kritis-text: #b91c1c;
+  --status-tokopedia-bg: #ecfdf5;
+  --status-tokopedia-text: #047857;
+  --status-gofood-bg: #fef2f2;
+  --status-gofood-text: #dc2626;
+  --status-walk-in-bg: #f3efea;
+  --status-walk-in-text: #4a372b;
+}
+
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-serif: var(--font-display), "Playfair Display", Georgia, serif;
+
+  /* Surface A Colors */
+  --color-cream: var(--bg-cream);
+  --color-surface: var(--bg-surface);
+  --color-placeholder: var(--bg-placeholder);
+  --color-border-warm: var(--border-warm);
+  --color-espresso: var(--text-primary);
+  --color-cocoa: var(--text-secondary);
+  --color-muted-warm: var(--text-muted);
+  --color-caramel: var(--accent-caramel);
+  --color-caramel-hover: var(--accent-caramel-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-wa-green: var(--wa-green);
+  --color-wa-green-hover: var(--wa-green-hover);
+
+  /* Surface B Status & Channel Colors */
+  --color-status-aman-bg: var(--status-aman-bg);
+  --color-status-aman-text: var(--status-aman-text);
+  --color-status-menipis-bg: var(--status-menipis-bg);
+  --color-status-menipis-text: var(--status-menipis-text);
+  --color-status-kritis-bg: var(--status-kritis-bg);
+  --color-status-kritis-text: var(--status-kritis-text);
+  --color-channel-direct-bg: var(--status-direct-web-bg);
+  --color-channel-direct-text: var(--status-direct-web-text);
+  --color-channel-shopee-bg: var(--status-shopee-bg);
+  --color-channel-shopee-text: var(--status-shopee-text);
+  --color-channel-tokopedia-bg: var(--status-tokopedia-bg);
+  --color-channel-tokopedia-text: var(--status-tokopedia-text);
+  --color-channel-gofood-bg: var(--status-gofood-bg);
+  --color-channel-gofood-text: var(--status-gofood-text);
+  --color-channel-walkin-bg: var(--status-walk-in-bg);
+  --color-channel-walkin-text: var(--status-walk-in-text);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-cream);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  * {
+    border-color: var(--border-warm);
+  }
+}
+
+/* Rupiah & KPI tabular number alignment utility (complements built-in Tailwind `tabular-nums`) */
+@utility price-idr {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Hide scrollbars cleanly on horizontal sticky tabs */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Accessible UI primitive animations (Dialog & Sheet) */
+@keyframes jenju-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes jenju-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes jenju-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes jenju-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+}
+
+@keyframes jenju-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes jenju-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes jenju-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes jenju-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes jenju-slide-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes jenju-slide-out-bottom {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes jenju-slide-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes jenju-slide-out-top {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
