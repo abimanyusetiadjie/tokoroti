@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <div className="min-h-dvh bg-white text-forest">
       <JsonLdSchema />
-      <Navbar />
+      <Navbar availableImageMap={availableImageMap} />
       <MarqueeTicker variant="fresh" />
 
       <main className="pb-24 sm:pb-0">
