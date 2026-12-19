@@ -11,7 +11,7 @@ export interface HampersBannerProps {
 }
 
 const HAMPERS_BENEFITS = [
-  "Harga langsung dari dapur lebih hemat Rp6.000–Rp14.000/kotak tanpa biaya aplikasi",
+  "Harga langsung dari dapur lebih hemat Rp5.000–Rp21.000/kotak tanpa biaya aplikasi",
   "Bisa tambah Kartu Ucapan personal (+Rp3.000) berisi doa & pesan hangat dari keluarga Anda",
   "Melayani satuan maupun jumlah banyak untuk arisan, pengajian, syukuran & hantaran kantor",
 ] as const;
@@ -31,10 +31,10 @@ export function HampersBanner({ onSelectHampersCategory }: HampersBannerProps) {
         <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-12">
           {/* Left: Large Rounded Split Photo */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl bg-cream shadow-sm sm:aspect-[5/4] lg:aspect-[4/4.3]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-cream shadow-sm sm:aspect-[5/4] lg:aspect-square">
               <Image
-                src="/images/editorial/hampers-lookbook.webp"
-                alt="Paket hampers kue kering dan bolu rumahan Jenju Bakery bertali pita rapi"
+                src="/images/products/hampers-natal.webp"
+                alt="Hampers Natal Premium asli Jenju Bakery lengkap dengan kotak hijau eksklusif dan pilihan kartu ucapan"
                 fill
                 sizes="(max-width: 1024px) 92vw, 48vw"
                 className="object-cover"

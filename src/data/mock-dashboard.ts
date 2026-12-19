@@ -157,12 +157,12 @@ const INITIAL_TODAY_ORDERS_DATA: OrderRecord[] = [
     channel: "GOFOOD",
     items: [
       {
-        productId: "bika-kecil",
-        name: "Bika Ambon Medan Kecil (15×10 cm)",
-        variantLabel: "Original (15×10 cm)",
+        productId: "bolu-pandan",
+        name: "Bolu Pandan",
+        variantLabel: "Pandan Original",
         quantity: 1,
-        unitPrice: 38000,
-        stockItemId: "stock-bika-sedang",
+        unitPrice: 58000,
+        stockItemId: "stock-bolu-marmer",
       },
       {
         productId: "bolu-karamel",
@@ -172,9 +172,9 @@ const INITIAL_TODAY_ORDERS_DATA: OrderRecord[] = [
         stockItemId: "stock-bolu-karamel",
       },
     ],
-    itemsSummary: "1x Bika Ambon Kecil, 1x Bolu Karamel",
+    itemsSummary: "1x Bolu Pandan, 1x Bolu Karamel",
     totalQty: 2,
-    totalAmount: 102000,
+    totalAmount: 122000,
     estimatedAdminSaved: 0,
     status: "SELESAI",
   },
@@ -424,12 +424,12 @@ export const CSV_IMPORT_BATCH_TEMPLATE: readonly CsvImportOrderBlueprint[] = [
     channel: "SHOPEE",
     items: [
       {
-        productId: "bika-kecil",
-        name: "Bika Ambon Medan Kecil (15×10 cm)",
-        variantLabel: "Pandan Wangi (15×10 cm)",
+        productId: "bolu-pandan",
+        name: "Bolu Pandan",
+        variantLabel: "Pandan Original",
         quantity: 2,
-        unitPrice: 40000,
-        stockItemId: "stock-bika-sedang",
+        unitPrice: 58000,
+        stockItemId: "stock-bolu-marmer",
       },
       {
         productId: "bolu-karamel",
@@ -439,7 +439,7 @@ export const CSV_IMPORT_BATCH_TEMPLATE: readonly CsvImportOrderBlueprint[] = [
         stockItemId: "stock-bolu-karamel",
       },
     ],
-    itemsSummary: "2x Bika Ambon Kecil Pandan, 2x Bolu Karamel",
+    itemsSummary: "2x Bolu Pandan, 2x Bolu Karamel",
   },
 ] as const;
 

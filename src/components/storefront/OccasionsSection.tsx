@@ -21,9 +21,9 @@ const OCCASIONS: readonly OccasionItem[] = [
     id: "arisan",
     title: "Teman Teh & Arisan",
     subtitle:
-      "Bolu Marmer, Bolu Tape & Bolu Karamel yang lembut untuk semua usia",
-    image: "/images/editorial/occasion-arisan.webp",
-    alt: "Keluarga dan kerabat menikmati potongan Bolu Marmer hangat di meja makan",
+      "Bolu 3 Rasa, Bolu Marmer & Bolu Tape lembut yang pas untuk semua usia",
+    image: "/images/products/bolu-3-rasa.webp",
+    alt: "Bolu 3 Rasa coklat meses, kacang, dan keju asli Jenju Bakery",
     targetCategory: "aneka-bolu",
   },
   {
@@ -31,8 +31,8 @@ const OCCASIONS: readonly OccasionItem[] = [
     title: "Buah Tangan Saudara",
     subtitle:
       "Bika Ambon Medan hangat dengan kotak rapi untuk berkunjung & silaturahmi",
-    image: "/images/editorial/occasion-oleholeh.webp",
-    alt: "Kotak Bika Ambon Medan Jenju Bakery bertali pita oranye untuk buah tangan keluarga",
+    image: "/images/products/bika-besar.webp",
+    alt: "Bika Ambon Medan Besar lengkap dengan kotak oranye asli Jenju Bakery untuk buah tangan keluarga",
     targetCategory: "bika-ambon",
   },
   {
@@ -40,8 +40,8 @@ const OCCASIONS: readonly OccasionItem[] = [
     title: "Hampers & Hari Raya",
     subtitle:
       "Paket Nastar Wijsman & kue pilihan lengkap dengan Kartu Ucapan (+Rp3.000)",
-    image: "/images/editorial/occasion-hampers.webp",
-    alt: "Paket hampers kue kering dan bolu rumahan Jenju Bakery untuk hari raya",
+    image: "/images/products/kue-nastar.webp",
+    alt: "Kue kering Nastar asli Jenju Bakery untuk hantaran dan hari raya",
     targetCategory: "hampers-kue-kering",
   },
 ] as const;

@@ -19,10 +19,10 @@ export function BrandStorySection() {
         <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-12">
           {/* Left: Rounded Warm Kitchen Photo */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white shadow-sm">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-sm sm:aspect-[5/4]">
               <Image
-                src="/images/editorial/story-atelier.webp"
-                alt="Suasana dapur rumahan pemanggangan kue segar Jenju Bakery di Taman Poris Gaga"
+                src="/images/products/bolu-karamel.webp"
+                alt="Bolu Karamel Sarang Semut asli Jenju Bakery yang baru matang dan dipotong hangat"
                 fill
                 sizes="(max-width: 1024px) 92vw, 48vw"
                 className="object-cover"

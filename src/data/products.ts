@@ -34,13 +34,13 @@ export const PRODUCT_CATEGORIES: ProductCategoryMeta[] = [
     label: "Hampers & Kue Kering",
     shortLabel: "Hampers & Kue Kering",
     description:
-      "Pilihan hantaran premium, hampers hari raya, dan kue kering klasik bertabur mentega Wijsman.",
+      "Pilihan hantaran premium, kue kering klasik, bakpia oleh-oleh, serta perlengkapan goodie bag & kartu ucapan.",
   },
 ];
 
 export const PRODUCTS: Product[] = [
   // =========================================================================
-  // 1. BIKA AMBON (5 SKU)
+  // 1. BIKA AMBON (3 SKU — sesuai katalog aktif Shopee JENJU BAKERY)
   // =========================================================================
   {
     id: "bika-sedang",
@@ -78,41 +78,6 @@ export const PRODUCTS: Product[] = [
     isAvailable: true,
   },
   {
-    id: "bika-kecil",
-    slug: "bika-ambon-medan-kecil",
-    name: "Bika Ambon Medan Kecil (15×10 cm)",
-    category: "bika-ambon",
-    shortDescription:
-      "Porsi pas untuk teman minum teh sore di rumah atau oleh-oleh praktis khas Tangerang.",
-    sizeInfo: "Ukuran 15×10 cm · ±8 potong",
-    image: "/images/products/bika-kecil.webp",
-    placeholder: {
-      from: "#F4E4C6",
-      to: "#E5C99A",
-      accent: "#A85A2A",
-      icon: "cake",
-    },
-    badges: ["Favorit"],
-    directPrice: 38000,
-    marketplacePrice: 44000,
-    variants: [
-      {
-        id: "original-15x10",
-        label: "Original (15×10 cm)",
-        directPrice: 38000,
-        marketplacePrice: 44000,
-      },
-      {
-        id: "pandan-15x10",
-        label: "Pandan Wangi (15×10 cm)",
-        directPrice: 40000,
-        marketplacePrice: 46000,
-      },
-    ],
-    stockItemId: "stock-bika-sedang",
-    isAvailable: true,
-  },
-  {
     id: "bika-besar",
     slug: "bika-ambon-medan-besar",
     name: "Bika Ambon Medan Besar (22×22 cm)",
@@ -128,19 +93,19 @@ export const PRODUCTS: Product[] = [
       icon: "cake",
     },
     directPrice: 115000,
-    marketplacePrice: 123000,
+    marketplacePrice: 136000,
     variants: [
       {
         id: "original-22",
         label: "Original (22×22 cm)",
         directPrice: 115000,
-        marketplacePrice: 123000,
+        marketplacePrice: 136000,
       },
       {
         id: "pandan-22",
         label: "Pandan Wangi (22×22 cm)",
         directPrice: 120000,
-        marketplacePrice: 128000,
+        marketplacePrice: 141000,
       },
     ],
     stockItemId: "stock-bika-sedang",
@@ -162,48 +127,13 @@ export const PRODUCTS: Product[] = [
       icon: "cake",
     },
     directPrice: 10000,
-    marketplacePrice: 12000,
-    stockItemId: "stock-bika-sedang",
-    isAvailable: true,
-  },
-  {
-    id: "bika-mini-box",
-    slug: "bika-ambon-mini-box",
-    name: "Bika Ambon Mini Box (Isi 6 Pcs)",
-    category: "bika-ambon",
-    shortDescription:
-      "Enam potong Bika Ambon mini dalam kemasan rapi, praktis dibagikan tanpa perlu dipotong lagi.",
-    sizeInfo: "1 box isi 6 pcs",
-    image: "/images/products/bika-mini-box.webp",
-    placeholder: {
-      from: "#F5E7CE",
-      to: "#E6C999",
-      accent: "#A85A2A",
-      icon: "cake",
-    },
-    badges: ["Favorit"],
-    directPrice: 56000,
-    marketplacePrice: 64000,
-    variants: [
-      {
-        id: "mini-original",
-        label: "Original (Isi 6 Pcs)",
-        directPrice: 56000,
-        marketplacePrice: 64000,
-      },
-      {
-        id: "mini-mix",
-        label: "Mix Original & Pandan (Isi 6 Pcs)",
-        directPrice: 58000,
-        marketplacePrice: 66000,
-      },
-    ],
+    marketplacePrice: 10000,
     stockItemId: "stock-bika-sedang",
     isAvailable: true,
   },
 
   // =========================================================================
-  // 2. ANEKA BOLU (10 SKU)
+  // 2. ANEKA BOLU (11 SKU)
   // =========================================================================
   {
     id: "bolu-marmer",
@@ -312,37 +242,37 @@ export const PRODUCTS: Product[] = [
       icon: "loaf",
     },
     directPrice: 73000,
-    marketplacePrice: 85000,
+    marketplacePrice: 78000,
     variants: [
       {
         id: "gulung-keju",
         label: "Keju Buttercream",
         directPrice: 73000,
-        marketplacePrice: 85000,
+        marketplacePrice: 78000,
       },
       {
         id: "gulung-coklat",
         label: "Coklat Meses",
         directPrice: 73000,
-        marketplacePrice: 85000,
+        marketplacePrice: 78000,
       },
       {
         id: "gulung-nanas",
         label: "Selai Nanas Homemade",
         directPrice: 73000,
-        marketplacePrice: 85000,
+        marketplacePrice: 78000,
       },
       {
         id: "gulung-blueberry",
         label: "Selai Blueberry",
         directPrice: 73000,
-        marketplacePrice: 85000,
+        marketplacePrice: 78000,
       },
       {
         id: "gulung-moka",
         label: "Moka Nougat Kacang",
         directPrice: 76000,
-        marketplacePrice: 88000,
+        marketplacePrice: 81000,
       },
     ],
     stockItemId: "stock-bolu-marmer",
@@ -364,7 +294,7 @@ export const PRODUCTS: Product[] = [
       icon: "loaf",
     },
     directPrice: 80000,
-    marketplacePrice: 96000,
+    marketplacePrice: 80000,
     stockItemId: "stock-bolu-marmer",
     isAvailable: true,
   },
@@ -531,6 +461,26 @@ export const PRODUCTS: Product[] = [
     stockItemId: "stock-bolu-karamel",
     isAvailable: true,
   },
+  {
+    id: "bolu-mocha",
+    slug: "bolu-mocha",
+    name: "Bolu Mocha",
+    category: "aneka-bolu",
+    shortDescription:
+      "Bolu panggang lembut beraroma kopi moka harum dengan taburan meses coklat klasik yang pas untuk teman ngopi.",
+    sizeInfo: "Diameter 20 cm · sesuai katalog Shopee",
+    image: "/images/products/bolu-mocha.webp",
+    placeholder: {
+      from: "#EFE1D0",
+      to: "#DBC2A6",
+      accent: "#6E4325",
+      icon: "loaf",
+    },
+    directPrice: 76000,
+    marketplacePrice: 76000,
+    stockItemId: "stock-bolu-marmer",
+    isAvailable: true,
+  },
 
   // =========================================================================
   // 3. BROWNIES & LAPIS (4 SKU)
@@ -626,14 +576,14 @@ export const PRODUCTS: Product[] = [
     isAvailable: true,
   },
   {
-    id: "lapis-legit-spesial",
-    slug: "lapis-legit-wijsman",
-    name: "Lapis Legit Wijsman (20×10 cm)",
+    id: "lapis-surabaya-original",
+    slug: "lapis-surabaya",
+    name: "Lapis Surabaya",
     category: "brownies-lapis",
     shortDescription:
-      "Dipanggang lapis demi lapis dengan mentega Wijsman dan rempah spekoek harum untuk momen istimewa.",
-    sizeInfo: "Ukuran 20×10 cm",
-    image: "/images/products/lapis-legit-spesial.webp",
+      "Kue tiga lapis kuning telur dan coklat klasik yang lembut, harum mentega, dan direkatkan selai buah pilihan.",
+    sizeInfo: "Ukuran 20×10 cm · sesuai katalog Shopee",
+    image: "/images/products/lapis-surabaya-original.webp",
     placeholder: {
       from: "#F2E0C9",
       to: "#DFBF97",
@@ -641,28 +591,14 @@ export const PRODUCTS: Product[] = [
       icon: "brownie",
     },
     badges: ["Favorit"],
-    directPrice: 135000,
-    marketplacePrice: 148000,
-    variants: [
-      {
-        id: "legit-original",
-        label: "Original Rempah",
-        directPrice: 135000,
-        marketplacePrice: 148000,
-      },
-      {
-        id: "legit-prunes",
-        label: "Prunes Spesial",
-        directPrice: 148000,
-        marketplacePrice: 160000,
-      },
-    ],
+    directPrice: 102000,
+    marketplacePrice: 102000,
     stockItemId: "stock-bolu-marmer",
     isAvailable: true,
   },
 
   // =========================================================================
-  // 4. ROLEN & ROTI (5 SKU)
+  // 4. ROLEN & ROTI (3 SKU)
   // =========================================================================
   {
     id: "rolen-pisang",
@@ -771,83 +707,9 @@ export const PRODUCTS: Product[] = [
     stockItemId: "stock-bolu-karamel",
     isAvailable: true,
   },
-  {
-    id: "kue-sus",
-    slug: "kue-sus-vanilla",
-    name: "Kue Sus Vanilla",
-    category: "rolen-roti",
-    shortDescription:
-      "Kulit choux lembut berisi vla susu vanilla rumahan yang creamy, ringan, dan wangi rhum-free (halal).",
-    sizeInfo: "Satuan · favorit snack box & arisan",
-    image: "/images/products/kue-sus.webp",
-    placeholder: {
-      from: "#F7EFE0",
-      to: "#EBD9B9",
-      accent: "#A85A2A",
-      icon: "bread",
-    },
-    directPrice: 6500,
-    marketplacePrice: 8000,
-    variants: [
-      {
-        id: "sus-vanilla",
-        label: "Vla Vanilla Rumahan",
-        directPrice: 6500,
-        marketplacePrice: 8000,
-      },
-      {
-        id: "sus-coklat",
-        label: "Vla Coklat Susu",
-        directPrice: 6500,
-        marketplacePrice: 8000,
-      },
-    ],
-    stockItemId: "stock-bolu-karamel",
-    isAvailable: true,
-  },
-  {
-    id: "roti-sobek-manis",
-    slug: "roti-sobek-lembut-isi-9",
-    name: "Roti Sobek Lembut (Isi 9 Potong)",
-    category: "rolen-roti",
-    shortDescription:
-      "Roti sobek berserat halus yang harum mentega, cocok untuk bekal sekolah dan teman kopi pagi.",
-    sizeInfo: "Loyang 20×20 cm · 9 potong",
-    image: "/images/products/roti-sobek-manis.webp",
-    placeholder: {
-      from: "#F4E7D5",
-      to: "#E4CCB0",
-      accent: "#8C471E",
-      icon: "bread",
-    },
-    directPrice: 42000,
-    marketplacePrice: 50000,
-    variants: [
-      {
-        id: "sobek-coklat-keju",
-        label: "Coklat & Keju",
-        directPrice: 42000,
-        marketplacePrice: 50000,
-      },
-      {
-        id: "sobek-moka",
-        label: "Kopi Moka Mentega",
-        directPrice: 42000,
-        marketplacePrice: 50000,
-      },
-      {
-        id: "sobek-mix-3",
-        label: "Mix 3 Rasa (Coklat, Keju, Srikaya)",
-        directPrice: 45000,
-        marketplacePrice: 53000,
-      },
-    ],
-    stockItemId: "stock-bolu-karamel",
-    isAvailable: true,
-  },
 
   // =========================================================================
-  // 5. HAMPERS & KUE KERING (4 SKU)
+  // 5. HAMPERS & KUE KERING (7 SKU)
   // =========================================================================
   {
     id: "hampers-natal",
@@ -866,13 +728,13 @@ export const PRODUCTS: Product[] = [
     },
     badges: ["Hampers", "Best Seller"],
     directPrice: 104000,
-    marketplacePrice: 122000,
+    marketplacePrice: 104000,
     variants: [
       {
         id: "hampers-paket-a",
         label: "Paket A (Bika Ambon Sedang + Box Pita)",
         directPrice: 104000,
-        marketplacePrice: 122000,
+        marketplacePrice: 104000,
       },
       {
         id: "hampers-paket-b",
@@ -941,14 +803,14 @@ export const PRODUCTS: Product[] = [
     isAvailable: true,
   },
   {
-    id: "kue-kastengel",
-    slug: "kue-kering-kastengel-edam",
-    name: "Kue Kering Kastengel Edam",
+    id: "bakpia-nyonya-solo",
+    slug: "bakpia-nyonya-solo-isi-9",
+    name: "Bakpia Nyonya Solo (Isi 9)",
     category: "hampers-kue-kering",
     shortDescription:
-      "Kue keju renyah beraroma kuat dari campuran keju Edam dan cheddar panggang untuk pecinta gurih.",
-    sizeInfo: "Toples 500 gr / 250 gr",
-    image: "/images/products/kue-kastengel.webp",
+      "Bakpia lembut kemasan kotak eksklusif isi 9 pcs, praktis untuk oleh-oleh maupun hantaran keluarga.",
+    sizeInfo: "1 box isi 9 pcs · sesuai katalog Shopee",
+    image: "/images/products/bakpia-nyonya-solo.webp",
     placeholder: {
       from: "#F5EBD7",
       to: "#E7D1A9",
@@ -956,30 +818,74 @@ export const PRODUCTS: Product[] = [
       icon: "gift",
     },
     badges: ["Hampers"],
-    directPrice: 118000,
-    marketplacePrice: 130000,
-    variants: [
-      {
-        id: "kastengel-500",
-        label: "Toples 500 gr (Keju Edam)",
-        directPrice: 118000,
-        marketplacePrice: 130000,
-      },
-      {
-        id: "kastengel-250",
-        label: "Toples 250 gr",
-        directPrice: 64000,
-        marketplacePrice: 72000,
-      },
-    ],
+    directPrice: 92000,
+    marketplacePrice: 92000,
     stockItemId: "stock-hampers-natal",
+    isAvailable: true,
+  },
+  {
+    id: "goodie-bag",
+    slug: "goodie-bag-jenju-bakery",
+    name: "Goodie Bag Hampers (Tebal)",
+    category: "hampers-kue-kering",
+    shortDescription:
+      "Tas goodie bag spunbond tebal warna hitam berlogo emas untuk membawa kotak kue & hampers lebih rapi.",
+    sizeInfo: "Satuan · muat kotak kue & hampers",
+    image: "/images/products/goodie-bag.webp",
+    placeholder: {
+      from: "#EFECE7",
+      to: "#D9D2C8",
+      accent: "#2B1E16",
+      icon: "gift",
+    },
+    directPrice: 6000,
+    marketplacePrice: 6000,
+    stockItemId: "stock-hampers-natal",
+    isAvailable: true,
+  },
+  {
+    id: "kartu-ucapan",
+    slug: "kartu-ucapan-jenju-bakery",
+    name: "Kartu Ucapan Personal",
+    category: "hampers-kue-kering",
+    shortDescription:
+      "Kartu ucapan cantik berbagai tema (Natal, Ulang Tahun, Ucapan Keluarga) yang bisa dituliskan pesan spesial.",
+    sizeInfo: "Satuan · tersedia pilihan tema",
+    image: "/images/products/kartu-ucapan.webp",
+    placeholder: {
+      from: "#F5E9DF",
+      to: "#E5C6B0",
+      accent: "#A85A2A",
+      icon: "gift",
+    },
+    directPrice: 3000,
+    marketplacePrice: 3000,
+    isAvailable: true,
+  },
+  {
+    id: "topper-lilin-ulang-tahun",
+    slug: "topper-happy-birthday-lilin",
+    name: "Topper Happy Birthday + Lilin Aesthetic",
+    category: "hampers-kue-kering",
+    shortDescription:
+      "Set topper akrilik/kertas Happy Birthday ukuran 13–15 cm lengkap dengan lilin ulang tahun cantik.",
+    sizeInfo: "1 set · ukuran 13–15 cm",
+    image: "/images/products/topper-lilin-ulang-tahun.webp",
+    placeholder: {
+      from: "#F7EFE0",
+      to: "#EBD9B9",
+      accent: "#A85A2A",
+      icon: "gift",
+    },
+    directPrice: 5000,
+    marketplacePrice: 5000,
     isAvailable: true,
   },
 ];
 
 export const MINI_POS_PRODUCT_IDS: readonly string[] = [
   "bika-sedang",
-  "bika-kecil",
+  "bolu-pandan",
   "bolu-marmer",
   "bolu-tape",
   "bolu-karamel",

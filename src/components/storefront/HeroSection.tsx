@@ -29,7 +29,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     eyebrow: "Dapur Rumahan Sejak 2015 · Poris Gaga",
     headline: "Kue Rumahan Hangat Untuk Seisi Keluarga",
     description:
-      "Bika Ambon Medan dan aneka bolu lembut dipanggang baru setiap pagi — 100% Halal, tanpa pengawet, aman untuk anak-anak hingga orang tua. Pesan langsung hemat Rp6.000–Rp14.000/kotak.",
+      "Bika Ambon Medan dan aneka bolu lembut dipanggang baru setiap pagi — 100% Halal, tanpa pengawet, aman untuk anak-anak hingga orang tua. Pesan langsung hemat Rp5.000–Rp21.000/kotak.",
     ctaLabel: "Lihat Menu Hari Ini",
     ctaHref: "#katalog",
     secondaryLabel: "Favorit Keluarga",
@@ -37,14 +37,14 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     align: "text-left",
     photos: [
       {
-        src: "/images/editorial/hero-slide-1-a.webp",
-        alt: "Bika Ambon Medan hangat Jenju Bakery dengan kotak hijau tua dan pita oranye",
-        caption: "Bika Ambon Medan · Mulai Rp44.000",
+        src: "/images/products/bika-sedang.webp",
+        alt: "Bika Ambon Medan ukuran sedang asli Jenju Bakery dengan sarang lebah rapi",
+        caption: "Bika Ambon Sedang · Rp72.000",
       },
       {
-        src: "/images/editorial/hero-slide-1-b.webp",
-        alt: "Keluarga Indonesia menikmati potongan Bolu Marmer hangat dan teh bersama",
-        caption: "Hangatnya Momen Kumpul Keluarga",
+        src: "/images/products/bika-besar.webp",
+        alt: "Bika Ambon Medan ukuran besar lengkap dengan kotak oranye asli Jenju Bakery",
+        caption: "Bika Ambon Besar · Rp115.000",
       },
     ],
   },
@@ -61,14 +61,14 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     align: "text-right",
     photos: [
       {
-        src: "/images/editorial/hero-slide-2-a.webp",
-        alt: "Kotak hampers kue rumahan Jenju Bakery bertali pita rapi untuk hantaran keluarga",
-        caption: "Paket Hampers Siap Kirim",
+        src: "/images/products/hampers-natal.webp",
+        alt: "Hampers Natal Premium asli Jenju Bakery dengan kotak hijau eksklusif dan pilihan kartu ucapan",
+        caption: "Hampers Natal Premium · Rp104.000",
       },
       {
-        src: "/images/editorial/hero-slide-2-b.webp",
-        alt: "Kue kering Nastar klasik Wijsman berwarna keemasan untuk suguhan rumah",
-        caption: "Nastar & Kue Kering Wijsman",
+        src: "/images/products/kue-nastar.webp",
+        alt: "Kue kering Nastar asli Jenju Bakery berwarna keemasan untuk suguhan rumah",
+        caption: "Kue Kering Nastar · Rp115.000",
       },
     ],
   },
@@ -85,14 +85,14 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     align: "text-left",
     photos: [
       {
-        src: "/images/editorial/hero-slide-3-a.webp",
-        alt: "Bolu Marmer panggang rumahan potongan lembut dari Jenju Bakery",
-        caption: "Bolu Marmer · Rp60.000",
+        src: "/images/products/bolu-marmer.webp",
+        alt: "Bolu Marmer 20 cm asli Jenju Bakery dengan motif coklat lembut",
+        caption: "Bolu Marmer · Rp76.000",
       },
       {
-        src: "/images/editorial/hero-slide-3-b.webp",
-        alt: "Brownies Panggang Cokelat taburan kacang almond kesukaan keluarga",
-        caption: "Brownies Almond · Rp46.000",
+        src: "/images/products/brownies-almond.webp",
+        alt: "Brownies Almond panggang coklat asli Jenju Bakery dengan taburan kacang almond",
+        caption: "Brownies Almond · Rp75.000",
       },
     ],
   },
@@ -183,7 +183,7 @@ export function HeroSection() {
               {activeSlide.photos.map((photo, idx) => (
                 <div
                   key={`${activeSlide.id}-${idx}`}
-                  className="group relative aspect-[3/4.6] w-full overflow-hidden rounded-xl bg-cream shadow-xs sm:aspect-[4/5] sm:rounded-2xl"
+                  className="group relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-cream shadow-xs sm:aspect-[4/4.5] sm:rounded-2xl"
                 >
                   <Image
                     src={photo.src}

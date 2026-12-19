@@ -11,7 +11,7 @@ const VALUE_PROPS = [
     icon: BadgePercent,
     title: "Rasa Rumahan, Harga Bersahabat",
     description:
-      "Pesan langsung lewat website dapur kami lebih hemat Rp6.000–Rp14.000 per kotak karena bebas biaya admin marketplace.",
+      "Pesan langsung lewat website dapur kami lebih hemat Rp5.000–Rp21.000 per kotak karena bebas biaya admin marketplace.",
   },
   {
     icon: Truck,

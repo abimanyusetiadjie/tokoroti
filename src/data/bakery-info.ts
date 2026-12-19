@@ -30,7 +30,7 @@ export const BAKERY_INFO: BakeryInfo = {
   },
   marketplaceLinks: {
     tokopediaUrl: "https://www.tokopedia.com/search?q=jenju+bakery",
-    shopeeUrl: "https://shopee.co.id/search?keyword=jenju%20bakery",
+    shopeeUrl: "https://shopee.co.id/jenjubakery",
     gofoodUrl: "https://gofood.co.id/tangerang/restaurants?q=jenju+bakery",
     grabfoodUrl: "https://food.grab.com/id/id/restaurants?search=jenju%20bakery",
     shopeefoodUrl: "https://shopee.co.id/m/shopeefood",
@@ -106,6 +106,6 @@ export const BAKERY_INFO: BakeryInfo = {
   pricingNote: {
     greetingCardPrice: GREETING_CARD_PRICE,
     marketplaceAdminFeeRate: MARKETPLACE_ADMIN_FEE_RATE,
-    savingsRangeLabel: "Hemat Rp6.000–Rp14.000/kotak dibanding marketplace",
+    savingsRangeLabel: "Hemat Rp5.000–Rp21.000/kotak dibanding marketplace",
   },
 };

@@ -42,7 +42,7 @@ export function JsonLdSchema() {
     description:
       "Toko kue rumahan di Taman Poris Gaga, Cipondoh, Tangerang sejak 2015. Spesialis Bika Ambon Medan, aneka bolu lembut, brownies, rolen, dan hampers — 100% Halal & tanpa pengawet.",
     foundingDate: String(BAKERY_INFO.foundedYear),
-    priceRange: "Rp6.500 - Rp178.000",
+    priceRange: "Rp3.000 - Rp178.000",
     servesCuisine: [
       "Indonesian Bakery",
       "Bika Ambon Medan",
