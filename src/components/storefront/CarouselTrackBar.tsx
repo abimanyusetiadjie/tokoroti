@@ -118,7 +118,13 @@ export function CarouselTrackBar({
       syncMetrics(false);
     });
 
-    const handleScroll = () => syncMetrics(true);
+    const handleScroll = () => {
+      if (el.dataset.initScroll === "true") {
+        syncMetrics(false);
+        return;
+      }
+      syncMetrics(true);
+    };
     const handleResize = () => syncMetrics(false);
 
     el.addEventListener("scroll", handleScroll, { passive: true });

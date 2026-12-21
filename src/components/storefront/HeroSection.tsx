@@ -135,23 +135,23 @@ export function HeroSection() {
       className="relative w-full bg-white pt-2 pb-8 sm:py-8 lg:py-10"
     >
       <div className="relative mx-auto max-w-[1380px] px-2.5 sm:px-8 lg:px-14">
-        {/* Desktop Side Chevron Controls */}
+        {/* Desktop Side Chevron Controls — subtle & translucent so photography stays unobstructed */}
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Slide sebelumnya"
-          className="absolute top-1/2 left-1.5 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-bakery-orange shadow-sm ring-1 ring-forest/10 transition-colors hover:bg-bakery-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:left-3 lg:inline-flex"
+          className="absolute top-1/2 left-2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/25 text-forest/55 ring-1 ring-forest/10 backdrop-blur-[2px] transition-all hover:bg-white/85 hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:inline-flex"
         >
-          <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+          <ChevronLeft className="h-5 w-5 stroke-[2]" aria-hidden="true" />
         </button>
 
         <button
           type="button"
           onClick={handleNext}
           aria-label="Slide berikutnya"
-          className="absolute top-1/2 right-1.5 z-20 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-bakery-orange shadow-sm ring-1 ring-forest/10 transition-colors hover:bg-bakery-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:right-3 lg:inline-flex"
+          className="absolute top-1/2 right-2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/25 text-forest/55 ring-1 ring-forest/10 backdrop-blur-[2px] transition-all hover:bg-white/85 hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:inline-flex"
         >
-          <ChevronRight className="h-6 w-6" aria-hidden="true" />
+          <ChevronRight className="h-5 w-5 stroke-[2]" aria-hidden="true" />
         </button>
 
         {/* Mobile: 2 Tall Photos FIRST -> Centered Headline, Subtitle, Single CTA & Circular Dots Below (Exact Milk Bar Mobile Pattern!)
@@ -164,23 +164,29 @@ export function HeroSection() {
               activeSlide.align === "text-right" ? "lg:order-1" : "lg:order-2"
             )}
           >
-            {/* Milk Bar Mobile Overlaid Edge Orange Chevrons directly over the 2 photos */}
+            {/* Ultra-transparent minimal edge chevrons on mobile so cakes remain completely clear */}
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Slide sebelumnya"
-              className="absolute top-1/2 left-1 z-20 inline-flex h-10 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/75 text-bakery-orange backdrop-blur-[2px] transition-colors hover:bg-bakery-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:hidden"
+              className="absolute top-1/2 left-1.5 z-20 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/15 text-white/75 backdrop-blur-[1px] transition-all hover:bg-black/35 hover:text-white active:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:hidden"
             >
-              <ChevronLeft className="h-6 w-6 stroke-[2.5]" aria-hidden="true" />
+              <ChevronLeft
+                className="h-5 w-5 stroke-[2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                aria-hidden="true"
+              />
             </button>
 
             <button
               type="button"
               onClick={handleNext}
               aria-label="Slide berikutnya"
-              className="absolute top-1/2 right-1 z-20 inline-flex h-10 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/75 text-bakery-orange backdrop-blur-[2px] transition-colors hover:bg-bakery-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:hidden"
+              className="absolute top-1/2 right-1.5 z-20 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/15 text-white/75 backdrop-blur-[1px] transition-all hover:bg-black/35 hover:text-white active:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange lg:hidden"
             >
-              <ChevronRight className="h-6 w-6 stroke-[2.5]" aria-hidden="true" />
+              <ChevronRight
+                className="h-5 w-5 stroke-[2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                aria-hidden="true"
+              />
             </button>
 
             <div className="grid grid-cols-2 gap-2 sm:gap-5">

@@ -43,8 +43,6 @@ export function ProductCard({
     product.marketplacePrice
   );
 
-  const primaryBadge = product.badges?.[0];
-
   const handleQuickAdd = () => {
     if (hasVariants) {
       onOpenVariants(product);
@@ -93,16 +91,7 @@ export function ProductCard({
           />
         </button>
 
-        {/* Top-Left Milk Bar White Pill Promo / Status Badge */}
-        {savings > 0 || primaryBadge ? (
-          <div className="pointer-events-none absolute top-2 left-2 sm:top-2.5 sm:left-2.5">
-            <span className="price-idr tabular-nums inline-flex items-center rounded-full bg-white px-2 py-0.5 font-display text-[9px] font-black tracking-wide text-bakery-orange uppercase shadow-sm sm:px-2.5 sm:py-1 sm:text-[11px]">
-              {savings > 0 ? `Hemat ${formatIDR(savings)}` : primaryBadge}
-            </span>
-          </div>
-        ) : null}
-
-        {/* Top-Right In-Cart Qty Indicator */}
+        {/* Top-Right In-Cart Qty Indicator (keep photo 100% clean without promo stickers) */}
         {totalProductQty > 0 ? (
           <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
             <span className="price-idr tabular-nums inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-extrabold text-white shadow-sm sm:h-7 sm:min-w-7 sm:text-xs">

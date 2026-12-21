@@ -53,6 +53,37 @@ export interface OccasionsSectionProps {
 export function OccasionsSection({ onSelectCategory }: OccasionsSectionProps) {
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
 
+  // On mobile viewports, start centered on the middle card so both left & right cards peek cleanly
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || window.innerWidth >= 640) {
+      return;
+    }
+    const targetCard = el.children[1] as HTMLElement | undefined;
+    if (!targetCard) {
+      return;
+    }
+
+    el.dataset.initScroll = "true";
+    el.scrollLeft = Math.max(
+      0,
+      targetCard.offsetLeft - (el.clientWidth - targetCard.clientWidth) / 2
+    );
+
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        delete el.dataset.initScroll;
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      delete el.dataset.initScroll;
+    };
+  }, []);
+
   return (
     <section
       id="acara"
@@ -73,18 +104,18 @@ export function OccasionsSection({ onSelectCategory }: OccasionsSectionProps) {
           </p>
         </div>
 
-        {/* Mobile: Horizontal Scroll Carousel (~1.5 cards + Orange Progress Bar like Milk Bar!)
+        {/* Mobile: Centered Active Card + Equal Small Left/Right Peeks
             Desktop (sm+): Clean 3-Column Grid */}
         <div
           ref={scrollRef}
-          className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-1 sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-7"
+          className="no-scrollbar relative mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[14vw] pb-1 sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-7"
         >
           {OCCASIONS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => onSelectCategory(item.targetCategory)}
-              className="group flex w-[62vw] max-w-[232px] shrink-0 snap-start cursor-pointer flex-col rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange focus-visible:ring-offset-4 sm:w-auto sm:max-w-none"
+              className="group flex w-[72vw] max-w-[276px] shrink-0 snap-center cursor-pointer flex-col rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange focus-visible:ring-offset-4 sm:w-auto sm:max-w-none sm:snap-none"
             >
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-cream shadow-xs">
                 <Image

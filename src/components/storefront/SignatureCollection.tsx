@@ -18,8 +18,8 @@ import { CarouselTrackBar } from "@/components/storefront/CarouselTrackBar";
 import { ProductVariantModal } from "@/components/storefront/ProductVariantModal";
 
 const BESTSELLER_IDS = [
-  "bika-sedang",
   "bolu-marmer",
+  "bika-sedang",
   "bolu-karamel",
   "brownies-almond",
   "lapis-surabaya",
@@ -63,6 +63,37 @@ export function SignatureCollection({
     });
   };
 
+  // On mobile viewports, start centered on card #1 (Bika Ambon Sedang) so both left & right neighbor cards peek symmetrically
+  React.useEffect(() => {
+    const el = sliderRef.current;
+    if (!el || window.innerWidth >= 768) {
+      return;
+    }
+    const targetCard = el.children[1] as HTMLElement | undefined;
+    if (!targetCard) {
+      return;
+    }
+
+    el.dataset.initScroll = "true";
+    el.scrollLeft = Math.max(
+      0,
+      targetCard.offsetLeft - (el.clientWidth - targetCard.clientWidth) / 2
+    );
+
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        delete el.dataset.initScroll;
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      delete el.dataset.initScroll;
+    };
+  }, []);
+
   return (
     <section
       id="terlaris"
@@ -84,29 +115,29 @@ export function SignatureCollection({
           </p>
         </div>
 
-        {/* Horizontal Carousel: 1 Full Card + Next-Card Peek on Mobile, 4 Cards on Desktop */}
+        {/* Horizontal Carousel: Centered Active Card + Small Symmetrical Left/Right Peeks on Mobile, 4 Cards on Desktop */}
         <div className="relative mt-7 sm:mt-10">
           <button
             type="button"
             onClick={() => scrollSlider("prev")}
             aria-label="Geser menu favorit ke kiri"
-            className="absolute top-[36%] left-0 z-20 hidden h-11 w-11 -translate-x-2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-bakery-orange text-white shadow-md transition-colors hover:bg-bakery-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest md:inline-flex"
+            className="absolute top-[36%] left-1 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/35 text-forest/65 ring-1 ring-forest/10 backdrop-blur-[2px] transition-all hover:bg-white/90 hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange md:inline-flex"
           >
-            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+            <ChevronLeft className="h-5 w-5 stroke-[2]" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={() => scrollSlider("next")}
             aria-label="Geser menu favorit ke kanan"
-            className="absolute top-[36%] right-0 z-20 hidden h-11 w-11 translate-x-2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-bakery-orange text-white shadow-md transition-colors hover:bg-bakery-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest md:inline-flex"
+            className="absolute top-[36%] right-1 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/35 text-forest/65 ring-1 ring-forest/10 backdrop-blur-[2px] transition-all hover:bg-white/90 hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange md:inline-flex"
           >
-            <ChevronRight className="h-6 w-6" aria-hidden="true" />
+            <ChevronRight className="h-5 w-5 stroke-[2]" aria-hidden="true" />
           </button>
 
           <div
             ref={sliderRef}
-            className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:gap-5 sm:px-0"
+            className="no-scrollbar relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-[13vw] pb-2 sm:gap-5 sm:px-6 md:px-0"
           >
             {featuredProducts.map((product) => {
               const hasVariants = Boolean(
@@ -151,7 +182,7 @@ export function SignatureCollection({
               return (
                 <article
                   key={product.id}
-                  className="group flex w-[78vw] max-w-[292px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-forest/10 sm:w-[272px] lg:w-[288px]"
+                  className="group flex w-[74vw] max-w-[296px] shrink-0 snap-center flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-forest/10 sm:w-[272px] md:snap-start lg:w-[288px]"
                 >
                   {/* Top 1:1 Square Warm Cream (#FFF1E0) Milk Bar Image Container */}
                   <div className="relative overflow-hidden bg-cream">
@@ -179,15 +210,6 @@ export function SignatureCollection({
                         className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     </button>
-
-                    {/* Top-Left White Pill Badge with Bold Orange Text */}
-                    <div className="pointer-events-none absolute top-3 left-3">
-                      <span className="price-idr tabular-nums inline-flex items-center rounded-full bg-white px-3 py-1 font-display text-[11px] font-black tracking-wide text-bakery-orange uppercase shadow-sm">
-                        {savings > 0
-                          ? `Hemat ${formatIDR(savings)}`
-                          : "Favorit"}
-                      </span>
-                    </div>
 
                     {totalProductQty > 0 ? (
                       <div className="pointer-events-none absolute top-3 right-3">

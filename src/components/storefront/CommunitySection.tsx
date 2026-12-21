@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { ArrowUpRight, BadgeCheck, ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ExternalLink } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
-import { buildBulkOrderInquiryUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const COMMUNITY_GALLERY = [
   {
@@ -96,7 +97,10 @@ function InstagramIcon({ className }: { className?: string }) {
  * so the footer below remains clean, spacious, and airy on mobile & desktop.
  */
 export function CommunitySection() {
-  const waUrl = buildBulkOrderInquiryUrl("Tanya Menu Harian Jenju Bakery");
+  const waUrl = buildWhatsAppUrl(
+    `Halo ${BAKERY_INFO.brandName}! Saya ingin bertanya mengenai menu kue harian hari ini.`,
+    BAKERY_INFO.contact.publicWhatsAppNumber
+  );
 
   return (
     <section
@@ -224,10 +228,7 @@ export function CommunitySection() {
                       rel="noopener noreferrer"
                       className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-forest/20 bg-cream/60 px-3.5 text-xs font-bold text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                     >
-                      <MessageCircle
-                        className="h-3.5 w-3.5 text-leaf"
-                        aria-hidden="true"
-                      />
+                      <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                       <span>Chat Admin</span>
                     </a>
                   </div>

@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
+import { Clock, MapPin, Navigation } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { PRODUCTS } from "@/data/products";
-import { buildBulkOrderInquiryUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
@@ -44,7 +45,10 @@ function InstagramIcon({ className }: { className?: string }) {
  * Harmonizes with the chocolate-brown & golden tones of Jenju Bakery's real logo while keeping mobile super spacious.
  */
 export function LocationFooter() {
-  const waUrl = buildBulkOrderInquiryUrl("Halo Jenju Bakery, saya ingin bertanya tentang menu kue");
+  const waUrl = buildWhatsAppUrl(
+    `Halo ${BAKERY_INFO.brandName}, saya ingin bertanya tentang menu kue dan pemesanan.`,
+    BAKERY_INFO.contact.publicWhatsAppNumber
+  );
 
   return (
     <footer
@@ -93,10 +97,10 @@ export function LocationFooter() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp Jenju Bakery"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/6 text-cream transition-colors hover:border-bakery-orange hover:bg-bakery-orange hover:text-white"
+              aria-label="WhatsApp Jenju Bakery 0822-1367-6768"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/6 text-cream transition-colors hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
             >
-              <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+              <WhatsAppIcon className="h-5 w-5" />
             </a>
 
             <a

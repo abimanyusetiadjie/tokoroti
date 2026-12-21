@@ -22,7 +22,7 @@ export function FloatingCartBar() {
     <div
       role="region"
       aria-label="Ringkasan keranjang belanja"
-      className="pointer-events-none fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl sm:inset-x-4 sm:bottom-5"
+      className="pointer-events-none fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl sm:inset-x-4 sm:bottom-5 sm:max-w-md md:max-w-lg"
     >
       <div className="pointer-events-auto flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-forest px-3 py-2.5 text-white shadow-2xl shadow-forest/30 sm:gap-3 sm:px-4 sm:py-3">
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">

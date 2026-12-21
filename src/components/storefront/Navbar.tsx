@@ -3,12 +3,21 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronRight,
+  MapPin,
+  Menu,
+  Search,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { cn } from "@/lib/utils";
-import { buildBulkOrderInquiryUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
 import { ProductSearchDialog } from "@/components/storefront/ProductSearchDialog";
 import {
@@ -96,8 +105,9 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
     ? cart.reduce((sum, item) => sum + item.quantity, 0)
     : 0;
 
-  const waInquiryUrl = buildBulkOrderInquiryUrl(
-    "Pesan Cepat Kue Rumahan Jenju Bakery"
+  const waDirectUrl = buildWhatsAppUrl(
+    `Halo ${BAKERY_INFO.brandName}! Saya ingin bertanya mengenai menu kue dan pemesanan hari ini.`,
+    BAKERY_INFO.contact.publicWhatsAppNumber
   );
 
   const handleMobileMenuChange = (nextOpen: boolean) => {
@@ -236,13 +246,12 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
         </div>
       </header>
 
-      {/* Milk Bar-Style Mobile Left Drawer (~90% width, pure white canvas, bold uppercase links,
-          visual 3-col MENU KUE accordion, LOKASI TOKO & Google Maps accordion, short divider & clean secondary links) */}
+      {/* Clean, Structured Mobile Left Drawer: Brand Header + Organized Section Links + Direct WhatsApp CTA Footer */}
       <Sheet open={mobileMenuOpen} onOpenChange={handleMobileMenuChange}>
         <SheetContent
           side="left"
           showCloseButton={false}
-          className="w-[90vw] max-w-[345px] border-r-0 bg-white p-0 shadow-2xl"
+          className="flex w-[88vw] max-w-[340px] flex-col border-r-0 bg-white p-0 shadow-2xl"
         >
           <SheetTitle className="sr-only">
             Menu Navigasi Jenju Bakery
@@ -252,62 +261,77 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
             Jenju Bakery.
           </SheetDescription>
 
-          {/* Top-Right Minimalist Close Button (Exact Milk Bar Placement) */}
-          <div className="flex justify-end px-4 pt-3.5 pb-1">
+          {/* Clean Drawer Header: Jenju Logo + Close Button */}
+          <div className="flex items-center justify-between border-b border-forest/10 px-5 py-3">
+            <Link
+              href="/"
+              onClick={() => handleMobileMenuChange(false)}
+              aria-label="Jenju Bakery — Beranda"
+              className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+            >
+              <Image
+                src="/images/logo-jenju.webp"
+                alt="Jenju Bakery"
+                width={520}
+                height={439}
+                className="h-11 w-auto object-contain"
+              />
+            </Link>
+
             <SheetClose
               aria-label="Tutup menu navigasi"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-cream/70 text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
             >
               <X className="h-5 w-5 stroke-[2]" aria-hidden="true" />
             </SheetClose>
           </div>
 
-          {/* Scrollable Pure White Milk Bar Menu List */}
+          {/* Scrollable Organized Primary Menu */}
           <nav
             aria-label="Menu navigasi mobile"
-            className="flex-1 overflow-y-auto px-5 pb-10"
+            className="flex-1 overflow-y-auto px-5 py-2"
           >
-            <ul className="space-y-1">
-              {/* 1. MENU KUE + Accordion Chevron (Milk Bar DESSERTS 3-col visual grid!) */}
+            <ul className="divide-y divide-forest/8">
+              {/* 1. MENU KUE + Accordion (3x2 Visual Category Grid) */}
               <li>
                 <button
                   type="button"
                   aria-expanded={openAccordion === "menu"}
                   onClick={() => toggleAccordion("menu")}
-                  className="flex h-[50px] w-full cursor-pointer items-center justify-between text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-2.5 text-left font-display text-[15px] font-black tracking-wide text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
                   <span>Menu Kue</span>
                   <ChevronDown
                     aria-hidden="true"
                     className={cn(
-                      "h-5 w-5 stroke-[2] text-forest transition-transform duration-200",
-                      openAccordion === "menu" && "rotate-180"
+                      "h-4.5 w-4.5 stroke-[2.2] text-forest/70 transition-transform duration-200",
+                      openAccordion === "menu" && "rotate-180 text-bakery-orange"
                     )}
                   />
                 </button>
 
                 {openAccordion === "menu" ? (
-                  <div className="pt-2 pb-5">
-                    <div className="grid grid-cols-3 gap-x-3 gap-y-4">
+                  <div className="pt-1 pb-4">
+                    <div className="grid grid-cols-3 gap-x-2.5 gap-y-3.5">
                       {MENU_VISUAL_GRID.map((item) => (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => handleCategorySelect(item.id)}
-                          className="group flex cursor-pointer flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange rounded-xl"
+                          className="group flex cursor-pointer flex-col items-center rounded-xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                         >
-                          <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-cream">
+                          <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-cream ring-1 ring-forest/8">
                             <Image
                               src={item.image}
                               alt={item.label}
                               fill
-                              sizes="96px"
+                              sizes="92px"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
                           <span
                             className={cn(
-                              "mt-2 text-xs leading-tight font-bold",
+                              "mt-1.5 text-[11px] leading-tight font-bold",
                               item.accent
                                 ? "text-bakery-orange"
                                 : "text-forest group-hover:text-bakery-orange"
@@ -319,12 +343,11 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                       ))}
                     </div>
 
-                    {/* Centered Pill CTA Button (Milk Bar "Shop all Desserts") */}
-                    <div className="mt-5 flex justify-center">
+                    <div className="mt-4">
                       <button
                         type="button"
                         onClick={() => handleCategorySelect("all")}
-                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-bakery-orange px-6 font-display text-xs font-extrabold tracking-wider text-white uppercase shadow-xs transition-colors hover:bg-bakery-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                        className="inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-full bg-bakery-orange px-5 font-display text-xs font-extrabold tracking-wider text-white uppercase shadow-xs transition-colors hover:bg-bakery-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                       >
                         Lihat Semua 28 Menu
                       </button>
@@ -338,9 +361,13 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => handleAnchorJump("terlaris")}
-                  className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-2.5 text-left font-display text-[15px] font-black tracking-wide text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  Favorit Keluarga
+                  <span>Favorit Keluarga</span>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-forest/35"
+                  />
                 </button>
               </li>
 
@@ -349,9 +376,13 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => handleAnchorJump("acara")}
-                  className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-2.5 text-left font-display text-[15px] font-black tracking-wide text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  Momen &amp; Acara
+                  <span>Momen &amp; Acara</span>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-forest/35"
+                  />
                 </button>
               </li>
 
@@ -360,162 +391,137 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => handleAnchorJump("ulasan")}
-                  className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-2.5 text-left font-display text-[15px] font-black tracking-wide text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  Ulasan Pelanggan
+                  <span>Ulasan Pelanggan</span>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-forest/35"
+                  />
                 </button>
               </li>
 
-              {/* 5. KOMUNITAS */}
+              {/* 5. KOMUNITAS & MARKETPLACE */}
               <li>
                 <button
                   type="button"
                   onClick={() => handleAnchorJump("komunitas")}
-                  className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-2.5 text-left font-display text-[15px] font-black tracking-wide text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  Komunitas
+                  <span>Komunitas &amp; Sosmed</span>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-forest/35"
+                  />
                 </button>
               </li>
 
-              {/* 6. LOKASI TOKO + Accordion Chevron (Milk Bar BAKERIES style with Google Maps link!) */}
+              {/* 6. LOKASI & JAM BUKA + Accordion */}
               <li>
                 <button
                   type="button"
                   aria-expanded={openAccordion === "lokasi"}
                   onClick={() => toggleAccordion("lokasi")}
-                  className="flex h-[50px] w-full cursor-pointer items-center justify-between text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between py-2.5 text-left font-display text-[15px] font-black tracking-wide text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  <span>Lokasi Toko</span>
+                  <span>Lokasi &amp; Jam Buka</span>
                   <ChevronDown
                     aria-hidden="true"
                     className={cn(
-                      "h-5 w-5 stroke-[2] text-forest transition-transform duration-200",
-                      openAccordion === "lokasi" && "rotate-180"
+                      "h-4.5 w-4.5 stroke-[2.2] text-forest/70 transition-transform duration-200",
+                      openAccordion === "lokasi" &&
+                        "rotate-180 text-bakery-orange"
                     )}
                   />
                 </button>
 
                 {openAccordion === "lokasi" ? (
-                  <div className="space-y-4 pt-1 pb-5 text-sm">
+                  <div className="mb-3 space-y-3 rounded-xl bg-cream/60 p-3.5 text-xs">
                     <div>
-                      <p className="border-b border-forest/15 pb-2 font-bold text-forest">
+                      <p className="font-bold text-forest">
                         Toko &amp; Dapur Poris Gaga
                       </p>
-                      <ul className="mt-2.5 space-y-2.5">
-                        <li className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                          {BAKERY_INFO.address.full}
-                        </li>
-                        <li>
-                          <a
-                            href={BAKERY_INFO.address.googleMapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => handleMobileMenuChange(false)}
-                            className="inline-block font-bold text-bakery-orange hover:underline"
-                          >
-                            Buka Lokasi di Google Maps &rarr;
-                          </a>
-                        </li>
-                        <li>
-                          <button
-                            type="button"
-                            onClick={() => handleAnchorJump("lokasi")}
-                            className="cursor-pointer font-semibold text-forest hover:text-bakery-orange"
-                          >
-                            Lihat Alamat &amp; Jam Buka
-                          </button>
-                        </li>
-                      </ul>
+                      <p className="mt-1 leading-relaxed text-[var(--text-secondary)]">
+                        {BAKERY_INFO.address.full}
+                      </p>
                     </div>
 
-                    <div>
-                      <p className="border-b border-forest/15 pb-2 font-bold text-forest">
-                        Jam Buka &amp; Pengiriman
+                    <div className="space-y-1 border-t border-forest/10 pt-2.5 text-forest/85">
+                      <p>
+                        <span className="font-semibold">
+                          {BAKERY_INFO.operatingHours.weekdayLabel}:
+                        </span>{" "}
+                        {BAKERY_INFO.operatingHours.weekdayHours}
                       </p>
-                      <ul className="mt-2.5 space-y-2 text-[13px] font-medium text-forest/85">
-                        <li>
-                          {BAKERY_INFO.operatingHours.weekdayLabel}:{" "}
-                          {BAKERY_INFO.operatingHours.weekdayHours}
-                        </li>
-                        <li>
-                          {BAKERY_INFO.operatingHours.holidayLabel}:{" "}
-                          {BAKERY_INFO.operatingHours.holidayHours}
-                        </li>
-                        <li className="font-bold text-bakery-orange">
-                          Ambil di Toko &amp; Kurir Instan Setiap Hari
-                        </li>
-                      </ul>
+                      <p>
+                        <span className="font-semibold">
+                          {BAKERY_INFO.operatingHours.holidayLabel}:
+                        </span>{" "}
+                        {BAKERY_INFO.operatingHours.holidayHours}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                      <a
+                        href={BAKERY_INFO.address.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => handleMobileMenuChange(false)}
+                        className="inline-flex items-center gap-1 font-bold text-bakery-orange hover:underline"
+                      >
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Buka Google Maps</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleAnchorJump("lokasi")}
+                        className="cursor-pointer font-semibold text-forest hover:text-bakery-orange"
+                      >
+                        Detail Alamat &rarr;
+                      </button>
                     </div>
                   </div>
                 ) : null}
               </li>
-
-              {/* 7. PESAN CEPAT WHATSAPP (Like Milk Bar's "ORDER ASAP DELIVERY") */}
-              <li>
-                <a
-                  href={waInquiryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleMobileMenuChange(false)}
-                  className="flex h-[50px] w-full items-center font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
-                >
-                  Pesan Cepat WhatsApp
-                </a>
-              </li>
-            </ul>
-
-            {/* Signature Milk Bar Short Left-Aligned Horizontal Divider (56px) */}
-            <div
-              aria-hidden="true"
-              className="my-6 h-[2px] w-14 bg-forest/20"
-            />
-
-            {/* Clean Regular-Case Secondary Links (Like Milk Bar Contact Us / FAQ / Log In) */}
-            <ul className="space-y-1">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleCategorySelect("hampers-kue-kering")}
-                  className="flex h-11 w-full cursor-pointer items-center text-left text-[15px] font-semibold text-forest/80 transition-colors hover:text-bakery-orange"
-                >
-                  Paket Hampers &amp; Kue Kering
-                </button>
-              </li>
-              <li>
-                <a
-                  href={BAKERY_INFO.address.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleMobileMenuChange(false)}
-                  className="flex h-11 w-full items-center text-[15px] font-semibold text-forest/80 transition-colors hover:text-bakery-orange"
-                >
-                  Petunjuk Google Maps
-                </a>
-              </li>
-              <li>
-                <a
-                  href={waInquiryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleMobileMenuChange(false)}
-                  className="flex h-11 w-full items-center text-[15px] font-semibold text-forest/80 transition-colors hover:text-bakery-orange"
-                >
-                  Hubungi Admin
-                </a>
-              </li>
-              {IS_DEMO_MODE ? (
-                <li>
-                  <Link
-                    href="/demo-owner"
-                    onClick={() => handleMobileMenuChange(false)}
-                    className="flex h-11 w-full items-center text-[15px] font-semibold text-forest/80 transition-colors hover:text-bakery-orange"
-                  >
-                    Buka Mode Owner
-                  </Link>
-                </li>
-              ) : null}
             </ul>
           </nav>
+
+          {/* Clean Pinned Drawer Footer: Direct WhatsApp Button + Compact Utility Links */}
+          <div className="border-t border-forest/10 bg-cream/45 px-5 py-4">
+            <a
+              href={waDirectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => handleMobileMenuChange(false)}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 font-display text-xs font-extrabold tracking-wider text-white uppercase shadow-xs transition-colors hover:bg-[#1EBE5D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+            >
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              <span>Chat WA · 0822-1367-6768</span>
+            </a>
+
+            <div className="mt-3 flex items-center justify-between gap-2 text-xs font-semibold text-forest/75">
+              <a
+                href={BAKERY_INFO.address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleMobileMenuChange(false)}
+                className="inline-flex items-center gap-1 py-1 transition-colors hover:text-bakery-orange"
+              >
+                <MapPin className="h-3.5 w-3.5 text-bakery-orange" aria-hidden="true" />
+                <span>Google Maps</span>
+              </a>
+
+              {IS_DEMO_MODE ? (
+                <Link
+                  href="/demo-owner"
+                  onClick={() => handleMobileMenuChange(false)}
+                  className="py-1 text-forest/75 transition-colors hover:text-bakery-orange"
+                >
+                  Mode Owner &rarr;
+                </Link>
+              ) : null}
+            </div>
+          </div>
         </SheetContent>
       </Sheet>
 

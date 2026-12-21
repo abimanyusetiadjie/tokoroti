@@ -2,6 +2,7 @@ import { JsonLdSchema } from "@/components/shared/JsonLdSchema";
 import { CartDrawer } from "@/components/storefront/CartDrawer";
 import { CommunitySection } from "@/components/storefront/CommunitySection";
 import { FloatingCartBar } from "@/components/storefront/FloatingCartBar";
+import { FloatingWhatsAppButton } from "@/components/storefront/FloatingWhatsAppButton";
 import { LocationFooter } from "@/components/storefront/LocationFooter";
 import { MarqueeTicker } from "@/components/storefront/MarqueeTicker";
 import { Navbar } from "@/components/storefront/Navbar";
@@ -26,6 +27,7 @@ export default function HomePage() {
 
       <LocationFooter />
       <FloatingCartBar />
+      <FloatingWhatsAppButton />
       <CartDrawer availableImageMap={availableImageMap} />
     </div>
   );
