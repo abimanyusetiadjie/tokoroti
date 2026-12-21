@@ -50,12 +50,12 @@ const CIRCLE_CATEGORIES: readonly CircleCategoryItem[] = [
     targetCategory: "brownies-lapis",
   },
   {
-    id: "bolen-roti",
-    labelLine1: "BOLEN",
+    id: "rolen-roti",
+    labelLine1: "ROLEN",
     labelLine2: "& ROTI",
-    image: "/images/products/bolen-pisang.webp",
-    alt: "Bolen Pisang dan roti lembut hangat",
-    targetCategory: "bolen-roti",
+    image: "/images/products/rolen-pisang.webp",
+    alt: "Rolen Pisang dan roti lembut hangat",
+    targetCategory: "rolen-roti",
   },
   {
     id: "hampers",

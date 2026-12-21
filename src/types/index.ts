@@ -2,7 +2,7 @@ export type ProductCategory =
   | "bika-ambon"
   | "aneka-bolu"
   | "brownies-lapis"
-  | "bolen-roti"
+  | "rolen-roti"
   | "hampers-kue-kering";
 
 export type ProductBadge =
