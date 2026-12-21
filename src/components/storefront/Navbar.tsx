@@ -23,8 +23,8 @@ const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
 const LEFT_NAV_LINKS = [
   { href: "#terlaris", label: "Favorit" },
-  { href: "#katalog", label: "Menu Kue" },
   { href: "#acara", label: "Momen" },
+  { href: "#katalog", label: "Menu Kue" },
 ] as const;
 
 const RIGHT_NAV_LINKS = [
@@ -126,10 +126,10 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-forest/12 bg-white/98 backdrop-blur-md">
-        {/* Compact Header:
-            Mobile: Hamburger only (left) | Centered Logo | Search + Cart (right) — NO Maps icon in top bar
-            Desktop: 4 Links (left) | Centered Logo | 3 Links + Search + Cart (right) */}
-        <div className="mx-auto grid h-[52px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-2.5 sm:h-16 sm:px-6 lg:px-8">
+        {/* Clean Single-Row Header:
+            Mobile: Hamburger only (left) | Prominent Centered Logo | Search + Cart (right)
+            Desktop: 3 Links (left) | Prominent Centered Logo | 3 Links + Search + Cart (right) */}
+        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-2.5 sm:h-[78px] sm:px-6 lg:h-[84px] lg:px-8">
           {/* Left: Mobile Hamburger ONLY | Desktop Left Links */}
           <div className="flex items-center">
             <button
@@ -144,13 +144,13 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
 
             <nav
               aria-label="Navigasi menu utama"
-              className="hidden items-center gap-5 lg:flex xl:gap-6"
+              className="hidden items-center gap-4 lg:flex xl:gap-6"
             >
               {LEFT_NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="font-display text-xs font-extrabold tracking-widest text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="font-display text-xs font-extrabold tracking-widest whitespace-nowrap text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
                   {item.label}
                 </a>
@@ -158,7 +158,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
             </nav>
           </div>
 
-          {/* Center: Authentic Jenju Bakery Logo */}
+          {/* Center: Prominent Authentic Jenju Bakery Logo */}
           <div className="flex justify-center">
             <Link
               href="/"
@@ -171,7 +171,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 width={520}
                 height={439}
                 priority
-                className="h-9 w-auto object-contain sm:h-11"
+                className="h-[52px] w-auto object-contain sm:h-[64px] lg:h-[70px]"
               />
             </Link>
           </div>
@@ -180,13 +180,13 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
           <div className="flex items-center justify-end gap-0.5 sm:gap-2 lg:gap-4">
             <nav
               aria-label="Navigasi informasi toko"
-              className="hidden items-center gap-5 lg:flex xl:gap-6"
+              className="hidden items-center gap-4 lg:flex xl:gap-6"
             >
               {RIGHT_NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="font-display text-xs font-extrabold tracking-widest text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="font-display text-xs font-extrabold tracking-widest whitespace-nowrap text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
                   {item.label}
                 </a>
@@ -355,18 +355,29 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 </button>
               </li>
 
-              {/* 4. HAMPERS (filters catalog to Hampers) */}
+              {/* 4. ULASAN PELANGGAN */}
               <li>
                 <button
                   type="button"
-                  onClick={() => handleCategorySelect("hampers-kue-kering")}
+                  onClick={() => handleAnchorJump("ulasan")}
                   className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  Hampers
+                  Ulasan Pelanggan
                 </button>
               </li>
 
-              {/* 5. LOKASI TOKO + Accordion Chevron (Milk Bar BAKERIES style with Google Maps link!) */}
+              {/* 5. KOMUNITAS */}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleAnchorJump("komunitas")}
+                  className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                >
+                  Komunitas
+                </button>
+              </li>
+
+              {/* 6. LOKASI TOKO + Accordion Chevron (Milk Bar BAKERIES style with Google Maps link!) */}
               <li>
                 <button
                   type="button"
@@ -411,7 +422,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                             onClick={() => handleAnchorJump("lokasi")}
                             className="cursor-pointer font-semibold text-forest hover:text-bakery-orange"
                           >
-                            Detail Alamat &amp; Kanal Resmi
+                            Lihat Alamat &amp; Jam Buka
                           </button>
                         </li>
                       </ul>
@@ -439,17 +450,6 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 ) : null}
               </li>
 
-              {/* 6. KOMUNITAS */}
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleAnchorJump("komunitas")}
-                  className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
-                >
-                  Komunitas
-                </button>
-              </li>
-
               {/* 7. PESAN CEPAT WHATSAPP (Like Milk Bar's "ORDER ASAP DELIVERY") */}
               <li>
                 <a
@@ -475,10 +475,10 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleAnchorJump("ulasan")}
+                  onClick={() => handleCategorySelect("hampers-kue-kering")}
                   className="flex h-11 w-full cursor-pointer items-center text-left text-[15px] font-semibold text-forest/80 transition-colors hover:text-bakery-orange"
                 >
-                  Ulasan Pelanggan
+                  Paket Hampers &amp; Kue Kering
                 </button>
               </li>
               <li>

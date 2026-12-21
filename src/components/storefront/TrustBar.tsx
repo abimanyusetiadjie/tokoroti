@@ -24,8 +24,9 @@ const VALUE_PROPS = [
 export function TrustBar() {
   return (
     <section
+      id="keunggulan"
       aria-labelledby="why-jenju-heading"
-      className="w-full bg-cream py-12 sm:py-16"
+      className="scroll-mt-24 w-full bg-cream py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2

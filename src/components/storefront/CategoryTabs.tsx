@@ -32,7 +32,7 @@ export function CategoryTabs({
   ];
 
   return (
-    <div className="sticky top-[52px] z-30 border-y border-forest/12 bg-white/98 backdrop-blur-md sm:top-16">
+    <div className="sticky top-16 z-30 border-y border-forest/12 bg-white/98 backdrop-blur-md sm:top-[78px] lg:top-[84px]">
       <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">
         {/* Category Pills */}
         <div

@@ -135,7 +135,7 @@ export function CatalogSection({
     <section
       id="katalog"
       aria-labelledby="catalog-heading"
-      className="scroll-mt-20 bg-white pb-12 sm:pb-16"
+      className="scroll-mt-24 bg-white pb-12 sm:pb-16"
     >
       {/* Centered Family-Friendly Catalog Title */}
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-5 text-center sm:px-6 sm:pt-14 sm:pb-6 lg:px-8">

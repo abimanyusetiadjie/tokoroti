@@ -10,13 +10,13 @@ const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
 const MENU_LINKS = [
   { href: "#terlaris", label: "Favorit Keluarga" },
-  { href: "#katalog", label: `Semua Menu (${PRODUCTS.length} Kue)` },
   { href: "#acara", label: "Momen & Acara" },
+  { href: "#katalog", label: `Menu Kue (${PRODUCTS.length} Pilihan)` },
   { href: "#ulasan", label: "Ulasan Pelanggan" },
 ] as const;
 
 const INFO_LINKS = [
-  { href: "#komunitas", label: "Komunitas & Sosmed" },
+  { href: "#komunitas", label: "Komunitas & Marketplace" },
   { href: BAKERY_INFO.address.googleMapsUrl, label: "Google Maps", external: true },
 ] as const;
 
@@ -56,13 +56,13 @@ export function LocationFooter() {
         {/* Top Row: Real Jenju Bakery Logo + Clean Social Action Icons (Milk Bar Rhythm) */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-8">
           <div className="flex items-center gap-3.5">
-            <div className="inline-flex rounded-xl bg-white px-3 py-1.5 shadow-sm">
+            <div className="inline-flex rounded-2xl bg-white px-4 py-2 shadow-sm">
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
                 width={520}
                 height={439}
-                className="h-9 w-auto object-contain sm:h-10"
+                className="h-14 w-auto object-contain sm:h-16"
               />
             </div>
             <div>

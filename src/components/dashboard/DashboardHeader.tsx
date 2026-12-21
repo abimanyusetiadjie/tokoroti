@@ -60,7 +60,7 @@ export function DashboardHeader({
         {/* Title with Real Jenju Bakery Logo + Period Segmented Control */}
         <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-forest/10 bg-cream/60 p-1.5 sm:flex">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-forest/10 bg-cream/60 p-1.5 sm:h-[72px] sm:w-[72px]">
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"

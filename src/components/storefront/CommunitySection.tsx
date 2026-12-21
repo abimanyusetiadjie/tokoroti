@@ -102,7 +102,7 @@ export function CommunitySection() {
     <section
       id="komunitas"
       aria-labelledby="community-heading"
-      className="w-full bg-white py-12 sm:py-16"
+      className="scroll-mt-24 w-full bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Milk Bar "OUR COMMUNITY" Heading */}
@@ -173,7 +173,7 @@ export function CommunitySection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Kunjungi Instagram ${BAKERY_INFO.contact.instagramHandle}`}
-                  className="flex h-[78px] w-[78px] shrink-0 items-center justify-center rounded-full bg-white p-2 ring-[2.5px] ring-bakery-orange/80 transition-transform hover:scale-[1.03] sm:h-22 sm:w-22"
+                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white p-2.5 ring-[2.5px] ring-bakery-orange/80 transition-transform hover:scale-[1.03] sm:h-28 sm:w-28"
                 >
                   <Image
                     src="/images/logo-jenju.webp"
