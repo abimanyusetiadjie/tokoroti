@@ -1,10 +1,17 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import type { ProductPlaceholderStyle } from "@/types";
 import { ProductVisual } from "@/components/shared/ProductVisual";
+
+const DEFAULT_SIZES_BY_SIZE: Record<"sm" | "md" | "lg", string> = {
+  sm: "72px",
+  md: "(max-width: 640px) 46vw, (max-width: 1024px) 32vw, 280px",
+  lg: "(max-width: 640px) 120px, 160px",
+};
 
 export interface ProductImageProps {
   name: string;
@@ -13,16 +20,16 @@ export interface ProductImageProps {
   src?: string;
   hasLocalImage?: boolean;
   size?: "sm" | "md" | "lg";
+  sizes?: string;
+  priority?: boolean;
   aspectClassName?: string;
   className?: string;
 }
 
 /**
- * ProductImage with dual-layer broken-image protection:
- * 1. When `hasLocalImage` is false (no local `.webp` file uploaded yet), renders
- *    the warm bakery editorial fallback immediately with 0 network 404 console errors.
- * 2. When a local `.webp` file exists, loads it cleanly and falls back gracefully
- *    via `onError` if the asset is corrupted or unreadable — never showing a broken icon.
+ * Optimized Next.js Image wrapper for all Jenju Bakery products:
+ * - Automatically serves adaptive AVIF/WebP via Next.js Image Optimization with accurate responsive `sizes`.
+ * - Dual-layer fallback protection: renders warm editorial `ProductVisual` if asset is missing or fails to load.
  */
 export function ProductImage({
   name,
@@ -31,6 +38,8 @@ export function ProductImage({
   src,
   hasLocalImage = false,
   size = "md",
+  sizes,
+  priority = false,
   aspectClassName = "aspect-[4/5]",
   className,
 }: ProductImageProps) {
@@ -48,13 +57,15 @@ export function ProductImage({
       )}
     >
       {shouldRenderRealPhoto && src ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
+        <Image
           src={src}
           alt={name}
-          loading="lazy"
+          fill
+          priority={priority}
+          quality={80}
+          sizes={sizes ?? DEFAULT_SIZES_BY_SIZE[size]}
           onError={() => setFailedSrc(src)}
-          className="h-full w-full object-cover"
+          className="object-cover"
         />
       ) : (
         <ProductVisual

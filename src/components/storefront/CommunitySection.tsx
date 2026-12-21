@@ -127,7 +127,8 @@ export function CommunitySection() {
                 src="/images/products/bika-besar.webp"
                 alt="Bika Ambon Medan Besar hangat dari Jenju Bakery"
                 fill
-                sizes="40vw"
+                quality={80}
+                sizes="(max-width: 1024px) 0px, 40vw"
                 className="object-cover"
               />
 
@@ -176,8 +177,10 @@ export function CommunitySection() {
                   <Image
                     src="/images/logo-jenju.webp"
                     alt="Logo Jenju Bakery"
-                    width={520}
-                    height={439}
+                    width={224}
+                    height={189}
+                    sizes="112px"
+                    quality={85}
                     className="h-full w-auto object-contain"
                   />
                 </a>
@@ -244,7 +247,8 @@ export function CommunitySection() {
                       src={photo.src}
                       alt={photo.alt}
                       fill
-                      sizes="(max-width: 640px) 30vw, 18vw"
+                      quality={80}
+                      sizes="(max-width: 640px) 30vw, 210px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/50 via-transparent to-transparent p-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">

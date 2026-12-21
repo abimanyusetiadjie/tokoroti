@@ -69,7 +69,7 @@ export function LocationFooter() {
       aria-labelledby="footer-location-heading"
       className="scroll-mt-24 border-t-[3px] border-bakery-orange bg-[#1E1510] text-[#F5EAE0]"
     >
-      <div className="mx-auto max-w-7xl px-5 pt-11 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pt-11 pb-28 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
         {/* Top Row: Jenju Bakery Logo + Authentic Verified Social Media Icons */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-7">
           <div className="flex items-center gap-3.5">
@@ -77,8 +77,10 @@ export function LocationFooter() {
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
-                width={520}
-                height={439}
+                width={160}
+                height={135}
+                sizes="80px"
+                quality={85}
                 className="h-14 w-auto object-contain sm:h-16"
               />
             </div>

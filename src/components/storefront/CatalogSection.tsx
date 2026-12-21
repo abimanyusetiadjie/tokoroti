@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { ChevronDown, ChevronUp, RotateCcw, SearchX } from "lucide-react";
 
 import { PRODUCT_CATEGORIES, PRODUCTS } from "@/data/products";
@@ -10,8 +11,15 @@ import {
   type CategoryFilterValue,
 } from "@/components/storefront/CategoryTabs";
 import { ProductCard } from "@/components/storefront/ProductCard";
-import { ProductVariantModal } from "@/components/storefront/ProductVariantModal";
 import { Button } from "@/components/ui/button";
+
+const DynamicProductVariantModal = dynamic(
+  () =>
+    import("@/components/storefront/ProductVariantModal").then(
+      (mod) => mod.ProductVariantModal
+    ),
+  { ssr: false }
+);
 
 const INITIAL_VISIBLE_COUNT = 4;
 const LOAD_MORE_STEP = 8;
@@ -272,18 +280,18 @@ export function CatalogSection({
       </div>
 
       {/* Variant Selector Modal */}
-      <ProductVariantModal
-        product={selectedProduct}
-        open={selectedProduct !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setSelectedProduct(null);
-          }
-        }}
-        hasLocalImage={
-          selectedProduct ? Boolean(availableImageMap[selectedProduct.id]) : false
-        }
-      />
+      {selectedProduct ? (
+        <DynamicProductVariantModal
+          product={selectedProduct}
+          open={true}
+          onOpenChange={(open) => {
+            if (!open) {
+              setSelectedProduct(null);
+            }
+          }}
+          hasLocalImage={Boolean(availableImageMap[selectedProduct.id])}
+        />
+      ) : null}
     </section>
   );
 }

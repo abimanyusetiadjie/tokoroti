@@ -200,7 +200,9 @@ export function HeroSection() {
                     alt={photo.alt}
                     fill
                     priority={activeIndex === 0}
-                    sizes="(max-width: 768px) 49vw, 33vw"
+                    fetchPriority={activeIndex === 0 ? "high" : "auto"}
+                    quality={80}
+                    sizes="(max-width: 768px) 48vw, (max-width: 1280px) 31vw, 400px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   {/* Clean full-bleed photos on mobile (like Milk Bar); subtle caption chip on sm+ */}

@@ -1,6 +1,6 @@
 import { JsonLdSchema } from "@/components/shared/JsonLdSchema";
-import { CartDrawer } from "@/components/storefront/CartDrawer";
 import { CommunitySection } from "@/components/storefront/CommunitySection";
+import { DeferredCartDrawer } from "@/components/storefront/DeferredCartDrawer";
 import { FloatingCartBar } from "@/components/storefront/FloatingCartBar";
 import { FloatingWhatsAppButton } from "@/components/storefront/FloatingWhatsAppButton";
 import { LocationFooter } from "@/components/storefront/LocationFooter";
@@ -19,7 +19,7 @@ export default function HomePage() {
       <Navbar availableImageMap={availableImageMap} />
       <MarqueeTicker variant="fresh" />
 
-      <main className="pb-24 sm:pb-0">
+      <main>
         <StorefrontCatalogShell availableImageMap={availableImageMap} />
         <TestimonialsPressSection />
         <CommunitySection />
@@ -28,7 +28,7 @@ export default function HomePage() {
       <LocationFooter />
       <FloatingCartBar />
       <FloatingWhatsAppButton />
-      <CartDrawer availableImageMap={availableImageMap} />
+      <DeferredCartDrawer availableImageMap={availableImageMap} />
     </div>
   );
 }

@@ -101,7 +101,7 @@ export function MobileCategoryRail({
         ref={scrollRef}
         className="no-scrollbar flex gap-4 overflow-x-auto px-4 pb-1"
       >
-        {CIRCLE_CATEGORIES.map((item) => (
+        {CIRCLE_CATEGORIES.map((item, idx) => (
           <button
             key={item.id}
             type="button"
@@ -113,7 +113,9 @@ export function MobileCategoryRail({
                 src={item.image}
                 alt={item.alt}
                 fill
-                sizes="92px"
+                loading={idx < 3 ? "eager" : "lazy"}
+                quality={75}
+                sizes="88px"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>

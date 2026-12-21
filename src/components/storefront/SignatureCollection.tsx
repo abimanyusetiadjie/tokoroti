@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import {
   ChevronLeft,
   ChevronRight,
@@ -15,7 +16,14 @@ import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import type { Product } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
 import { CarouselTrackBar } from "@/components/storefront/CarouselTrackBar";
-import { ProductVariantModal } from "@/components/storefront/ProductVariantModal";
+
+const DynamicProductVariantModal = dynamic(
+  () =>
+    import("@/components/storefront/ProductVariantModal").then(
+      (mod) => mod.ProductVariantModal
+    ),
+  { ssr: false }
+);
 
 const BESTSELLER_IDS = [
   "bolu-marmer",
@@ -206,6 +214,7 @@ export function SignatureCollection({
                         placeholder={product.placeholder}
                         src={product.image}
                         hasLocalImage={Boolean(availableImageMap[product.id])}
+                        sizes="(max-width: 640px) 74vw, 288px"
                         aspectClassName="aspect-square"
                         className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
@@ -309,18 +318,18 @@ export function SignatureCollection({
         </div>
       </div>
 
-      <ProductVariantModal
-        product={selectedProduct}
-        open={selectedProduct !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setSelectedProduct(null);
-          }
-        }}
-        hasLocalImage={
-          selectedProduct ? Boolean(availableImageMap[selectedProduct.id]) : false
-        }
-      />
+      {selectedProduct ? (
+        <DynamicProductVariantModal
+          product={selectedProduct}
+          open={true}
+          onOpenChange={(open) => {
+            if (!open) {
+              setSelectedProduct(null);
+            }
+          }}
+          hasLocalImage={Boolean(availableImageMap[selectedProduct.id])}
+        />
+      ) : null}
     </section>
   );
 }

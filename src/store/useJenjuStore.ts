@@ -91,6 +91,7 @@ export interface JenjuStoreState {
   csvImportCount: number;
   _hasHydrated: boolean;
   isCartOpen: boolean;
+  hasOpenedCart: boolean;
   selectedCategory: "all" | ProductCategory;
 
   // Hydration & ephemeral UI flags (not persisted)
@@ -135,6 +136,7 @@ export const useJenjuStore = create<JenjuStoreState>()(
       csvImportCount: 0,
       _hasHydrated: false,
       isCartOpen: false,
+      hasOpenedCart: false,
       selectedCategory: "all",
 
       setHasHydrated: (hydrated) => {
@@ -142,7 +144,10 @@ export const useJenjuStore = create<JenjuStoreState>()(
       },
 
       setCartOpen: (open) => {
-        set({ isCartOpen: open });
+        set((state) => ({
+          isCartOpen: open,
+          hasOpenedCart: state.hasOpenedCart || open,
+        }));
       },
 
       setSelectedCategory: (category) => {

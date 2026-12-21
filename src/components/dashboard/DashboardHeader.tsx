@@ -64,8 +64,10 @@ export function DashboardHeader({
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
-                width={520}
-                height={439}
+                width={144}
+                height={122}
+                sizes="72px"
+                quality={85}
                 className="h-full w-auto object-contain"
               />
             </div>

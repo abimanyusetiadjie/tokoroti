@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -20,7 +21,6 @@ import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import { InstagramBrandIcon } from "@/components/shared/BrandIcons";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
-import { ProductSearchDialog } from "@/components/storefront/ProductSearchDialog";
 import {
   Sheet,
   SheetClose,
@@ -28,6 +28,14 @@ import {
   SheetDescription,
   SheetTitle,
 } from "@/components/ui/sheet";
+
+const DynamicProductSearchDialog = dynamic(
+  () =>
+    import("@/components/storefront/ProductSearchDialog").then(
+      (mod) => mod.ProductSearchDialog
+    ),
+  { ssr: false }
+);
 
 const LEFT_NAV_LINKS = [
   { href: "#terlaris", label: "Favorit" },
@@ -96,9 +104,15 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
 
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
+  const [hasOpenedSearch, setHasOpenedSearch] = React.useState(false);
   const [openAccordion, setOpenAccordion] = React.useState<
     "menu" | "lokasi" | null
   >(null);
+
+  const handleOpenSearch = () => {
+    setHasOpenedSearch(true);
+    setSearchOpen(true);
+  };
 
   const totalItems = isStoreReady
     ? cart.reduce((sum, item) => sum + item.quantity, 0)
@@ -177,9 +191,12 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
-                width={520}
-                height={439}
+                width={166}
+                height={140}
+                sizes="(max-width: 640px) 64px, 84px"
                 priority
+                fetchPriority="high"
+                quality={85}
                 className="h-[52px] w-auto object-contain sm:h-[64px] lg:h-[70px]"
               />
             </Link>
@@ -205,7 +222,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
             <div className="flex items-center gap-0.5 sm:gap-1.5">
               <button
                 type="button"
-                onClick={() => setSearchOpen(true)}
+                onClick={handleOpenSearch}
                 aria-label="Cari menu kue"
                 className="inline-flex h-11 w-10 cursor-pointer items-center justify-center rounded-lg text-forest transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
               >
@@ -271,8 +288,10 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
-                width={520}
-                height={439}
+                width={120}
+                height={101}
+                sizes="60px"
+                quality={85}
                 className="h-11 w-auto object-contain"
               />
             </Link>
@@ -325,6 +344,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                               alt={item.label}
                               fill
                               sizes="92px"
+                              quality={75}
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
@@ -525,12 +545,14 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
         </SheetContent>
       </Sheet>
 
-      {/* Instant Live Search Modal (Mobile & Desktop) */}
-      <ProductSearchDialog
-        open={searchOpen}
-        onOpenChange={setSearchOpen}
-        availableImageMap={availableImageMap}
-      />
+      {/* Instant Live Search Modal (code-split & loaded on first search click) */}
+      {hasOpenedSearch ? (
+        <DynamicProductSearchDialog
+          open={searchOpen}
+          onOpenChange={setSearchOpen}
+          availableImageMap={availableImageMap}
+        />
+      ) : null}
     </>
   );
 }
