@@ -9,9 +9,9 @@ const VALUE_PROPS = [
   },
   {
     icon: BadgePercent,
-    title: "Rasa Rumahan, Harga Bersahabat",
+    title: "Harga Resmi & Transparan",
     description:
-      "Pesan langsung lewat website dapur kami lebih hemat Rp5.000–Rp21.000 per kotak karena bebas biaya admin marketplace.",
+      "Daftar harga resmi langsung dari dapur Taman Poris Gaga tanpa biaya tersembunyi — praktis untuk konsumsi harian maupun acara keluarga.",
   },
   {
     icon: Truck,

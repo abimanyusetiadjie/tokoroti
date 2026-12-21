@@ -187,8 +187,6 @@ function ProductVariantModalBody({
                       </div>
                       <PriceDisplay
                         directPrice={variant.directPrice}
-                        marketplacePrice={variant.marketplacePrice}
-                        showSavingsBadge
                         size="sm"
                         className="mt-1"
                       />

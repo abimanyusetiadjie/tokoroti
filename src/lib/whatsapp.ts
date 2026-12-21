@@ -110,12 +110,6 @@ export function buildWhatsAppOrderMessage(
 
   lines.push(`*Total Bayar: ${formatIDR(totals.totalAmount)}*`);
 
-  if (totals.totalSavings > 0) {
-    lines.push(
-      `_(Hemat ${formatIDR(totals.totalSavings)} dibanding harga marketplace)_`
-    );
-  }
-
   if (form.notes.trim().length > 0) {
     lines.push("", `*Catatan Tambahan:* ${form.notes.trim()}`);
   }

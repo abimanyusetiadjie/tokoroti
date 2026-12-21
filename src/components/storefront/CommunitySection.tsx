@@ -150,7 +150,7 @@ export function CommunitySection() {
                     Bika Ambon Sedang
                   </p>
                   <p className="price-idr tabular-nums text-xs font-bold text-bakery-orange">
-                    Rp72.000 &middot; Lihat Menu
+                    Rp80.000 &middot; Lihat Menu
                   </p>
                 </div>
                 <ArrowUpRight
@@ -270,8 +270,8 @@ export function CommunitySection() {
                 Tersedia Juga di Kanal Resmi
               </p>
               <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                Pesan langsung di website ini lebih hemat
-                Rp5.000–Rp21.000/kotak, atau temukan kami di:
+                Pesan cepat lewat website ini atau temukan toko resmi Jenju
+                Bakery di:
               </p>
             </div>
 

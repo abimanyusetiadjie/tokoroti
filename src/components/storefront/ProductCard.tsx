@@ -2,7 +2,7 @@
 
 import { Minus, Plus, SlidersHorizontal } from "lucide-react";
 
-import { formatIDR, getMarketplaceSavings } from "@/lib/formatters";
+import { formatIDR } from "@/lib/formatters";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import type { Product } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
@@ -37,11 +37,6 @@ export function ProductCard({
         .filter((item) => item.productId === product.id)
         .reduce((sum, item) => sum + item.quantity, 0)
     : 0;
-
-  const savings = getMarketplaceSavings(
-    product.directPrice,
-    product.marketplacePrice
-  );
 
   const handleQuickAdd = () => {
     if (hasVariants) {
@@ -115,24 +110,13 @@ export function ProductCard({
           {product.shortDescription}
         </p>
 
-        {/* Direct Price & Marketplace Comparison */}
+        {/* Clean Official Single Price */}
         <div className="mt-auto w-full pt-2.5">
-          <div className="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5 sm:justify-start">
+          <div className="flex flex-wrap items-baseline justify-center sm:justify-start">
             <span className="price-idr tabular-nums text-sm font-extrabold text-forest sm:text-base">
               {formatIDR(product.directPrice)}
             </span>
-            {savings > 0 && product.marketplacePrice ? (
-              <span className="price-idr tabular-nums text-[10px] text-[var(--text-muted)] line-through sm:text-xs">
-                {formatIDR(product.marketplacePrice)}
-              </span>
-            ) : null}
           </div>
-
-          {savings > 0 ? (
-            <p className="price-idr tabular-nums mt-0.5 hidden text-[11px] font-bold text-leaf sm:block">
-              Lebih hemat vs marketplace
-            </p>
-          ) : null}
 
           {/* Full-Width Solid Forest Green CTA / Stepper (min 44px touch target) */}
           <div className="mt-2.5">

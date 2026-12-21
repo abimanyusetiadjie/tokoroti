@@ -107,6 +107,6 @@ export const BAKERY_INFO: BakeryInfo = {
   pricingNote: {
     greetingCardPrice: GREETING_CARD_PRICE,
     marketplaceAdminFeeRate: MARKETPLACE_ADMIN_FEE_RATE,
-    savingsRangeLabel: "Hemat Rp5.000–Rp21.000/kotak dibanding marketplace",
+    savingsRangeLabel: "Harga resmi langsung dari dapur Jenju Bakery",
   },
 };

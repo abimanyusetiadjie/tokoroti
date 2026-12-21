@@ -4,7 +4,7 @@ import * as React from "react";
 import { Plus, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 
 import { PRODUCT_CATEGORIES, PRODUCTS } from "@/data/products";
-import { formatIDR, getMarketplaceSavings } from "@/lib/formatters";
+import { formatIDR } from "@/lib/formatters";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import type { Product } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
@@ -193,10 +193,6 @@ export function ProductSearchDialog({
                   const hasVariants = Boolean(
                     product.variants && product.variants.length > 0
                   );
-                  const savings = getMarketplaceSavings(
-                    product.directPrice,
-                    product.marketplacePrice
-                  );
                   const qtyInCart = isStoreReady
                     ? cart
                         .filter((item) => item.productId === product.id)
@@ -231,11 +227,6 @@ export function ProductSearchDialog({
                           <span className="price-idr tabular-nums text-xs font-extrabold text-forest sm:text-sm">
                             {formatIDR(product.directPrice)}
                           </span>
-                          {savings > 0 ? (
-                            <span className="price-idr tabular-nums text-[10px] font-bold text-leaf">
-                              Hemat {formatIDR(savings)}
-                            </span>
-                          ) : null}
                         </div>
                         <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--text-secondary)]">
                           {product.sizeInfo}

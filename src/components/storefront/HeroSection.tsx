@@ -30,7 +30,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     eyebrow: "Dapur Rumahan Sejak 2015 · Poris Gaga",
     headline: "Kue Rumahan Hangat Untuk Seisi Keluarga",
     description:
-      "Bika Ambon Medan dan aneka bolu lembut dipanggang baru setiap pagi — 100% Halal, tanpa pengawet, aman untuk anak-anak hingga orang tua. Pesan langsung hemat Rp5.000–Rp21.000/kotak.",
+      "Bika Ambon Medan dan aneka bolu lembut dipanggang baru setiap pagi — 100% Halal, tanpa pengawet, aman untuk anak-anak hingga orang tua. Bisa ambil hangat di toko atau kirim instan setiap hari.",
     ctaLabel: "Lihat Menu Hari Ini",
     ctaHref: "#katalog",
     secondaryLabel: "Favorit Keluarga",
@@ -40,12 +40,12 @@ const HERO_SLIDES: readonly HeroSlide[] = [
       {
         src: "/images/products/bika-sedang.webp",
         alt: "Bika Ambon Medan ukuran sedang asli Jenju Bakery dengan sarang lebah rapi",
-        caption: "Bika Ambon Sedang · Rp72.000",
+        caption: "Bika Ambon Sedang · Rp80.000",
       },
       {
         src: "/images/products/bika-besar.webp",
         alt: "Bika Ambon Medan ukuran besar lengkap dengan kotak oranye asli Jenju Bakery",
-        caption: "Bika Ambon Besar · Rp115.000",
+        caption: "Bika Ambon Besar · Rp136.000",
       },
     ],
   },
@@ -69,7 +69,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
       {
         src: "/images/products/kue-nastar.webp",
         alt: "Kue kering Nastar asli Jenju Bakery berwarna keemasan untuk suguhan rumah",
-        caption: "Kue Kering Nastar · Rp115.000",
+        caption: "Kue Kering Nastar · Rp127.000",
       },
     ],
   },
@@ -88,12 +88,12 @@ const HERO_SLIDES: readonly HeroSlide[] = [
       {
         src: "/images/products/bolu-marmer.webp",
         alt: "Bolu Marmer 20 cm asli Jenju Bakery dengan motif coklat lembut",
-        caption: "Bolu Marmer · Rp76.000",
+        caption: "Bolu Marmer · Rp89.000",
       },
       {
         src: "/images/products/brownies-almond.webp",
         alt: "Brownies Almond panggang coklat asli Jenju Bakery dengan taburan kacang almond",
-        caption: "Brownies Almond · Rp75.000",
+        caption: "Brownies Almond · Rp83.000",
       },
     ],
   },

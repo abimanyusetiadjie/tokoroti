@@ -44,11 +44,6 @@ export function FloatingCartBar() {
               <p className="price-idr tabular-nums text-sm font-extrabold whitespace-nowrap text-white sm:text-base">
                 {formatIDR(totals.subtotal)}
               </p>
-              {totals.totalSavings > 0 ? (
-                <span className="price-idr tabular-nums hidden text-xs font-bold text-orange-300 sm:inline">
-                  Hemat {formatIDR(totals.totalSavings)}
-                </span>
-              ) : null}
             </div>
           </div>
         </div>

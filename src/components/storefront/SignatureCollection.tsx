@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { PRODUCTS } from "@/data/products";
-import { formatIDR, getMarketplaceSavings } from "@/lib/formatters";
+import { formatIDR } from "@/lib/formatters";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import type { Product } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
@@ -151,10 +151,6 @@ export function SignatureCollection({
               const hasVariants = Boolean(
                 product.variants && product.variants.length > 0
               );
-              const savings = getMarketplaceSavings(
-                product.directPrice,
-                product.marketplacePrice
-              );
               const defaultCartKey = `${product.id}__default`;
 
               const directCartQty = isStoreReady
@@ -235,12 +231,7 @@ export function SignatureCollection({
                       {product.name}
                     </h3>
 
-                    <div className="mt-1.5 flex items-baseline justify-center gap-2">
-                      {savings > 0 && product.marketplacePrice ? (
-                        <span className="price-idr tabular-nums text-xs text-[var(--text-muted)] line-through">
-                          {formatIDR(product.marketplacePrice)}
-                        </span>
-                      ) : null}
+                    <div className="mt-1.5 flex items-baseline justify-center">
                       <span className="price-idr tabular-nums text-base font-extrabold text-forest">
                         {formatIDR(product.directPrice)}
                       </span>

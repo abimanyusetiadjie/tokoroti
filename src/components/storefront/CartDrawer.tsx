@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import {
-  BadgePercent,
   CheckCircle2,
   Gift,
   Minus,
@@ -172,8 +171,8 @@ function CartDrawerFormBody({
           Keranjang Masih Kosong
         </h3>
         <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
-          Pilih Bika Ambon Medan, Bolu Marmer, atau hampers favorit Anda untuk
-          pesan langsung lebih hemat.
+          Pilih Bika Ambon Medan, Bolu Marmer, atau hampers favorit keluarga
+          lalu pesan cepat via WhatsApp.
         </p>
         <Button
           variant="default"
@@ -488,16 +487,6 @@ function CartDrawerFormBody({
               {formatIDR(totals.totalAmount)}
             </span>
           </div>
-
-          {totals.totalSavings > 0 ? (
-            <div className="flex items-center gap-2 rounded-lg bg-[var(--status-aman-bg)] px-2.5 py-2 text-xs font-semibold text-[var(--wa-green)]">
-              <BadgePercent className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="price-idr tabular-nums">
-                Estimasi hemat {formatIDR(totals.totalSavings)} dibanding beli di
-                marketplace!
-              </span>
-            </div>
-          ) : null}
         </section>
       </div>
 

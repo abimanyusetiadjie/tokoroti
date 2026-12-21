@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Jenju Bakery",
     title: "Jenju Bakery — Kue Rumahan Hangat Sejak 2015",
     description:
-      "Bika Ambon Medan, Bolu Marmer, Brownies Almond & Hampers dari dapur Taman Poris Gaga, Tangerang. 100% Halal, tanpa pengawet, pesan langsung lebih hemat.",
+      "Bika Ambon Medan, Bolu Marmer, Brownies Almond & Hampers dari dapur Taman Poris Gaga, Tangerang. 100% Halal, tanpa pengawet, fresh baked setiap pagi mulai 06.30 WIB.",
     images: [
       {
         url: "/images/products/bika-besar.webp",

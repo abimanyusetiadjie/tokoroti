@@ -22,7 +22,7 @@ import type {
   WarehouseItem,
 } from "@/types";
 
-export const JENJU_STORAGE_KEY = "jenju-bakery-demo-v1";
+export const JENJU_STORAGE_KEY = "jenju-bakery-demo-v2";
 
 interface StockDeductionInput {
   stockItemId?: string;
