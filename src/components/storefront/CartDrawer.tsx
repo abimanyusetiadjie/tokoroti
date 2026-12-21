@@ -1,13 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import {
   BadgePercent,
   CheckCircle2,
   Gift,
-  LayoutDashboard,
-  MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -30,6 +27,7 @@ import type {
   ProductPlaceholderStyle,
 } from "@/types";
 import { ProductImage } from "@/components/shared/ProductImage";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,8 +38,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-
-const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
 const DEFAULT_ITEM_PLACEHOLDER: ProductPlaceholderStyle = {
   from: "#EFE5D8",
@@ -513,16 +509,9 @@ function CartDrawerFormBody({
           size="lg"
           className="w-full shadow-sm"
         >
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          <WhatsAppIcon className="h-5 w-5" />
           <span>Pesan via WhatsApp</span>
         </Button>
-
-        {IS_DEMO_MODE ? (
-          <p className="text-center text-[11px] leading-snug text-[var(--text-secondary)]">
-            Mode Demo aktif: Pesan diarahkan ke nomor simulasi &amp; otomatis
-            masuk ke Dashboard Owner.
-          </p>
-        ) : null}
       </SheetFooter>
     </form>
   );
@@ -608,29 +597,20 @@ export function CartDrawer({ availableImageMap }: CartDrawerProps) {
                   <span className="price-idr tabular-nums font-semibold text-[var(--text-primary)]">
                     {formatIDR(confirmation.totalAmount)}
                   </span>
-                  ). Template WhatsApp telah dibuka &amp; stok gudang otomatis
-                  diperbarui.
+                  ). Template WhatsApp telah dibuka. Tim Jenju Bakery akan
+                  segera mengonfirmasi pesanan Anda.
                 </p>
               </div>
             </div>
 
             <div className="mt-3.5 flex flex-col gap-2 sm:flex-row">
-              {IS_DEMO_MODE ? (
-                <Button asChild variant="default" size="sm" className="flex-1">
-                  <Link href="/demo-owner">
-                    <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                    <span>Lihat Pesanan di Mode Owner</span>
-                  </Link>
-                </Button>
-              ) : null}
-
-              <Button asChild variant="whatsapp" size="sm" className="flex-1">
+              <Button asChild variant="whatsapp" size="sm" className="w-full">
                 <a
                   href={confirmation.waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   <span>Buka WhatsApp</span>
                 </a>
               </Button>

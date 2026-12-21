@@ -27,6 +27,7 @@ export const BAKERY_INFO: BakeryInfo = {
     publicWhatsAppNumber: "6282213676768",
     instagramHandle: "@jenjubakery",
     instagramUrl: "https://www.instagram.com/jenjubakery/",
+    linktreeUrl: "https://linktr.ee/JenjuBakery",
   },
   marketplaceLinks: {
     tokopediaUrl: "https://www.tokopedia.com/search?q=jenju+bakery",

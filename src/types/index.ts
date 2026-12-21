@@ -214,6 +214,7 @@ export interface BakeryInfo {
     publicWhatsAppNumber: string;
     instagramHandle: string;
     instagramUrl: string;
+    linktreeUrl: string;
   };
   marketplaceLinks: {
     tokopediaUrl: string;

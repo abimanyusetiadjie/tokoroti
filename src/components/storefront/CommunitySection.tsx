@@ -3,6 +3,14 @@ import { ArrowUpRight, BadgeCheck, ExternalLink } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import {
+  GoFoodBrandIcon,
+  GrabFoodBrandIcon,
+  InstagramBrandIcon,
+  ShopeeBrandIcon,
+  ShopeeFoodBrandIcon,
+  TokopediaBrandIcon,
+} from "@/components/shared/BrandIcons";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 
 const COMMUNITY_GALLERY = [
@@ -46,50 +54,36 @@ const COMMUNITY_GALLERY = [
 
 const MARKETPLACE_BADGES = [
   {
-    name: "Tokopedia",
-    meta: "5.0★ · 5.161+ terjual",
-    href: BAKERY_INFO.marketplaceLinks.tokopediaUrl,
-  },
-  {
     name: "Shopee",
     meta: "Toko Resmi",
     href: BAKERY_INFO.marketplaceLinks.shopeeUrl,
+    Icon: ShopeeBrandIcon,
+  },
+  {
+    name: "Tokopedia",
+    meta: "5.0★ · 5.161+ terjual",
+    href: BAKERY_INFO.marketplaceLinks.tokopediaUrl,
+    Icon: TokopediaBrandIcon,
   },
   {
     name: "GoFood",
-    meta: "5.0★ · Pesan Cepat",
+    meta: "5.0★ · Gojek",
     href: BAKERY_INFO.marketplaceLinks.gofoodUrl,
+    Icon: GoFoodBrandIcon,
   },
   {
     name: "GrabFood",
-    meta: "Tangerang",
+    meta: "Grab Tangerang",
     href: BAKERY_INFO.marketplaceLinks.grabfoodUrl,
+    Icon: GrabFoodBrandIcon,
   },
   {
     name: "ShopeeFood",
     meta: "Promo Harian",
     href: BAKERY_INFO.marketplaceLinks.shopeefoodUrl,
+    Icon: ShopeeFoodBrandIcon,
   },
 ] as const;
-
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
 
 /**
  * Milk Bar-inspired "OUR COMMUNITY" social section placed directly above the footer:
@@ -219,7 +213,7 @@ export function CommunitySection() {
                       className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-forest px-5 font-display text-xs font-extrabold tracking-wider text-white uppercase transition-colors hover:bg-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                     >
                       <span>Ikuti</span>
-                      <InstagramIcon className="h-4 w-4" />
+                      <InstagramBrandIcon className="h-4 w-4" />
                     </a>
 
                     <a
@@ -279,17 +273,18 @@ export function CommunitySection() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
-              {MARKETPLACE_BADGES.map((channel) => (
+              {MARKETPLACE_BADGES.map(({ name, meta, href, Icon }) => (
                 <a
-                  key={channel.name}
-                  href={channel.href}
+                  key={name}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-forest/15 bg-white px-3.5 py-1.5 text-xs font-bold text-forest shadow-2xs transition-colors hover:border-bakery-orange hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-forest/15 bg-white py-1 pr-3 pl-1.5 text-xs font-bold text-forest shadow-2xs transition-colors hover:border-bakery-orange hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  <span>{channel.name}</span>
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <span>{name}</span>
                   <span className="hidden text-[11px] font-medium text-[var(--text-muted)] sm:inline">
-                    &middot; {channel.meta}
+                    &middot; {meta}
                   </span>
                   <ExternalLink
                     className="h-3 w-3 shrink-0 text-bakery-orange"

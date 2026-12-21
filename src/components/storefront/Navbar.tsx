@@ -17,6 +17,7 @@ import { BAKERY_INFO } from "@/data/bakery-info";
 import { cn } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
+import { InstagramBrandIcon } from "@/components/shared/BrandIcons";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
 import { ProductSearchDialog } from "@/components/storefront/ProductSearchDialog";
@@ -27,8 +28,6 @@ import {
   SheetDescription,
   SheetTitle,
 } from "@/components/ui/sheet";
-
-const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
 const LEFT_NAV_LINKS = [
   { href: "#terlaris", label: "Favorit" },
@@ -511,15 +510,16 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 <span>Google Maps</span>
               </a>
 
-              {IS_DEMO_MODE ? (
-                <Link
-                  href="/demo-owner"
-                  onClick={() => handleMobileMenuChange(false)}
-                  className="py-1 text-forest/75 transition-colors hover:text-bakery-orange"
-                >
-                  Mode Owner &rarr;
-                </Link>
-              ) : null}
+              <a
+                href={BAKERY_INFO.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleMobileMenuChange(false)}
+                className="inline-flex items-center gap-1.5 py-1 text-forest/75 transition-colors hover:text-bakery-orange"
+              >
+                <InstagramBrandIcon className="h-3.5 w-3.5 text-bakery-orange" />
+                <span>{BAKERY_INFO.contact.instagramHandle}</span>
+              </a>
             </div>
           </div>
         </SheetContent>
