@@ -5,7 +5,6 @@ import * as React from "react";
 import { useJenjuStore } from "@/store/useJenjuStore";
 import { CatalogSection } from "@/components/storefront/CatalogSection";
 import type { CategoryFilterValue } from "@/components/storefront/CategoryTabs";
-import { HampersBanner } from "@/components/storefront/HampersBanner";
 import { HeroSection } from "@/components/storefront/HeroSection";
 import { MarqueeTicker } from "@/components/storefront/MarqueeTicker";
 import { MobileCategoryRail } from "@/components/storefront/MobileCategoryRail";
@@ -45,11 +44,6 @@ export function StorefrontCatalogShell({
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         availableImageMap={availableImageMap}
-      />
-      <HampersBanner
-        onSelectHampersCategory={() =>
-          handleJumpToCategory("hampers-kue-kering")
-        }
       />
     </>
   );

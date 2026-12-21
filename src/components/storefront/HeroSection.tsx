@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useJenjuStore } from "@/store/useJenjuStore";
 import { Button } from "@/components/ui/button";
 
 interface HeroSlide {
@@ -55,7 +56,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     description:
       "Dari buah tangan ke rumah orang tua, sajian arisan dan pengajian, sampai hampers hari raya. Bisa tambah Kartu Ucapan (+Rp3.000) dan kirim kurir instan setiap hari.",
     ctaLabel: "Lihat Paket Hampers",
-    ctaHref: "#hampers",
+    ctaHref: "#katalog",
     secondaryLabel: "Pilih Sesuai Momen",
     secondaryHref: "#acara",
     align: "text-right",
@@ -80,8 +81,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
       "Bolu Marmer wangi mentega, Bolu Karamel lembut, sampai Brownies Almond kesukaan anak-anak. Tanpa bahan pengawet, dibuat segar tiap pagi dari dapur keluarga kami.",
     ctaLabel: "Pilih Kue Favorit",
     ctaHref: "#katalog",
-    secondaryLabel: "Cara Pesan Mudah",
-    secondaryHref: "#cara-pesan",
+    secondaryLabel: "Kata Keluarga",
+    secondaryHref: "#ulasan",
     align: "text-left",
     photos: [
       {
@@ -99,6 +100,9 @@ const HERO_SLIDES: readonly HeroSlide[] = [
 ] as const;
 
 export function HeroSection() {
+  const setSelectedCategory = useJenjuStore(
+    (state) => state.setSelectedCategory
+  );
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
 
@@ -231,7 +235,16 @@ export function HeroSection() {
                 size="lg"
                 className="min-w-[196px] font-display text-xs font-black tracking-widest uppercase sm:min-w-0 sm:text-sm"
               >
-                <a href={activeSlide.ctaHref}>{activeSlide.ctaLabel}</a>
+                <a
+                  href={activeSlide.ctaHref}
+                  onClick={() => {
+                    if (activeSlide.id === "hampers-keluarga") {
+                      setSelectedCategory("hampers-kue-kering");
+                    }
+                  }}
+                >
+                  {activeSlide.ctaLabel}
+                </a>
               </Button>
 
               <Button

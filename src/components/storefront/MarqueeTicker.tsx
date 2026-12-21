@@ -8,7 +8,7 @@ interface MarqueeTickerProps {
 const FRESH_ITEMS = [
   { tag: "06.30 WIB", text: "BARU MATANG DARI OVEN SETIAP PAGI" },
   { tag: "100% HALAL", text: "TANPA PENGAWET · AMAN UNTUK ANAK & KELUARGA" },
-  { tag: "HARGA RUMAHAN", text: "PESAN LANGSUNG HEMAT RP6.000–RP14.000/KOTAK" },
+  { tag: "HARGA RUMAHAN", text: "PESAN LANGSUNG HEMAT RP5.000–RP21.000/KOTAK" },
   { tag: "KIRIM TIAP HARI", text: "INSTAN, SAMEDAY, ATAU AMBIL DI PORIS GAGA" },
 ] as const;
 

@@ -25,12 +25,11 @@ const LEFT_NAV_LINKS = [
   { href: "#terlaris", label: "Favorit" },
   { href: "#katalog", label: "Menu Kue" },
   { href: "#acara", label: "Momen" },
-  { href: "#hampers", label: "Hampers" },
 ] as const;
 
 const RIGHT_NAV_LINKS = [
-  { href: "#cara-pesan", label: "Cara Pesan" },
-  { href: "#tentang-kami", label: "Cerita Kami" },
+  { href: "#ulasan", label: "Ulasan" },
+  { href: "#komunitas", label: "Komunitas" },
   { href: "#lokasi", label: "Lokasi" },
 ] as const;
 
@@ -126,12 +125,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
 
   return (
     <>
-      <header
-        className={cn(
-          "sticky top-0 z-40 w-full border-b border-forest/12 bg-white/98 backdrop-blur-md",
-          IS_DEMO_MODE && "sm:top-8"
-        )}
-      >
+      <header className="sticky top-0 z-40 w-full border-b border-forest/12 bg-white/98 backdrop-blur-md">
         {/* Compact Header:
             Mobile: Hamburger only (left) | Centered Logo | Search + Cart (right) — NO Maps icon in top bar
             Desktop: 4 Links (left) | Centered Logo | 3 Links + Search + Cart (right) */}
@@ -361,11 +355,11 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 </button>
               </li>
 
-              {/* 4. HAMPERS */}
+              {/* 4. HAMPERS (filters catalog to Hampers) */}
               <li>
                 <button
                   type="button"
-                  onClick={() => handleAnchorJump("hampers")}
+                  onClick={() => handleCategorySelect("hampers-kue-kering")}
                   className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
                   Hampers
@@ -445,14 +439,14 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
                 ) : null}
               </li>
 
-              {/* 6. CERITA KAMI */}
+              {/* 6. KOMUNITAS */}
               <li>
                 <button
                   type="button"
-                  onClick={() => handleAnchorJump("tentang-kami")}
+                  onClick={() => handleAnchorJump("komunitas")}
                   className="flex h-[50px] w-full cursor-pointer items-center text-left font-display text-[17px] font-black tracking-tight text-forest uppercase transition-colors hover:text-bakery-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bakery-orange"
                 >
-                  Cerita Kami
+                  Komunitas
                 </button>
               </li>
 
@@ -481,10 +475,10 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleAnchorJump("cara-pesan")}
+                  onClick={() => handleAnchorJump("ulasan")}
                   className="flex h-11 w-full cursor-pointer items-center text-left text-[15px] font-semibold text-forest/80 transition-colors hover:text-bakery-orange"
                 >
-                  Cara Pesan
+                  Ulasan Pelanggan
                 </button>
               </li>
               <li>

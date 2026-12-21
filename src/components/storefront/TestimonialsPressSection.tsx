@@ -60,8 +60,9 @@ export function TestimonialsPressSection() {
 
   return (
     <section
+      id="ulasan"
       aria-labelledby="word-on-street-heading"
-      className="w-full bg-cream py-12 sm:py-16"
+      className="scroll-mt-20 w-full bg-cream py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Milk Bar "WORD ON THE STREET" — Centered on mobile, split on desktop */}

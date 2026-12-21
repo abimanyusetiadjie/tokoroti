@@ -6,8 +6,6 @@ import { PRODUCT_CATEGORIES } from "@/data/products";
 import { cn } from "@/lib/utils";
 import type { ProductCategory } from "@/types";
 
-const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
-
 export type CategoryFilterValue = "all" | ProductCategory;
 
 export interface CategoryTabsProps {
@@ -34,12 +32,7 @@ export function CategoryTabs({
   ];
 
   return (
-    <div
-      className={cn(
-        "sticky z-30 border-y border-forest/12 bg-white/98 backdrop-blur-md",
-        IS_DEMO_MODE ? "top-[52px] sm:top-[96px]" : "top-[52px] sm:top-16"
-      )}
-    >
+    <div className="sticky top-[52px] z-30 border-y border-forest/12 bg-white/98 backdrop-blur-md sm:top-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">
         {/* Category Pills */}
         <div

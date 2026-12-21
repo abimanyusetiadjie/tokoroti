@@ -1,20 +1,21 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { PRODUCTS } from "@/data/products";
 import { buildBulkOrderInquiryUrl } from "@/lib/whatsapp";
 
+const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+
 const MENU_LINKS = [
   { href: "#terlaris", label: "Favorit Keluarga" },
   { href: "#katalog", label: `Semua Menu (${PRODUCTS.length} Kue)` },
   { href: "#acara", label: "Momen & Acara" },
-  { href: "#hampers", label: "Paket Hampers" },
+  { href: "#ulasan", label: "Ulasan Pelanggan" },
 ] as const;
 
 const INFO_LINKS = [
-  { href: "#cara-pesan", label: "Cara Pesan" },
-  { href: "#tentang-kami", label: "Cerita Dapur Kami" },
   { href: "#komunitas", label: "Komunitas & Sosmed" },
   { href: BAKERY_INFO.address.googleMapsUrl, label: "Google Maps", external: true },
 ] as const;
@@ -158,6 +159,26 @@ export function LocationFooter() {
                     )}
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-orange-400"
+                  >
+                    Chat WhatsApp
+                  </a>
+                </li>
+                {IS_DEMO_MODE ? (
+                  <li>
+                    <Link
+                      href="/demo-owner"
+                      className="transition-colors hover:text-orange-400"
+                    >
+                      Mode Owner
+                    </Link>
+                  </li>
+                ) : null}
               </ul>
             </div>
           </div>

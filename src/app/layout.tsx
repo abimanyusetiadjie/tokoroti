@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 
-import { DemoModeBanner } from "@/components/shared/DemoModeBanner";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -55,7 +54,6 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${outfit.variable}`}
     >
       <body className="min-h-dvh overflow-x-clip bg-white font-sans text-forest antialiased selection:bg-bakery-orange/20 selection:text-forest">
-        <DemoModeBanner />
         {children}
       </body>
     </html>
