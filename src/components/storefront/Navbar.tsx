@@ -16,7 +16,7 @@ import {
 
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { cn } from "@/lib/utils";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, getActiveWhatsAppTarget } from "@/lib/whatsapp";
 import { useJenjuStore, useStoreReady } from "@/store/useJenjuStore";
 import { InstagramBrandIcon } from "@/components/shared/BrandIcons";
 import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
@@ -118,9 +118,9 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
     ? cart.reduce((sum, item) => sum + item.quantity, 0)
     : 0;
 
+  const waTarget = getActiveWhatsAppTarget();
   const waDirectUrl = buildWhatsAppUrl(
-    `Halo ${BAKERY_INFO.brandName}! Saya ingin bertanya mengenai menu kue dan pemesanan hari ini.`,
-    BAKERY_INFO.contact.publicWhatsAppNumber
+    `Halo ${BAKERY_INFO.brandName}! Saya ingin bertanya mengenai menu kue dan pemesanan hari ini.`
   );
 
   const handleMobileMenuChange = (nextOpen: boolean) => {
@@ -515,7 +515,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 font-display text-xs font-extrabold tracking-wider text-white uppercase shadow-xs transition-colors hover:bg-[#1EBE5D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              <span>Chat WA · 0822-1367-6768</span>
+              <span>Chat WA · {waTarget.display}</span>
             </a>
 
             <div className="mt-3 flex items-center justify-between gap-2 text-xs font-semibold text-forest/75">

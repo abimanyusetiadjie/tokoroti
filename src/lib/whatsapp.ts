@@ -7,7 +7,7 @@ import {
 } from "@/lib/formatters";
 import type { CartItem, CheckoutForm } from "@/types";
 
-const FALLBACK_DEMO_WA_NUMBER = "6281234567890";
+const FALLBACK_DEMO_WA_NUMBER = "6281398589745";
 
 function sanitizeWhatsAppNumber(raw: string | undefined): string {
   if (!raw) {
@@ -16,15 +16,34 @@ function sanitizeWhatsAppNumber(raw: string | undefined): string {
   return raw.replace(/\D/g, "");
 }
 
+/**
+ * Formats an Indonesian E.164 WhatsApp number (e.g. "6281398589745")
+ * into a clean local display string (e.g. "0813-9858-9745").
+ */
+export function formatWhatsAppDisplay(rawNumber: string): string {
+  const digits = sanitizeWhatsAppNumber(rawNumber);
+  const local = digits.startsWith("62") ? `0${digits.slice(2)}` : digits;
+  if (local.length === 12) {
+    return `${local.slice(0, 4)}-${local.slice(4, 8)}-${local.slice(8)}`;
+  }
+  if (local.length === 11) {
+    return `${local.slice(0, 4)}-${local.slice(4, 7)}-${local.slice(7)}`;
+  }
+  return local;
+}
+
 export interface ActiveWhatsAppTarget {
   number: string;
+  display: string;
   isDemo: boolean;
 }
 
 /**
- * Resolves the target WhatsApp number with strict Demo Privacy Guardrail:
- * - When `NEXT_PUBLIC_DEMO_MODE` is not explicitly `"false"`, always routes
- *   to `NEXT_PUBLIC_DEMO_WA_NUMBER` so live bakery admins are never disturbed.
+ * Resolves the active WhatsApp target:
+ * - While `NEXT_PUBLIC_DEMO_MODE` is not explicitly `"false"`, routes all WhatsApp
+ *   buttons & checkout links to `NEXT_PUBLIC_DEMO_WA_NUMBER` (0813-9858-9745) for live pitching.
+ * - When `NEXT_PUBLIC_DEMO_MODE="false"` (production launch), switches automatically
+ *   to `NEXT_PUBLIC_STORE_WA_NUMBER` / `BAKERY_INFO.contact.publicWhatsAppNumber`.
  */
 export function getActiveWhatsAppTarget(): ActiveWhatsAppTarget {
   const isProductionLive = process.env.NEXT_PUBLIC_DEMO_MODE === "false";
@@ -36,6 +55,7 @@ export function getActiveWhatsAppTarget(): ActiveWhatsAppTarget {
 
     return {
       number: storeNumber,
+      display: formatWhatsAppDisplay(storeNumber),
       isDemo: false,
     };
   }
@@ -46,6 +66,7 @@ export function getActiveWhatsAppTarget(): ActiveWhatsAppTarget {
 
   return {
     number: demoNumber,
+    display: formatWhatsAppDisplay(demoNumber),
     isDemo: true,
   };
 }

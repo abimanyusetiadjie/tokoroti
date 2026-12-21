@@ -3,7 +3,7 @@ import { Clock, MapPin, Navigation } from "lucide-react";
 
 import { BAKERY_INFO } from "@/data/bakery-info";
 import { PRODUCTS } from "@/data/products";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, getActiveWhatsAppTarget } from "@/lib/whatsapp";
 import {
   GoFoodBrandIcon,
   GrabFoodBrandIcon,
@@ -58,9 +58,9 @@ const MARKETPLACE_CHANNELS = [
  *   so mobile & desktop remain uncluttered and spacious.
  */
 export function LocationFooter() {
+  const waTarget = getActiveWhatsAppTarget();
   const waUrl = buildWhatsAppUrl(
-    `Halo ${BAKERY_INFO.brandName}, saya ingin bertanya tentang menu kue dan pemesanan.`,
-    BAKERY_INFO.contact.publicWhatsAppNumber
+    `Halo ${BAKERY_INFO.brandName}, saya ingin bertanya tentang menu kue dan pemesanan.`
   );
 
   return (
@@ -114,8 +114,8 @@ export function LocationFooter() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp Jenju Bakery 0822-1367-6768"
-              title="WhatsApp 0822-1367-6768"
+              aria-label={`WhatsApp Jenju Bakery ${waTarget.display}`}
+              title={`WhatsApp ${waTarget.display}`}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-cream transition-all hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
             >
               <WhatsAppIcon className="h-5 w-5" />

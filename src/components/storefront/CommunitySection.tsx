@@ -92,8 +92,7 @@ const MARKETPLACE_BADGES = [
  */
 export function CommunitySection() {
   const waUrl = buildWhatsAppUrl(
-    `Halo ${BAKERY_INFO.brandName}! Saya ingin bertanya mengenai menu kue harian hari ini.`,
-    BAKERY_INFO.contact.publicWhatsAppNumber
+    `Halo ${BAKERY_INFO.brandName}! Saya ingin bertanya mengenai menu kue harian hari ini.`
   );
 
   return (
