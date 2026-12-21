@@ -73,9 +73,9 @@ const MENU_VISUAL_GRID: readonly MenuVisualCategory[] = [
     image: "/images/products/brownies-almond.webp",
   },
   {
-    id: "rolen-roti",
-    label: "Rolen & Roti",
-    image: "/images/products/rolen-pisang.webp",
+    id: "bolen-roti",
+    label: "Bolen & Roti",
+    image: "/images/products/bolen-pisang.webp",
   },
   {
     id: "hampers-kue-kering",

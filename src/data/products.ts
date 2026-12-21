@@ -23,11 +23,11 @@ export const PRODUCT_CATEGORIES: ProductCategoryMeta[] = [
       "Brownies coklat pekat dan lapis lembut premium dengan aroma mentega yang menggoda.",
   },
   {
-    id: "rolen-roti",
-    label: "Rolen & Roti",
-    shortLabel: "Rolen & Roti",
+    id: "bolen-roti",
+    label: "Bolen & Roti",
+    shortLabel: "Bolen & Roti",
     description:
-      "Rolen renyah isi pisang & tape, roti empuk isi premium, dan kue sus vla rumahan.",
+      "Bolen renyah isi pisang & tape serta aneka roti empuk isi premium.",
   },
   {
     id: "hampers-kue-kering",
@@ -554,17 +554,17 @@ export const PRODUCTS: Product[] = [
   },
 
   // =========================================================================
-  // 4. ROLEN & ROTI (3 SKU)
+  // 4. BOLEN & ROTI (3 SKU)
   // =========================================================================
   {
-    id: "rolen-pisang",
-    slug: "rolen-pisang-coklat",
-    name: "Rolen Pisang / Pisang Coklat",
-    category: "rolen-roti",
+    id: "bolen-pisang",
+    slug: "bolen-pisang-coklat",
+    name: "Bolen Pisang / Pisang Coklat",
+    category: "bolen-roti",
     shortDescription:
       "Pastry lembut renyah berisi pisang raja manis legit dengan pilihan coklat lumer dan keju parut.",
     sizeInfo: "1 box isi 6 pcs",
-    image: "/images/products/rolen-pisang.webp",
+    image: "/images/products/bolen-pisang.webp",
     placeholder: {
       from: "#F4E6D2",
       to: "#E5CBA4",
@@ -575,17 +575,17 @@ export const PRODUCTS: Product[] = [
     directPrice: 55000,
     variants: [
       {
-        id: "rolen-pisang-keju",
+        id: "bolen-pisang-keju",
         label: "Pisang Keju (Isi 6)",
         directPrice: 55000,
       },
       {
-        id: "rolen-pisang-coklat",
+        id: "bolen-pisang-coklat",
         label: "Pisang Coklat (Isi 6)",
         directPrice: 55000,
       },
       {
-        id: "rolen-pisang-mix",
+        id: "bolen-pisang-mix",
         label: "Pisang Coklat Keju (Isi 6)",
         directPrice: 58000,
       },
@@ -594,14 +594,14 @@ export const PRODUCTS: Product[] = [
     isAvailable: true,
   },
   {
-    id: "rolen-tape",
-    slug: "rolen-tape",
-    name: "Rolen Tape",
-    category: "rolen-roti",
+    id: "bolen-tape",
+    slug: "bolen-tape",
+    name: "Bolen Tape",
+    category: "bolen-roti",
     shortDescription:
       "Isian tape manis lembut berpadu gurih keju yang dibalut kulit pastry panggang keemasan.",
     sizeInfo: "1 box isi 6 pcs",
-    image: "/images/products/rolen-tape.webp",
+    image: "/images/products/bolen-tape.webp",
     placeholder: {
       from: "#F5E9D6",
       to: "#E6CFAF",
@@ -616,7 +616,7 @@ export const PRODUCTS: Product[] = [
     id: "roti-lembut",
     slug: "aneka-roti-lembut-isi-premium",
     name: "Aneka Roti Lembut Isi Premium",
-    category: "rolen-roti",
+    category: "bolen-roti",
     shortDescription:
       "Roti rumahan empuk seperti kapas dengan isian padat dan dipanggang fresh setiap pagi.",
     sizeInfo: "Satuan · tersedia paket snack box",
@@ -825,7 +825,7 @@ export const MINI_POS_PRODUCT_IDS: readonly string[] = [
   "bolu-tape",
   "bolu-karamel",
   "brownies-almond",
-  "rolen-pisang",
+  "bolen-pisang",
   "hampers-natal",
 ] as const;
 

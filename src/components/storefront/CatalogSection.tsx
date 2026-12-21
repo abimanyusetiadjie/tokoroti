@@ -66,7 +66,7 @@ export function CatalogSection({
       "aneka-bolu": PRODUCTS.filter((p) => p.category === "aneka-bolu").length,
       "brownies-lapis": PRODUCTS.filter((p) => p.category === "brownies-lapis")
         .length,
-      "rolen-roti": PRODUCTS.filter((p) => p.category === "rolen-roti").length,
+      "bolen-roti": PRODUCTS.filter((p) => p.category === "bolen-roti").length,
       "hampers-kue-kering": PRODUCTS.filter(
         (p) => p.category === "hampers-kue-kering"
       ).length,

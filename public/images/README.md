@@ -44,11 +44,11 @@ Seluruh **28 file foto produk `.webp`** di folder `public/images/products/` suda
 | 17 | Lapis Surabaya Blueberry | `lapis-surabaya.webp` | Rp104.000 |
 | 18 | Lapis Surabaya | `lapis-surabaya-original.webp` | Rp102.000 |
 
-### 4. Rolen & Roti (3 SKU)
+### 4. Bolen & Roti (3 SKU)
 | No | Nama Produk | File (`public/images/products/...`) | Harga Shopee |
 | :-: | :--- | :--- | ---: |
-| 19 | Rolen Pisang / Pisang Coklat | `rolen-pisang.webp` | Rp55.000 |
-| 20 | Rolen Tape | `rolen-tape.webp` | Rp55.000 |
+| 19 | Bolen Pisang / Pisang Coklat | `bolen-pisang.webp` | Rp55.000 |
+| 20 | Bolen Tape | `bolen-tape.webp` | Rp55.000 |
 | 21 | Aneka Roti Lembut Isi Premium | `roti-lembut.webp` | Rp12.000 |
 
 ### 5. Hampers & Kue Kering (7 SKU)

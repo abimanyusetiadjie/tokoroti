@@ -22,7 +22,7 @@ const POPULAR_SEARCHES = [
   "Bolu Marmer",
   "Brownies",
   "Nastar",
-  "Rolen",
+  "Bolen",
   "Hampers",
 ] as const;
 
