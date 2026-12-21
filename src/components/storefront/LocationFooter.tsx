@@ -73,15 +73,15 @@ export function LocationFooter() {
         {/* Top Row: Jenju Bakery Logo + Authentic Verified Social Media Icons */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-7">
           <div className="flex items-center gap-3.5">
-            <div className="inline-flex rounded-2xl bg-white px-4 py-2 shadow-sm">
+            <div className="inline-flex rounded-xl bg-white px-3 py-1.5 shadow-sm">
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
-                width={160}
-                height={135}
-                sizes="80px"
+                width={120}
+                height={101}
+                sizes="60px"
                 quality={85}
-                className="h-14 w-auto object-contain sm:h-16"
+                className="h-11 w-auto object-contain sm:h-12"
               />
             </div>
             <div>

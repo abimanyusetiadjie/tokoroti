@@ -152,7 +152,7 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
         {/* Clean Single-Row Header:
             Mobile: Hamburger only (left) | Prominent Centered Logo | Search + Cart (right)
             Desktop: 3 Links (left) | Prominent Centered Logo | 3 Links + Search + Cart (right) */}
-        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-2.5 sm:h-[78px] sm:px-6 lg:h-[84px] lg:px-8">
+        <div className="mx-auto grid h-[60px] max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-2.5 sm:h-16 sm:px-6 lg:h-[68px] lg:px-8">
           {/* Left: Mobile Hamburger ONLY | Desktop Left Links */}
           <div className="flex items-center">
             <button
@@ -191,13 +191,13 @@ export function Navbar({ availableImageMap = {} }: NavbarProps) {
               <Image
                 src="/images/logo-jenju.webp"
                 alt="Jenju Bakery"
-                width={166}
-                height={140}
-                sizes="(max-width: 640px) 64px, 84px"
+                width={130}
+                height={110}
+                sizes="(max-width: 640px) 56px, 66px"
                 priority
                 fetchPriority="high"
                 quality={85}
-                className="h-[52px] w-auto object-contain sm:h-[64px] lg:h-[70px]"
+                className="h-[46px] w-auto object-contain sm:h-[50px] lg:h-[54px]"
               />
             </Link>
           </div>
